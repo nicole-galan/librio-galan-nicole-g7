@@ -1322,7 +1322,153 @@ form button:hover {
     background-color: #F5E8DC;
 }
 
-/* RESPONSIVE MODAL */
+/* ==============================
+   BOOK NOTES PAGE
+============================== */
+
+/* BACK TO DASHBOARD BUTTON */
+
+.notes-back-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 20px;
+    margin-bottom: 35px;
+    background: #FFFCF8;
+    border: 1px solid #FFABA8;
+    border-radius: 10px;
+    color: #8A6D60;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.notes-back-button:hover {
+    background: #FFD5D3;
+    color: #8A6D60;
+}
+
+/* NOTES GRID */
+
+.notes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 22px;
+    margin-top: 25px;
+}
+
+/* INDIVIDUAL NOTE CARDS */
+
+.note-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 190px;
+    padding: 24px;
+    background: #FFFCF8;
+    border: 1px solid #FFABA8;
+    border-radius: 14px;
+    box-shadow: 0 4px 10px rgba(138, 109, 96, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.note-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 15px rgba(138, 109, 96, 0.13);
+}
+
+.note-card h3 {
+    font-family: Georgia, serif;
+    font-size: 19px;
+    color: #8A6D60;
+    margin: 0 0 10px;
+}
+
+.note-card-date {
+    color: #B49A8D;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    margin: 0 0 16px;
+}
+
+.note-card-content {
+    color: #6F5A50;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* ==============================
+   ADD NOTE FORM
+============================== */
+
+.add-note-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.note-form-field {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.note-form-field label {
+    color: #8A6D60;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.note-title-input,
+.note-content-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 15px;
+    border: 1px solid #E8D8CE;
+    border-radius: 10px;
+    background: #FFFCF8;
+    color: #6F5A50;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    outline: none;
+}
+
+.note-title-input:focus,
+.note-content-input:focus {
+    border-color: #FFABA8;
+}
+
+.note-content-input {
+    min-height: 180px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.add-note-submit-button {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 10px;
+    background: #FFABA8;
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.add-note-submit-button:hover {
+    background: #F39491;
+}
+
+/* ==============================
+    RESPONSIVE MODAL AND NOTES
+============================== */
 
 @media (max-width: 600px) {
     .book-modal {
@@ -1341,4 +1487,341 @@ form button:hover {
     .modal-search-form button {
         width: 100%;
     }
+
+    .notes-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .notes-back-button {
+        margin-bottom: 25px;
+    }
 }
+
+
+/* ==============================
+   BOOK NOTES PAGE
+============================== */
+
+/* BACK TO DASHBOARD BUTTON */
+
+.notes-back-button {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    padding: 11px 20px;
+    margin-bottom: 28px;
+
+    background-color: #FFFCF8;
+    border: 1px solid #FFABA8;
+    border-radius: 10px;
+
+    color: #8A6D60;
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+
+    transition: 0.2s ease;
+}
+
+.notes-back-button:hover {
+    background-color: #FFD5D3;
+}
+
+/* NOTES GRID */
+
+.notes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 22px;
+    margin-top: 25px;
+}
+
+/* NOTE CARDS */
+
+.note-card {
+    height: 310px;
+    min-width: 0;
+    padding: 22px;
+
+    display: flex;
+    flex-direction: column;
+
+    background-color: #FFFCF8;
+    border: 1.5px solid #FFABA8;
+    border-radius: 16px;
+    box-shadow: 0 4px 10px rgba(138, 109, 96, 0.08);
+
+    overflow: hidden;
+    transition: 0.2s ease;
+}
+
+.note-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 15px rgba(138, 109, 96, 0.13);
+}
+
+.note-card h3 {
+    font-family: Georgia, serif;
+    font-size: 20px;
+    color: #8A6D60;
+    margin: 0 0 8px;
+    overflow-wrap: anywhere;
+}
+
+.note-card-date {
+    color: #B49A8D;
+    font-size: 11px;
+    margin: 0 0 15px;
+}
+
+.note-card-content {
+    color: #6F5A50;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 5;
+}
+
+/* NOTE CARD BUTTONS */
+
+.note-card-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 14px;
+}
+
+.note-card-actions form {
+    width: 100%;
+    margin: 0;
+}
+
+.view-full-note-button,
+.remove-note-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 9px 14px;
+
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+/* VIEW FULL NOTE */
+
+.view-full-note-button {
+    background-color: #FFD5D3;
+    color: #8A6D60;
+    border: 1px solid #FFABA8;
+}
+
+.view-full-note-button:hover {
+    background-color: #FFABA8;
+    color: white;
+}
+
+/* REMOVE NOTE */
+
+.remove-note-button {
+    margin: 0;
+    background-color: #FFF8F2;
+    color: #8A6D60;
+    border: 1px solid #E8DCCF;
+}
+
+.remove-note-button:hover {
+    background-color: #F5E8DC;
+}
+
+/* ==============================
+   FULL NOTE MODAL
+============================== */
+
+.full-note-modal {
+    max-width: 600px;
+    max-height: 85vh;
+}
+
+.full-note-modal .book-modal-header {
+    margin-bottom: 15px;
+}
+
+.full-note-content {
+    max-height: 60vh;
+    overflow-y: auto;
+    padding: 22px;
+
+    background-color: #FFFCF8;
+    border: 1px solid #FFABA8;
+    border-radius: 14px;
+
+    color: #6F5A50;
+    font-size: 14px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
+.full-note-content::-webkit-scrollbar {
+    width: 7px;
+}
+
+.full-note-content::-webkit-scrollbar-track {
+    background-color: #FFF4E9;
+    border-radius: 10px;
+}
+
+.full-note-content::-webkit-scrollbar-thumb {
+    background-color: #FFABA8;
+    border-radius: 10px;
+}
+
+/* ==============================
+   ADD NOTE MODAL
+============================== */
+
+.add-note-modal {
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.add-note-modal::-webkit-scrollbar {
+    width: 7px;
+}
+
+.add-note-modal::-webkit-scrollbar-thumb {
+    background-color: #FFABA8;
+    border-radius: 10px;
+}
+
+.add-note-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.note-form-field {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.note-form-field label {
+    color: #8A6D60;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.note-title-input,
+.note-content-input {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #E8DCCF;
+    border-radius: 10px;
+    background-color: #FFFCF8;
+    color: #6F5A50;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+.note-title-input:focus,
+.note-content-input:focus {
+    outline: none;
+    border-color: #FFABA8;
+}
+
+.note-content-input {
+    min-height: 220px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+/* ADD NOTE BUTTONS */
+
+.add-note-modal-actions {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+    margin-top: 8px;
+}
+
+.add-note-submit-button,
+.add-note-modal-actions .cancel-delete-button {
+    flex: 1;
+    width: 50%;
+    min-width: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 13px 15px;
+    margin: 0;
+
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.add-note-submit-button {
+    background-color: #FFABA8;
+    color: white;
+    border: none;
+}
+
+.add-note-submit-button:hover {
+    background-color: #F39895;
+}
+
+.add-note-modal-actions .cancel-delete-button {
+    background-color: #FFF8F2;
+    color: #8A6D60;
+    border: 1px solid #E8DCCF;
+}
+
+.add-note-modal-actions .cancel-delete-button:hover {
+    background-color: #F5E8DC;
+}
+
+/* RESPONSIVE NOTES */
+
+@media (max-width: 600px) {
+    .notes-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .note-card {
+        height: 300px;
+    }
+
+    .add-note-modal {
+        padding: 22px 18px;
+    }
+
+    .add-note-modal-actions {
+        flex-direction: column;
+    }
+
+    .add-note-submit-button,
+    .add-note-modal-actions .cancel-delete-button {
+        width: 100%;
+    }
+}
+

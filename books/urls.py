@@ -2,12 +2,13 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
-    # BUSINESS LOGIC: Save a selected Google Books result to the user's bookshelf
     path('add/', views.add_book_from_search, name='add_book_from_search'),
-    
-    # BUSINESS LOGIC: Edit a book that belongs to the logged-in user
     path('<int:book_id>/edit/', views.edit_book, name='edit_book'),
-
-    # BUSINESS LOGIC: Remove a book that belongs to the logged-in user
     path('<int:book_id>/delete/', views.delete_book, name='delete_book'),
+
+    # NOTES
+    path('<int:book_id>/notes/', views.book_notes, name='book_notes'),
+    path('<int:book_id>/notes/add/', views.add_note, name='add_note'),
+    path('<int:book_id>/notes/<int:note_id>/delete/', views.delete_note, name='delete_note'),
+
 ]

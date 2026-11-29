@@ -114,7 +114,7 @@
                                 <p class="book-author">{{ book.author }}</p>
 
                                 <div class="book-card-actions">
-                                    <a href="{% url 'edit_book' book.book_id %}" class="view-notes-button">View Notes</a>
+                                    <a href="{% url 'book_notes' book.book_id %}" class="view-notes-button">View Notes</a>
                                     <a href="#deleteBook{{ book.book_id }}" class="delete-book-link">Remove</a>
                                 </div>
 

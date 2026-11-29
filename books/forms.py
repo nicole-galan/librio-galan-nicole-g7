@@ -106,3 +106,35 @@ class AddFromSearchForm(DescriptionLimitMixin, forms.ModelForm):
             raise forms.ValidationError(f'“{title}” is already on your shelf.')
 
         return cleaned_data
+
+    
+from django import forms
+from .models import Note
+
+
+class NoteForm(forms.ModelForm):
+    class Meta:
+        model = Note
+        fields = ['title', 'content']
+        widgets = {
+            'title': forms.TextInput(attrs={
+                'placeholder': 'Note title',
+                'class': 'note-title-input'
+            }),
+            'content': forms.Textarea(attrs={
+                'placeholder': 'Write your thoughts, feelings, or annotations...',
+                'class': 'note-content-input'
+            }),
+        }
+
+    def clean_title(self):
+        title = self.cleaned_data['title'].strip()
+        if not title:
+            raise forms.ValidationError('Please enter a note title.')
+        return title
+
+    def clean_content(self):
+        content = self.cleaned_data['content'].strip()
+        if not content:
+            raise forms.ValidationError('Please write something in your note.')
+        return content

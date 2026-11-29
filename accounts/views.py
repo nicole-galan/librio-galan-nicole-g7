@@ -107,3 +107,6 @@ def user_profile(request):
         form = UserProfileForm(instance=request.user)
 
     return render(request, 'accounts/profile.html', {'form': form})
+
+
+
