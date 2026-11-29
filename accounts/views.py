@@ -64,6 +64,14 @@ def reader_dashboard(request):
         except Exception as e:
             search_error = str(e)
 
+            # BUSINESS LOGIC: Mark results the user has already saved
+            saved_ids = set(
+                books.exclude(google_book_id='').values_list('google_book_id', flat=True)
+            )
+
+            for book in results:
+                book['saved'] = book['google_book_id'] in saved_ids
+
     return render(request, 'accounts/reader_dashboard.html', {
         'books': books,
         'modal_open': modal_open,

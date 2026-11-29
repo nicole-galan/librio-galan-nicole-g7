@@ -1,5 +1,6 @@
-from django.db import models
 from django.conf import settings
+from django.db import models
+from django.db.models import Q
 
 
 class Book(models.Model):
@@ -11,6 +12,9 @@ class Book(models.Model):
         related_name='books'
     )
 
+    # Google Books volume ID; blank for books that were not added from a search.
+    google_book_id = models.CharField(max_length=64, blank=True)
+
     title = models.CharField(max_length=255)
     author = models.CharField(max_length=255)
     description = models.TextField(blank=True)
@@ -18,6 +22,16 @@ class Book(models.Model):
 
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints = [
+            # DATABASE RULE: one user cannot save the same Google Books volume twice.
+            models.UniqueConstraint(
+                fields=['user', 'google_book_id'],
+                condition=~Q(google_book_id=''),
+                name='unique_google_book_per_user',
+            ),
+        ]
 
     def __str__(self):
         return self.title

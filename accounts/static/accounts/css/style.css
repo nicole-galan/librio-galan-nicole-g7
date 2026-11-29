@@ -463,7 +463,6 @@ form button:hover {
     }
 }
 
-
 /* ==============================
    LIBRIO DASHBOARD
 ============================== */
@@ -929,7 +928,21 @@ form button:hover {
     z-index: 1000;
 }
 
+/* Show modal when its ID is targeted in the URL */
+
+.book-modal-overlay:target {
+    display: flex;
+}
+
+.modal-backdrop-link {
+    position: absolute;
+    inset: 0;
+    cursor: default;
+}
+
 .book-modal {
+    position: relative;
+    z-index: 1;
     width: 100%;
     max-width: 550px;
     max-height: 75vh;
@@ -979,6 +992,7 @@ form button:hover {
     display: flex;
     justify-content: center;
     align-items: center;
+    text-decoration: none;
 }
 
 .close-modal-button:hover {
@@ -1080,58 +1094,8 @@ form button:hover {
     line-height: 1.5;
 }
 
-/* RESPONSIVE MODAL */
+/* SEARCH RESULT CARDS */
 
-@media (max-width: 600px) {
-
-    .book-modal {
-        padding: 22px 18px;
-        max-height: 85vh;
-    }
-
-    .book-modal-header h2 {
-        font-size: 23px;
-    }
-
-    .modal-search-form {
-        flex-direction: column;
-    }
-
-    .modal-search-form button {
-        width: 100%;
-    }
-
-/* ---------- Add-book modal ---------- */
-.book-modal-overlay:target {
-    display: flex;
-}
-
-.modal-backdrop-link {
-    position: absolute;
-    inset: 0;
-    cursor: default;
-}
-
-.book-modal {
-    position: relative;
-    z-index: 1;
-}
-
-a.add-book-button {
-    display: inline-block;
-    text-decoration: none;
-    text-align: center;
-}
-
-a.close-modal-button {
-    text-decoration: none;
-}
-
-.dashboard-messages {
-    margin-bottom: 16px;
-}
-
-/* ---------- Search result cards in the modal ---------- */
 .result-card {
     display: flex;
     gap: 16px;
@@ -1202,7 +1166,8 @@ a.close-modal-button {
     color: white;
 }
 
-/* ---------- Bookshelf cards ---------- */
+/* BOOKSHELF CARDS */
+
 .book-cover:has(img) {
     padding: 0;
     overflow: hidden;
@@ -1223,12 +1188,15 @@ a.close-modal-button {
 }
 
 .empty-shelf {
+    width: 100%;
     padding: 40px 0;
+    margin: 0 auto;
     text-align: center;
     color: #8A6D60;
 }
 
-/* ---------- Edit book form ---------- */
+/* EDIT BOOK FORM */
+
 .book-form {
     max-width: 560px;
 }
@@ -1293,4 +1261,30 @@ a.close-modal-button {
     background-color: #fdecea;
 }
 
+.on-shelf-label {
+    margin-top: 10px;
+    color: #2e7d32;
+    font-size: 14px;
+}
+
+/* RESPONSIVE MODAL */
+
+@media (max-width: 600px) {
+
+    .book-modal {
+        padding: 22px 18px;
+        max-height: 85vh;
+    }
+
+    .book-modal-header h2 {
+        font-size: 23px;
+    }
+
+    .modal-search-form {
+        flex-direction: column;
+    }
+
+    .modal-search-form button {
+        width: 100%;
+    }
 }

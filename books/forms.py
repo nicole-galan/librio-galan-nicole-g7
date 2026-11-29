@@ -1,7 +1,25 @@
 from django import forms
+
+from .duplicates import is_duplicate
 from .models import Book
 
-class BookForm(forms.ModelForm):
+MAX_DESCRIPTION_LENGTH = 5000
+
+
+class DescriptionLimitMixin:
+
+    def clean_description(self):
+        description = self.cleaned_data.get('description', '').strip()
+
+        if len(description) > MAX_DESCRIPTION_LENGTH:
+            raise forms.ValidationError(
+                f'The description must be {MAX_DESCRIPTION_LENGTH} characters or fewer.'
+            )
+
+        return description
+
+
+class BookForm(DescriptionLimitMixin, forms.ModelForm):
 
     class Meta:
         model = Book
@@ -19,9 +37,72 @@ class BookForm(forms.ModelForm):
                 'rows': 4
             }),
         }
-class AddFromSearchForm(forms.ModelForm):
+
+        error_messages = {
+            'title': {
+                'required': 'Please enter the book title.',
+                'max_length': 'The title must be 255 characters or fewer.',
+            },
+            'author': {
+                'required': 'Please enter the author name.',
+                'max_length': 'The author name must be 255 characters or fewer.',
+            },
+        }
+
+    def __init__(self, *args, user=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.user = user
+
+    def clean(self):
+        cleaned_data = super().clean()
+
+        title = cleaned_data.get('title')
+        author = cleaned_data.get('author')
+
+        # BUSINESS LOGIC: Prevent the same user from saving the same book twice
+        if self.user and title and author and is_duplicate(
+            self.user, title, author, exclude_pk=self.instance.pk
+        ):
+            raise forms.ValidationError(
+                'You already have a book with this title and author on your shelf.'
+            )
+
+        return cleaned_data
+
+
+class AddFromSearchForm(DescriptionLimitMixin, forms.ModelForm):
     """Validates the hidden fields sent by the "Add to my shelf" buttons."""
 
     class Meta:
         model = Book
-        fields = ['title', 'author', 'description', 'thumbnail']
+        fields = ['google_book_id', 'title', 'author', 'description', 'thumbnail']
+
+        error_messages = {
+            'title': {
+                'required': 'The book has no title, so it cannot be added.',
+                'max_length': 'The title must be 255 characters or fewer.',
+            },
+            'author': {
+                'required': 'The book has no author, so it cannot be added.',
+                'max_length': 'The author name must be 255 characters or fewer.',
+            },
+        }
+
+    def __init__(self, *args, user=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.user = user
+
+    def clean(self):
+        cleaned_data = super().clean()
+
+        title = cleaned_data.get('title')
+        author = cleaned_data.get('author')
+        google_book_id = cleaned_data.get('google_book_id', '')
+
+        # BUSINESS LOGIC: Prevent duplicates on this user's shelf
+        if self.user and title and author and is_duplicate(
+            self.user, title, author, google_book_id
+        ):
+            raise forms.ValidationError(f'“{title}” is already on your shelf.')
+
+        return cleaned_data

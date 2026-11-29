@@ -214,15 +214,20 @@
                                     {{ book.description|truncatewords:25 }}
                                 </p>
 
-                                <form method="POST" action="{% url 'add_book_from_search' %}" class="add-to-shelf-form">
-                                    {% csrf_token %}
-                                    <input type="hidden" name="q" value="{{ query }}">
-                                    <input type="hidden" name="title" value="{{ book.title }}">
-                                    <input type="hidden" name="author" value="{{ book.authors|join:', '|default:'Unknown Author' }}">
-                                    <input type="hidden" name="description" value="{{ book.description|truncatechars:2000 }}">
-                                    <input type="hidden" name="thumbnail" value="{{ book.thumbnail }}">
-                                    <button type="submit" class="add-to-shelf-button">+ Add to my shelf</button>
-                                </form>
+                                {% if book.saved %}
+                                    <p class="on-shelf-label">✓ Already on your shelf</p>
+                                {% else %}
+                                    <form method="POST" action="{% url 'add_book_from_search' %}" class="add-to-shelf-form">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="q" value="{{ query }}">
+                                        <input type="hidden" name="google_book_id" value="{{ book.google_book_id }}">
+                                        <input type="hidden" name="title" value="{{ book.title }}">
+                                        <input type="hidden" name="author" value="{{ book.authors|join:', '|default:'Unknown Author' }}">
+                                        <input type="hidden" name="description" value="{{ book.description|truncatechars:2000 }}">
+                                        <input type="hidden" name="thumbnail" value="{{ book.thumbnail }}">
+                                        <button type="submit" class="add-to-shelf-button">+ Add to my shelf</button>
+                                    </form>
+                                {% endif %}
                             </div>
 
                         </article>
