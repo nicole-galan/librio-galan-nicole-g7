@@ -130,3 +130,10 @@ MAILERS = {
 }
 
 AUTH_USER_MODEL = 'accounts.User'
+
+# Authentication
+LOGIN_URL = 'login'
+
+# Cookie security (off in local development, on when DEBUG is False)
+SESSION_COOKIE_SECURE = not DEBUG
+CSRF_COOKIE_SECURE = not DEBUG
