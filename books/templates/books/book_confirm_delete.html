@@ -1,0 +1,83 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Remove Book | LIBRIO</title>
+    <link rel="stylesheet" href="{% static 'accounts/css/style.css' %}">
+</head>
+
+<body class="search-page">
+
+    <div class="dashboard-container">
+
+        <!-- SIDEBAR -->
+        <aside class="dashboard-sidebar">
+
+            <div class="sidebar-logo">
+                <img src="{% static 'assets/librio-logo.png' %}" alt="LIBRIO Logo">
+            </div>
+
+            <nav class="sidebar-navigation">
+                <a href="{% url 'reader_dashboard' %}" class="sidebar-link">
+                    <span>▮</span>Dashboard
+                </a>
+
+                <a href="{% url 'profile' %}" class="sidebar-link">
+                    <span>▮</span>Profile
+                </a>
+            </nav>
+
+            <div class="sidebar-logout">
+                <form method="POST" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="logout-button">
+                        <span>⇥</span>Log out
+                    </button>
+                </form>
+            </div>
+
+            <img src="{% static 'assets/dashboard-sidebar.png' %}" alt="" class="sidebar-decoration">
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="search-main">
+
+            <header class="search-header">
+                <div>
+                    <h1>Remove Book</h1>
+                    <p>Please confirm before this book leaves your shelf.</p>
+                </div>
+
+                <a href="{% url 'reader_dashboard' %}" class="back-dashboard-button">
+                    ← Back to Dashboard
+                </a>
+            </header>
+
+            <section class="search-section">
+
+                <div class="search-heading">
+                    <h2>Remove “{{ book.title }}”?</h2>
+                    <p>By {{ book.author }}. This removes the book from your shelf and cannot be undone.</p>
+                </div>
+
+                <form method="POST" class="book-form-actions">
+                    {% csrf_token %}
+                    <button type="submit" class="delete-confirm-button">Yes, remove it</button>
+                    <a href="{% url 'reader_dashboard' %}" class="cancel-link">Cancel</a>
+                </form>
+
+            </section>
+
+            <footer class="dashboard-footer">
+                All rights reserved. 2026 LIBRIO.
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+</html>
