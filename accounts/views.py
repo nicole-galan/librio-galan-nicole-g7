@@ -3,6 +3,7 @@ from django.contrib.auth import login, logout
 from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponseForbidden
+from books.services import search_google_books
 from .forms import UserRegistrationForm, UserProfileForm
 from .models import User
 from django.contrib import messages
@@ -46,8 +47,25 @@ def reader_dashboard(request):
     if request.user.role != User.Role.READER:
         return HttpResponseForbidden('You are not allowed to access this page.')
 
-    return render(request, 'accounts/reader_dashboard.html')
+    # The add-book modal is opened by a "?q=" in the URL (no JavaScript needed)
+    modal_open = 'q' in request.GET
+    query = request.GET.get('q', '').strip()
+    results = []
+    search_error = None
 
+    if query:
+        try:
+            # BUSINESS LOGIC: Search Google Books using the reader's query
+            results = search_google_books(query)
+        except Exception as e:
+            search_error = str(e)
+
+    return render(request, 'accounts/reader_dashboard.html', {
+        'modal_open': modal_open,
+        'query': query,
+        'results': results,
+        'search_error': search_error,
+    })
 
 @login_required
 def admin_dashboard(request):

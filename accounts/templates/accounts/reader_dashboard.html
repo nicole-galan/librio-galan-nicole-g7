@@ -75,9 +75,7 @@
                     <p>This is your space.</p>
                 </div>
 
-                <a href="{% url 'search_books' %}" class="add-book-button">
-                    + Add a book
-                </a>
+                <a href="#bookModal" class="add-book-button">+ Add a book</a>
 
             </header>
 
@@ -155,6 +153,116 @@
             </footer>
 
         </main>
+
+    </div>
+
+
+    <!-- ADD BOOK MODAL -->
+    <div class="book-modal-overlay" id="bookModal">
+
+        <!-- Clicking outside the modal closes it -->
+        <a href="{% url 'reader_dashboard' %}" class="modal-backdrop-link" aria-label="Close"></a>
+
+        <div class="book-modal">
+
+            <!-- MODAL HEADER -->
+            <div class="book-modal-header">
+                <div>
+                    <h2>Find Your Next Read</h2>
+                    <p>Discover a new story for your bookshelf.</p>
+                </div>
+
+                <a href="{% url 'reader_dashboard' %}" class="close-modal-button" aria-label="Close">
+                    &times;
+                </a>
+            </div>
+
+            <!-- SEARCH FORM -->
+            <form class="modal-search-form" method="GET" action="{% url 'reader_dashboard' %}#bookModal">
+                <input
+                    type="text"
+                    name="q"
+                    value="{{ query }}"
+                    placeholder="Search by book title or author..."
+                    required
+                >
+                <button type="submit">Search</button>
+            </form>
+
+            <!-- SEARCH RESULTS -->
+            <div class="modal-search-results">
+
+                {% if modal_open and messages %}
+                    <div class="dashboard-messages">
+                        {% for message in messages %}
+                            <p class="{% if message.tags == 'error' %}error-message{% else %}success-message{% endif %}">
+                                {{ message }}
+                            </p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                {% if search_error %}
+
+                    <p class="error-message">{{ search_error }}</p>
+
+                {% elif results %}
+
+                    {% for book in results %}
+                        <article class="result-card">
+
+                            <div class="result-cover">
+                                {% if book.thumbnail %}
+                                    <img src="{{ book.thumbnail }}" alt="{{ book.title }} cover">
+                                {% else %}
+                                    No cover
+                                {% endif %}
+                            </div>
+
+                            <div class="result-details">
+                                <h3>{{ book.title }}</h3>
+                                <p class="result-author">
+                                    {{ book.authors|join:", "|default:"Unknown Author" }}
+                                </p>
+                                <p class="result-description">
+                                    {{ book.description|truncatewords:25 }}
+                                </p>
+
+                                <form method="POST" action="{% url 'add_book_from_search' %}" class="add-to-shelf-form">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="q" value="{{ query }}">
+                                    <input type="hidden" name="title" value="{{ book.title }}">
+                                    <input type="hidden" name="author" value="{{ book.authors|join:', '|default:'Unknown Author' }}">
+                                    <input type="hidden" name="description" value="{{ book.description|truncatechars:2000 }}">
+                                    <input type="hidden" name="thumbnail" value="{{ book.thumbnail }}">
+                                    <button type="submit" class="add-to-shelf-button">+ Add to my shelf</button>
+                                </form>
+                            </div>
+
+                        </article>
+                    {% endfor %}
+
+                {% elif query %}
+
+                    <div class="modal-empty-state">
+                        <span>🔍</span>
+                        <h3>No books found</h3>
+                        <p>Try another title or author name.</p>
+                    </div>
+
+                {% else %}
+
+                    <div class="modal-empty-state">
+                        <span>📖</span>
+                        <h3>Your next favorite book awaits!</h3>
+                        <p>Search for a book title or author to get started.</p>
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
 
     </div>
 

@@ -19,3 +19,9 @@ class BookForm(forms.ModelForm):
                 'rows': 4
             }),
         }
+class AddFromSearchForm(forms.ModelForm):
+    """Validates the hidden fields sent by the "Add to my shelf" buttons."""
+
+    class Meta:
+        model = Book
+        fields = ['title', 'author', 'description', 'thumbnail']

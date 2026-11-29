@@ -571,7 +571,7 @@ form button:hover {
 }
 
 .logout-button:hover {
-    color: #FF8988;
+    color: white;
 }
 
 /* SIDEBAR DECORATION */
@@ -625,7 +625,8 @@ form button:hover {
 .add-book-button {
     background-color: #FFD5D3;
     color: #FF8988;
-    text-decoration: none;
+    border: none;
+    cursor: pointer;
     padding: 15px 26px;
     border-radius: 32px;
     font-family: Georgia, serif;
@@ -908,6 +909,297 @@ form button:hover {
     .dashboard-footer {
         font-size: 10px;
     }
+}
+
+/* ==============================
+   ADD BOOK MODAL
+============================== */
+
+.book-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(57, 42, 35, 0.45);
+    backdrop-filter: blur(3px);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.book-modal {
+    width: 100%;
+    max-width: 550px;
+    max-height: 75vh;
+    background-color: #FFFCF8;
+    border: 2px solid #FFABA8;
+    border-radius: 22px;
+    padding: 28px;
+    box-shadow: 0 12px 35px rgba(89, 70, 56, 0.20);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* MODAL HEADER */
+
+.book-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.book-modal-header h2 {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    font-weight: normal;
+    color: #8A6D60;
+    margin-bottom: 7px;
+}
+
+.book-modal-header p {
+    font-size: 14px;
+    color: #A58B78;
+}
+
+.close-modal-button {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: #FFD5D3;
+    color: #8A6D60;
+    font-size: 24px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.close-modal-button:hover {
+    background-color: #FFABA8;
+    color: white;
+}
+
+/* MODAL SEARCH FORM */
+
+.modal-search-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.modal-search-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px 15px;
+    border: 1px solid #E8DCCF;
+    border-radius: 10px;
+    background-color: #FFF9EF;
+    color: #594638;
+    font-size: 14px;
+}
+
+.modal-search-form input:focus {
+    outline: none;
+    border-color: #FFABA8;
+    box-shadow: 0 0 0 3px rgba(255, 171, 168, 0.15);
+}
+
+.modal-search-form button {
+    width: auto;
+    padding: 12px 22px;
+    margin: 0;
+    border-radius: 10px;
+    background-color: #FFABA8;
+    color: #594638;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.modal-search-form button:hover {
+    background-color: #F39895;
+}
+
+/* SCROLLABLE SEARCH RESULTS */
+
+.modal-search-results {
+    min-height: 220px;
+    max-height: 380px;
+    overflow-y: auto;
+    padding-right: 8px;
+}
+
+.modal-search-results::-webkit-scrollbar {
+    width: 7px;
+}
+
+.modal-search-results::-webkit-scrollbar-track {
+    background-color: #FFF4E9;
+    border-radius: 10px;
+}
+
+.modal-search-results::-webkit-scrollbar-thumb {
+    background-color: #FFABA8;
+    border-radius: 10px;
+}
+
+/* EMPTY SEARCH STATE */
+
+.modal-empty-state {
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.modal-empty-state span {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.modal-empty-state h3 {
+    font-family: Georgia, serif;
+    font-size: 19px;
+    font-weight: normal;
+    color: #8A6D60;
+    margin-bottom: 8px;
+}
+
+.modal-empty-state p {
+    font-size: 13px;
+    color: #A58B78;
+    line-height: 1.5;
+}
+
+/* RESPONSIVE MODAL */
+
+@media (max-width: 600px) {
+
+    .book-modal {
+        padding: 22px 18px;
+        max-height: 85vh;
+    }
+
+    .book-modal-header h2 {
+        font-size: 23px;
+    }
+
+    .modal-search-form {
+        flex-direction: column;
+    }
+
+    .modal-search-form button {
+        width: 100%;
+    }
+
+/* ---------- Add-book modal ---------- */
+.book-modal-overlay:target {
+    display: flex;
+}
+
+.modal-backdrop-link {
+    position: absolute;
+    inset: 0;
+    cursor: default;
+}
+
+.book-modal {
+    position: relative;
+    z-index: 1;
+}
+
+a.add-book-button {
+    display: inline-block;
+    text-decoration: none;
+    text-align: center;
+}
+
+a.close-modal-button {
+    text-decoration: none;
+}
+
+.dashboard-messages {
+    margin-bottom: 16px;
+}
+
+/* ---------- Search result cards in the modal ---------- */
+.result-card {
+    display: flex;
+    gap: 16px;
+    padding: 14px;
+    margin-bottom: 12px;
+    border: 1.5px solid #E8DCCF;
+    border-radius: 16px;
+    text-align: left;
+}
+
+.result-cover {
+    flex: 0 0 70px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 8px;
+    background-color: #FFF4D9;
+    color: #8A6D60;
+    font-size: 11px;
+    text-align: center;
+}
+
+.result-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.result-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.result-details h3 {
+    margin: 0 0 4px;
+    font-size: 16px;
+    color: #594638;
+}
+
+.result-author {
+    margin: 0 0 6px;
+    color: #8A6D60;
+    font-size: 14px;
+}
+
+.result-description {
+    margin: 0 0 10px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #A58B78;
+}
+
+.add-to-shelf-button {
+    padding: 8px 18px;
+    border: none;
+    border-radius: 24px;
+    background-color: #FFD5D3;
+    color: #FF8988;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.add-to-shelf-button:hover {
+    background-color: #FFABA8;
+    color: white;
 }
 
 }

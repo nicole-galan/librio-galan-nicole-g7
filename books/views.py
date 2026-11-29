@@ -1,65 +1,32 @@
-from django.shortcuts import render, redirect
-from django.contrib.auth.decorators import login_required
+from urllib.parse import urlencode
+
 from django.contrib import messages
-from .services import search_google_books
+from django.contrib.auth.decorators import login_required
+from django.shortcuts import redirect
+from django.urls import reverse
+from django.views.decorators.http import require_POST
 
-from .models import Book
-from .forms import BookForm
-
-
-@login_required
-def book_list(request):
-    # BUSINESS LOGIC: Display only books owned by the logged-in user
-    books = Book.objects.filter(user=request.user).order_by('-created_at')
-
-    return render(request, 'books/book_list.html', {
-        'books': books
-    })
+from .forms import AddFromSearchForm
 
 
 @login_required
-def add_book(request):
-    if request.method == 'POST':
-        form = BookForm(request.POST)
+@require_POST
+def add_book_from_search(request):
+    query = request.POST.get('q', '').strip()
+    form = AddFromSearchForm(request.POST)
 
-        if form.is_valid():
-            # BUSINESS LOGIC: Automatically assign the logged-in user as the book owner
-            book = form.save(commit=False)
-            book.user = request.user
-            book.save()
+    if form.is_valid():
+        # BUSINESS LOGIC: Save the selected book under the logged-in user
+        book = form.save(commit=False)
+        book.user = request.user
+        book.save()
 
-            messages.success(request, 'Book added successfully!')
-            return redirect('book_list')
-
+        messages.success(request, f'“{book.title}” was added to your shelf.')
     else:
-        form = BookForm()
+        for field, errors in form.errors.items():
+            for error in errors:
+                label = '' if field == '__all__' else f'{field.replace("_", " ").capitalize()}: '
+                messages.error(request, f'{label}{error}')
 
-    return render(request, 'books/book_form.html', {
-        'form': form,
-        'page_title': 'Add Book'
-    })
-
-
-@login_required
-def search_books(request):
-    query = request.GET.get('q', '').strip()
-    books = []
-    error = None
-
-    if query:
-        try:
-            # BUSINESS LOGIC: Search Google Books using the reader's query
-            books = search_google_books(query)
-
-            if not books:
-                messages.info(request, 'No matching books found.')
-
-        except Exception as e:
-            error = str(e)
-            messages.error(request, error)
-
-    return render(request, 'books/search_books.html', {
-        'query': query,
-        'books': books
-    })
-
+    # Go back to the dashboard with the add-book modal still open on the same search
+    return redirect(f"{reverse('reader_dashboard')}?{urlencode({'q': query})}#bookModal")
