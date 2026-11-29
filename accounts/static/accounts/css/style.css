@@ -1202,4 +1202,30 @@ a.close-modal-button {
     color: white;
 }
 
+/* ---------- Bookshelf cards ---------- */
+.book-cover:has(img) {
+    padding: 0;
+    overflow: hidden;
+}
+
+.book-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+}
+
+.book-description {
+    margin: 8px 0 14px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #8A6D60;
+}
+
+.empty-shelf {
+    padding: 40px 0;
+    text-align: center;
+    color: #8A6D60;
+}
+
 }

@@ -7,6 +7,7 @@ from books.services import search_google_books
 from .forms import UserRegistrationForm, UserProfileForm
 from .models import User
 from django.contrib import messages
+from books.models import Book
 
 
 def register(request):
@@ -45,7 +46,10 @@ def user_login(request):
 @login_required
 def reader_dashboard(request):
     if request.user.role != User.Role.READER:
-        return HttpResponseForbidden('You are not allowed to access this page.')
+        return HttpResponseForbidden('You are not auithorized to access this page.')
+
+    # SECURITY: Only the logged-in user's own books are loaded
+    books = Book.objects.filter(user=request.user).order_by('-created_at')
 
     # The add-book modal is opened by a "?q=" in the URL (no JavaScript needed)
     modal_open = 'q' in request.GET
@@ -61,6 +65,7 @@ def reader_dashboard(request):
             search_error = str(e)
 
     return render(request, 'accounts/reader_dashboard.html', {
+        'books': books,
         'modal_open': modal_open,
         'query': query,
         'results': results,

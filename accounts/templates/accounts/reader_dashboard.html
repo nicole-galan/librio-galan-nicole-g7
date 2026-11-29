@@ -80,70 +80,51 @@
             </header>
 
             <!-- YOUR READS -->
-            <section class="reads-section">
+            <<section class="reads-section">
 
                 <h2>Your Reads</h2>
 
-                <div class="book-grid">
+                {% if messages and not modal_open %}
+                    <div class="dashboard-messages">
+                        {% for message in messages %}
+                            <p class="{% if message.tags == 'error' %}error-message{% else %}success-message{% endif %}">
+                                {{ message }}
+                            </p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
 
-                    <!-- BOOK 1 -->
-                    <article class="book-card">
+                {% if books %}
+                    <div class="book-grid">
 
-                        <div class="book-cover book-cover-one">
-                            <span>Still<br>With<br>You</span>
-                            <small>FIRE DEMENTICA</small>
-                        </div>
+                        {% for book in books %}
+                            <article class="book-card">
 
-                        <h3>Still With You</h3>
-                        <p class="book-author">Fire Dementica</p>
+                                <div class="book-cover {% cycle 'book-cover-one' 'book-cover-two' 'book-cover-three' %}">
+                                    {% if book.thumbnail %}
+                                        <img src="{{ book.thumbnail }}" alt="{{ book.title }} cover">
+                                    {% else %}
+                                        <span>{{ book.title|truncatechars:28 }}</span>
+                                        <small>{{ book.author|truncatechars:24|upper }}</small>
+                                    {% endif %}
+                                </div>
 
-                        <p class="book-status currently-reading">
-                            Currently Reading
-                        </p>
+                                <h3>{{ book.title }}</h3>
+                                <p class="book-author">{{ book.author }}</p>
 
-                        <a href="#" class="view-notes-button">View notes</a>
+                                {% if book.description %}
+                                    <p class="book-description">{{ book.description|truncatewords:18 }}</p>
+                                {% endif %}
 
-                    </article>
+                            </article>
+                        {% endfor %}
 
-                    <!-- BOOK 2 -->
-                    <article class="book-card">
-
-                        <div class="book-cover book-cover-two">
-                            <span>YOU'VE<br>REACHED<br>SAM</span>
-                            <small>DUSTIN THAO</small>
-                        </div>
-
-                        <h3>You've Reached Sam</h3>
-                        <p class="book-author">Dustin Thao</p>
-
-                        <p class="book-status completed">
-                            Completed
-                        </p>
-
-                        <a href="#" class="view-notes-button">View notes</a>
-
-                    </article>
-
-                    <!-- BOOK 3 -->
-                    <article class="book-card">
-
-                        <div class="book-cover book-cover-three">
-                            <span>Why<br>Don't<br>We?</span>
-                            <small>WINTER SONATA</small>
-                        </div>
-
-                        <h3>Why Don't We?</h3>
-                        <p class="book-author">Winter Sonata</p>
-
-                        <p class="book-status completed">
-                            Completed
-                        </p>
-
-                        <a href="#" class="view-notes-button">View notes</a>
-
-                    </article>
-
-                </div>
+                    </div>
+                {% else %}
+                    <p class="empty-shelf">
+                        Your shelf is empty. Add a book to fill your corner.
+                    </p>
+                {% endif %}
 
             </section>
 
