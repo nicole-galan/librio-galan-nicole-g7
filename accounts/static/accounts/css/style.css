@@ -1,4 +1,8 @@
 
+/* ==============================
+   GLOBAL STYLES
+============================== */
+
 * {
     margin: 0;
     padding: 0;
@@ -15,6 +19,10 @@ body {
     align-items: center;
     padding: 30px 15px;
 }
+
+/* ==============================
+   REGISTER PAGE
+============================== */
 
 .register-container {
     background-color: #FFFFFF;
@@ -43,8 +51,10 @@ body {
 }
 
 .register-content h2 {
-    font-size: 23px;
+    font-size: clamp(22px, 2.2vw, 34px);
     margin-bottom: 8px;
+    color: #594638;
+    text-align: center;
 }
 
 .subtitle {
@@ -87,8 +97,8 @@ form ul {
 form button {
     width: 100%;
     padding: 13px;
-    margin-top: 10px;
-    background-color: #E9C66B;
+    margin-top: 5px;
+    background-color: #FFABA8;
     color: #594638;
     border: none;
     border-radius: 10px;
@@ -98,7 +108,7 @@ form button {
 }
 
 form button:hover {
-    background-color: #DFC05F;
+    background-color: #F39895;
 }
 
 .login-text {
@@ -113,6 +123,13 @@ form button:hover {
     text-decoration: none;
 }
 
+.login-art {
+    display: block;
+    width: 100%;
+    max-width: clamp(250px, 35vw, 550px);
+    height: auto;
+    object-fit: contain;
+}
 
 .form-group {
     margin-bottom: 20px;
@@ -170,4 +187,727 @@ form button:hover {
     border-radius: 8px;
     margin-bottom: 15px;
     text-align: center;
+}
+
+/* ==============================
+   LIBRIO LOGIN PAGE
+============================== */
+
+.login-page {
+    margin: 0;
+    padding: 30px;
+    min-height: 100vh;
+    background-color: #F8EEE2;
+    color: #594638;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* MAIN LAYOUT */
+
+.login-layout {
+    width: 100%;
+    max-width: 1400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(20px, 5vw, 80px);
+    padding: clamp(10px, 3vw, 40px);
+}
+
+/* LEFT — BOOK ART */
+
+.login-art-section {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-art {
+    display: block;
+    width: 100%;
+    max-width: clamp(250px, 35vw, 550px);
+    height: auto;
+    object-fit: contain;
+}
+
+/* RIGHT — LOGIN CONTAINER */
+
+.login-card {
+    flex: 1;
+    width: 100%;
+    max-width: clamp(350px, 35vw, 550px);
+    padding: clamp(25px, 4vw, 55px);
+    background-color: #FFFCF8;
+    border: 2px solid #C9A58A;
+    border-radius: 22px;
+    box-shadow: 0 8px 25px rgba(89, 70, 56, 0.08);
+}
+
+/* BRAND */
+
+.login-brand {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.login-brand h1 {
+    font-size: clamp(26px, 2.5vw, 38px);
+    letter-spacing: 3px;
+    color: #8A654E;
+}
+
+.login-brand p {
+    font-size: 13px;
+    color: #FFABA8;
+    margin-top: 5px;
+}
+
+/* HEADING */
+
+.login-heading {
+    margin-bottom: 25px;
+}
+
+.login-heading h2 {
+    font-size: clamp(22px, 2.2vw, 34px);
+    margin-bottom: 8px;
+    color: #594638;
+    text-align: center;
+}
+
+.login-heading p {
+    font-size: 14px;
+    color: #A58B78;
+    text-align: center;
+}
+
+/* LOGIN FORM */
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.login-field {
+    margin-bottom: 18px;
+}
+
+.login-field label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #594638;
+}
+
+.login-field input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #E8DCCF;
+    border-radius: 9px;
+    background-color: #FFFCF7;
+    font-size: 14px;
+    color: #594638;
+}
+
+.login-field input:focus {
+    outline: none;
+    border-color: #D9A6B5;
+    box-shadow: 0 0 0 3px rgba(217, 166, 181, 0.15);
+}
+
+/* FORGOT PASSWORD */
+
+.forgot-password {
+    text-align: right;
+    margin-top: -5px;
+    margin-bottom: 15px;
+}
+
+.forgot-password a {
+    font-size: 13px;
+    color: #BD8295;
+    text-decoration: none;
+}
+
+.forgot-password a:hover {
+    text-decoration: underline;
+}
+
+/* LOGIN BUTTON */
+
+.login-button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 5px;
+    background-color: #FFABA8;
+    color: #594638;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.login-button:hover {
+    background-color: #F39895;
+}
+
+/* SIGNUP */
+
+.login-signup {
+    text-align: center;
+    font-size: 13px;
+    margin-top: 25px;
+    color: #A58B78;
+}
+
+.login-signup a {
+    color: #BD8295;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.login-signup a:hover {
+    text-decoration: underline;
+}
+
+/* MESSAGES AND ERRORS */
+
+.login-message {
+    background-color: #EAF5E9;
+    color: #477A50;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.login-error,
+.login-field .errorlist {
+    background-color: #FFF0F0;
+    color: #C65D5D;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-bottom: 15px;
+    list-style: none;
+}
+
+.login-field .errorlist {
+    margin-top: 8px;
+    margin-bottom: 0;
+}
+
+/* RESPONSIVE LOGIN */
+
+@media (max-width: 800px) {
+
+    .login-page {
+        padding: 20px;
+    }
+
+    .login-layout {
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .login-art {
+        max-width: 230px;
+    }
+
+    .login-card {
+        max-width: 480px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .login-page {
+        padding: 12px;
+    }
+
+    .login-art {
+        max-width: 180px;
+    }
+
+    .login-card {
+        padding: 28px 22px;
+    }
+}
+
+/* ==============================
+   LIBRIO SIGNUP PAGE
+============================== */
+
+@media (max-width: 600px) {
+
+    .register-container {
+        padding: 25px 20px;
+    }
+
+    .brand {
+        margin-bottom: 25px;
+    }
+
+    .brand h1 {
+        font-size: 28px;
+    }
+
+    .form-group input {
+        padding: 11px;
+    }
+}
+
+
+/* ==============================
+   LIBRIO DASHBOARD
+============================== */
+
+.dashboard-page {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    width: 100%;
+    background-color: #F8EEE2;
+    color: #8A6D60;
+    font-family: Arial, sans-serif;
+    display: block;
+}
+
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* SIDEBAR */
+
+.dashboard-sidebar {
+    width: clamp(230px, 17vw, 280px);
+    min-width: 230px;
+    min-height: 100vh;
+    background-color: #FFFCF8;
+    border: 2px solid #FFABA8;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.sidebar-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 38px 18px 32px;
+}
+
+.sidebar-logo img {
+    width: clamp(155px, 12vw, 195px);
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* SIDEBAR NAVIGATION */
+
+.sidebar-navigation {
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 16px;
+    border-radius: 24px;
+    color: #8A6D60;
+    font-family: Georgia, serif;
+    font-size: clamp(17px, 1.2vw, 20px);
+    text-decoration: none;
+}
+
+.sidebar-link span {
+    font-size: 17px;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+    background-color: #FFD5D3;
+    color: #FF8988;
+}
+
+/* LOGOUT */
+
+.sidebar-logout {
+    margin: 30px 20px 0;
+    padding-top: 18px;
+    border-top: 2px solid #FFD5D3;
+    z-index: 2;
+}
+
+.sidebar-logout form {
+    margin: 0;
+}
+
+.logout-button {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    background: none;
+    border: none;
+    color: #8A6D60;
+    font-family: Georgia, serif;
+    font-size: clamp(16px, 1.1vw, 19px);
+    cursor: pointer;
+}
+
+.logout-button:hover {
+    color: #FF8988;
+}
+
+/* SIDEBAR DECORATION */
+
+.sidebar-decoration {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* MAIN CONTENT */
+
+.dashboard-main {
+    flex: 1;
+    min-width: 0;
+    padding: clamp(25px, 2.8vw, 42px);
+    display: flex;
+    flex-direction: column;
+}
+
+/* HEADER */
+
+.dashboard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    margin-bottom: clamp(30px, 2.5vw, 40px);
+}
+
+.dashboard-greeting h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(38px, 3.1vw, 50px);
+    font-weight: normal;
+    margin: 0 0 9px;
+    color: #8A6D60;
+}
+
+.dashboard-greeting p {
+    font-size: clamp(16px, 1.1vw, 19px);
+    letter-spacing: 0.5px;
+    margin: 0;
+}
+
+/* ADD A BOOK BUTTON */
+
+.add-book-button {
+    background-color: #FFD5D3;
+    color: #FF8988;
+    text-decoration: none;
+    padding: 15px 26px;
+    border-radius: 32px;
+    font-family: Georgia, serif;
+    font-size: clamp(17px, 1.2vw, 20px);
+    font-weight: bold;
+    white-space: nowrap;
+    flex-shrink: 0;
+    box-shadow: 0 4px 10px rgba(89, 70, 56, 0.10);
+    transition: 0.2s ease;
+}
+
+.add-book-button:hover {
+    background-color: #FFABA8;
+    color: white;
+    transform: scale(1.03);
+}
+
+/* YOUR READS */
+
+.reads-section {
+    width: 100%;
+    background-color: #FFFCFA;
+    border: 2px solid #FFABA8;
+    border-radius: 22px;
+    padding: clamp(25px, 2.3vw, 35px);
+    box-shadow: 0 8px 14px rgba(89, 70, 56, 0.14);
+}
+
+.reads-section h2 {
+    text-align: center;
+    font-size: clamp(28px, 2.2vw, 34px);
+    font-weight: normal;
+    letter-spacing: 1px;
+    margin: 0 0 32px;
+}
+
+/* BOOK GRID */
+
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(16px, 1.7vw, 24px);
+}
+
+.book-card {
+    border: 1.5px solid #9B7C6D;
+    border-radius: 20px;
+    padding: clamp(17px, 1.7vw, 24px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    min-width: 0;
+}
+
+/* BOOK COVERS */
+
+.book-cover {
+    width: clamp(135px, 10.5vw, 170px);
+    max-width: 100%;
+    height: clamp(180px, 14.5vw, 225px);
+    border: 2px solid #FFABA8;
+    border-radius: 13px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 13px;
+    overflow: hidden;
+}
+
+.book-cover span {
+    font-family: Georgia, serif;
+    font-size: clamp(21px, 1.7vw, 27px);
+    font-weight: bold;
+    line-height: 1.15;
+}
+
+.book-cover small {
+    font-size: 10px;
+    letter-spacing: 1.3px;
+}
+
+.book-cover-one {
+    background: linear-gradient(145deg, #E5E8B5, #FFF0D7, #DCE9C4);
+    color: #68733E;
+}
+
+.book-cover-two {
+    background: linear-gradient(145deg, #283D76, #D88D9C);
+    color: white;
+}
+
+.book-cover-three {
+    background: linear-gradient(145deg, #9CD4F1, #E5F4FA);
+    color: #405B78;
+}
+
+/* BOOK INFORMATION */
+
+.book-card h3 {
+    font-size: clamp(17px, 1.3vw, 20px);
+    margin: 16px 0 6px;
+    color: #8A6D60;
+}
+
+.book-author {
+    font-size: clamp(13px, 1vw, 15px);
+    margin: 0;
+}
+
+.book-status {
+    font-size: clamp(14px, 1vw, 16px);
+    font-style: italic;
+    margin: 22px 0 13px;
+}
+
+.currently-reading {
+    color: #FF8988;
+}
+
+.completed {
+    color: #83C94E;
+}
+
+/* VIEW NOTES BUTTON */
+
+.view-notes-button {
+    width: 85%;
+    padding: 10px;
+    margin-top: auto;
+    border: 2px solid #FFE2A6;
+    border-radius: 28px;
+    background-color: #FFF4D9;
+    color: #8A6D60;
+    font-size: clamp(14px, 1vw, 16px);
+    text-decoration: none;
+}
+
+.view-notes-button:hover {
+    background-color: #FFE2A6;
+}
+
+/* FOOTER */
+
+.dashboard-footer {
+    margin-top: auto;
+    padding-top: 32px;
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+}
+
+/* ==============================
+   RESPONSIVE DASHBOARD
+============================== */
+
+@media (max-width: 1200px) {
+
+    .dashboard-sidebar {
+        width: 230px;
+        min-width: 230px;
+    }
+
+    .dashboard-main {
+        padding: 25px;
+    }
+
+    .dashboard-greeting h1 {
+        font-size: 40px;
+    }
+
+    .book-grid {
+        gap: 14px;
+    }
+
+    .book-card {
+        padding: 16px 10px;
+    }
+
+    .book-cover {
+        width: 135px;
+        height: 185px;
+    }
+}
+
+@media (max-width: 900px) {
+
+    .dashboard-container {
+        flex-direction: column;
+    }
+
+    .dashboard-sidebar {
+        width: 100%;
+        min-width: 0;
+        min-height: auto;
+    }
+
+    .sidebar-logo {
+        padding: 16px;
+    }
+
+    .sidebar-logo img {
+        width: 145px;
+    }
+
+    .sidebar-navigation {
+        flex-direction: row;
+        justify-content: center;
+        flex-wrap: wrap;
+        padding: 0 15px 15px;
+    }
+
+    .sidebar-link {
+        font-size: 16px;
+        padding: 10px 14px;
+    }
+
+    .sidebar-logout {
+        margin: 0 20px 15px;
+        padding-top: 12px;
+    }
+
+    .logout-button {
+        font-size: 16px;
+    }
+
+    .sidebar-decoration {
+        display: none;
+    }
+
+    .dashboard-main {
+        padding: 25px 20px;
+    }
+
+    .dashboard-header {
+        margin-bottom: 28px;
+    }
+
+    .book-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+
+    .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .dashboard-greeting h1 {
+        font-size: 34px;
+    }
+
+    .add-book-button {
+        font-size: 16px;
+        padding: 12px 21px;
+    }
+
+    .book-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .book-card {
+        max-width: 330px;
+        width: 100%;
+        margin: auto;
+    }
+
+    .reads-section {
+        padding: 20px 14px;
+    }
+
+    .reads-section h2 {
+        font-size: 26px;
+    }
+
+    .dashboard-footer {
+        font-size: 10px;
+    }
+}
+
 }

@@ -1,87 +1,100 @@
-
 {% load static %}
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Create Account | LIBRIO</title>
+    <title>Sign Up | LIBRIO</title>
+
     <link rel="stylesheet" href="{% static 'accounts/css/style.css' %}">
 </head>
-<body>
+<body class="login-page">
 
-    <div class="register-container">
+    <main class="login-layout">
 
-        <div class="brand">
-            <h1>LIBRIO</h1>
-            <p>Your Books, Your Corner.</p>
-        </div>
+        <!-- LEFT: BOOK ILLUSTRATION -->
+        <section class="login-art-section">
+            <img
+                src="{% static 'assets/welcome-art.png' %}"
+                alt="LIBRIO book illustration"
+                class="login-art"
+            >
+        </section>
 
-        <div class="register-content">
-            <h2>Create your account</h2>
-            <p class="subtitle">A little space for all your books and thoughts.</p>
+        <!-- RIGHT: SIGNUP CONTAINER -->
+        <section class="register-container">
 
-            {% if messages %}
-                {% for message in messages %}
-                    <p class="success-message">{{ message }}</p>
-                {% endfor %}
-            {% endif %}
+            <div class="register-content">
 
-            <form method="POST">
-                {% csrf_token %}
+                <h2>Create your corner.</h2>
 
-                {% if form.non_field_errors %}
-                    <div class="error-message">
-                        {{ form.non_field_errors }}
+                <!-- SIGNUP FORM -->
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <!-- USERNAME -->
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            value="{{ form.username.value|default:'' }}"
+                            required
+                        >
                     </div>
-                {% endif %}
 
-                <div class="form-group">
-                    {{ form.username.label_tag }}
-                    {{ form.username }}
+                    <!-- EMAIL -->
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            value="{{ form.email.value|default:'' }}"
+                            required
+                        >
+                    </div>
 
-                    {% for error in form.username.errors %}
-                        <small class="field-error">{{ error }}</small>
-                    {% endfor %}
-                </div>
+                    <!-- PASSWORD -->
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            required
+                        >
+                    </div>
 
-                <div class="form-group">
-                    {{ form.email.label_tag }}
-                    {{ form.email }}
+                    <!-- CONFIRM PASSWORD -->
+                    <div class="form-group">
+                        <label for="confirm_password">Confirm Password</label>
+                        <input
+                            type="password"
+                            id="confirm_password"
+                            name="confirm_password"
+                            required
+                        >
+                    </div>
 
-                    {% for error in form.email.errors %}
-                        <small class="field-error">{{ error }}</small>
-                    {% endfor %}
-                </div>
+                    <!-- SUBMIT BUTTON -->
+                    <button type="submit">Sign in</button>
 
-                <div class="form-group">
-                    {{ form.password1.label_tag }}
-                    {{ form.password1 }}
-                    <small class="field-hint">Choose a secure password.</small>
+                </form>
 
-                    {% for error in form.password1.errors %}
-                        <small class="field-error">{{ error }}</small>
-                    {% endfor %}
-                </div>
+                <!-- LOGIN LINK -->
+                <p class="login-text">
+                    Already have an account?
+                    <a href="{% url 'login' %}">Log in.</a>
+                </p>
 
-                <div class="form-group">
-                    {{ form.password2.label_tag }}
-                    {{ form.password2 }}
+            </div>
 
-                    {% for error in form.password2.errors %}
-                        <small class="field-error">{{ error }}</small>
-                    {% endfor %}
-                </div>
+        </section>
 
-                <button type="submit">Create Account</button>
-            </form>
-
-            <p class="login-text">
-                Already have an account? <a href="#">Log in</a>
-            </p>
-        </div>
-
-    </div>
+    </main>
 
 </body>
 </html>

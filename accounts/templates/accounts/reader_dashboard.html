@@ -1,18 +1,162 @@
+{% load static %}
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Reader Dashboard | LIBRIO</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | LIBRIO</title>
+
+    <link rel="stylesheet" href="{% static 'accounts/css/style.css' %}">
 </head>
-<body>
-    <h1>Welcome to LIBRIO!</h1>
-    <p>This is your Reader Dashboard.</p>
 
-    <a href="{% url 'profile' %}">My Profile</a>
-    <a href="{% url 'search_books' %}">Search Books</a>
+<body class="dashboard-page">
 
-    <form method="POST" action="{% url 'logout' %}">
-        {% csrf_token %}
-        <button type="submit">Log Out</button>
-    </form>
+    <div class="dashboard-container">
+
+        <!-- SIDEBAR -->
+        <aside class="dashboard-sidebar">
+
+            <!-- LOGO -->
+            <div class="sidebar-logo">
+                <img src="{% static 'assets/librio-logo.png' %}" alt="LIBRIO Logo">
+            </div>
+
+            <!-- NAVIGATION -->
+            <nav class="sidebar-navigation">
+
+                <a href="{% url 'reader_dashboard' %}" class="sidebar-link active">
+                    <span>▮</span>
+                    Dashboard
+                </a>
+
+                <a href="{% url 'profile' %}" class="sidebar-link">
+                    <span>▮</span>
+                    Profile
+                </a>
+
+                <a href="#" class="sidebar-link">
+                    <span>▮</span>
+                    Settings
+                </a>
+
+            </nav>
+
+            <!-- LOGOUT -->
+            <div class="sidebar-logout">
+                <form method="POST" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="logout-button">
+                        <span>⇥</span>
+                        Log out
+                    </button>
+                </form>
+            </div>
+
+            <!-- BOTTOM DECORATION -->
+            <img
+                src="{% static 'assets/dashboard-sidebar.png' %}"
+                alt=""
+                class="sidebar-decoration"
+            >
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="dashboard-main">
+
+            <!-- HEADER -->
+            <header class="dashboard-header">
+
+                <div class="dashboard-greeting">
+                    <h1>
+                        Hello, {{ request.user.first_name|default:request.user.username }}
+                    </h1>
+                    <p>This is your space.</p>
+                </div>
+
+                <a href="{% url 'search_books' %}" class="add-book-button">
+                    + Add a book
+                </a>
+
+            </header>
+
+            <!-- YOUR READS -->
+            <section class="reads-section">
+
+                <h2>Your Reads</h2>
+
+                <div class="book-grid">
+
+                    <!-- BOOK 1 -->
+                    <article class="book-card">
+
+                        <div class="book-cover book-cover-one">
+                            <span>Still<br>With<br>You</span>
+                            <small>FIRE DEMENTICA</small>
+                        </div>
+
+                        <h3>Still With You</h3>
+                        <p class="book-author">Fire Dementica</p>
+
+                        <p class="book-status currently-reading">
+                            Currently Reading
+                        </p>
+
+                        <a href="#" class="view-notes-button">View notes</a>
+
+                    </article>
+
+                    <!-- BOOK 2 -->
+                    <article class="book-card">
+
+                        <div class="book-cover book-cover-two">
+                            <span>YOU'VE<br>REACHED<br>SAM</span>
+                            <small>DUSTIN THAO</small>
+                        </div>
+
+                        <h3>You've Reached Sam</h3>
+                        <p class="book-author">Dustin Thao</p>
+
+                        <p class="book-status completed">
+                            Completed
+                        </p>
+
+                        <a href="#" class="view-notes-button">View notes</a>
+
+                    </article>
+
+                    <!-- BOOK 3 -->
+                    <article class="book-card">
+
+                        <div class="book-cover book-cover-three">
+                            <span>Why<br>Don't<br>We?</span>
+                            <small>WINTER SONATA</small>
+                        </div>
+
+                        <h3>Why Don't We?</h3>
+                        <p class="book-author">Winter Sonata</p>
+
+                        <p class="book-status completed">
+                            Completed
+                        </p>
+
+                        <a href="#" class="view-notes-button">View notes</a>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="dashboard-footer">
+                All rights reserved. 2026 LIBRIO.
+            </footer>
+
+        </main>
+
+    </div>
+
 </body>
 </html>
