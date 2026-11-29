@@ -1,3 +1,4 @@
+
 {% load static %}
 
 <!DOCTYPE html>
@@ -80,7 +81,7 @@
             </header>
 
             <!-- YOUR READS -->
-            <<section class="reads-section">
+            <section class="reads-section">
 
                 <h2>Your Reads</h2>
 
@@ -112,19 +113,66 @@
                                 <h3>{{ book.title }}</h3>
                                 <p class="book-author">{{ book.author }}</p>
 
-                                {% if book.description %}
-                                    <p class="book-description">{{ book.description|truncatewords:18 }}</p>
-                                {% endif %}
-
                                 <div class="book-card-actions">
-                                    <a href="{% url 'edit_book' book.book_id %}" class="view-notes-button">Edit</a>
-                                    <a href="{% url 'delete_book' book.book_id %}" class="delete-book-link">Remove</a>
+                                    <a href="{% url 'edit_book' book.book_id %}" class="view-notes-button">View Notes</a>
+                                    <a href="#deleteBook{{ book.book_id }}" class="delete-book-link">Remove</a>
                                 </div>
 
                             </article>
+
+                            <!-- DELETE BOOK MODAL -->
+                            <div class="book-modal-overlay" id="deleteBook{{ book.book_id }}">
+
+                                <!-- Clicking outside the modal closes it -->
+                                <a href="{% url 'reader_dashboard' %}" class="modal-backdrop-link" aria-label="Close"></a>
+
+                                <div class="book-modal delete-confirm-modal">
+
+                                    <!-- MODAL HEADER -->
+                                    <div class="book-modal-header">
+                                        <div>
+                                            <h2>Remove Book?</h2>
+                                            <p>Are you sure you want to remove this book from your shelf?</p>
+                                        </div>
+
+                                        <a href="{% url 'reader_dashboard' %}" class="close-modal-button" aria-label="Close">
+                                            &times;
+                                        </a>
+                                    </div>
+
+                                    <!-- CONFIRMATION CONTENT -->
+                                    <div class="delete-confirm-content">
+
+                                        <p class="delete-book-title">{{ book.title }}</p>
+
+                                        <p>This action cannot be undone.</p>
+
+                                        <!-- CONFIRMATION BUTTONS -->
+                                        <div class="delete-confirm-actions">
+
+                                            <form method="POST" action="{% url 'delete_book' book.book_id %}">
+                                                {% csrf_token %}
+                                                <button type="submit" class="confirm-delete-button">
+                                                    Yes, remove book
+                                                </button>
+                                            </form>
+
+                                            <a href="{% url 'reader_dashboard' %}" class="cancel-delete-button">
+                                                Cancel
+                                            </a>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
                         {% endfor %}
 
                     </div>
+
                 {% else %}
                     <p class="empty-shelf">
                         Your shelf is empty. Add a book to fill your corner.

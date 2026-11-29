@@ -205,8 +205,6 @@ form button:hover {
     align-items: center;
 }
 
-/* MAIN LAYOUT */
-
 .login-layout {
     width: 100%;
     max-width: 1400px;
@@ -216,8 +214,6 @@ form button:hover {
     gap: clamp(20px, 5vw, 80px);
     padding: clamp(10px, 3vw, 40px);
 }
-
-/* LEFT — BOOK ART */
 
 .login-art-section {
     flex: 1;
@@ -234,8 +230,6 @@ form button:hover {
     object-fit: contain;
 }
 
-/* RIGHT — LOGIN CONTAINER */
-
 .login-card {
     flex: 1;
     width: 100%;
@@ -246,8 +240,6 @@ form button:hover {
     border-radius: 22px;
     box-shadow: 0 8px 25px rgba(89, 70, 56, 0.08);
 }
-
-/* BRAND */
 
 .login-brand {
     text-align: center;
@@ -266,8 +258,6 @@ form button:hover {
     margin-top: 5px;
 }
 
-/* HEADING */
-
 .login-heading {
     margin-bottom: 25px;
 }
@@ -284,8 +274,6 @@ form button:hover {
     color: #A58B78;
     text-align: center;
 }
-
-/* LOGIN FORM */
 
 .login-form {
     display: flex;
@@ -320,8 +308,6 @@ form button:hover {
     box-shadow: 0 0 0 3px rgba(217, 166, 181, 0.15);
 }
 
-/* FORGOT PASSWORD */
-
 .forgot-password {
     text-align: right;
     margin-top: -5px;
@@ -337,8 +323,6 @@ form button:hover {
 .forgot-password a:hover {
     text-decoration: underline;
 }
-
-/* LOGIN BUTTON */
 
 .login-button {
     width: 100%;
@@ -357,8 +341,6 @@ form button:hover {
     background-color: #F39895;
 }
 
-/* SIGNUP */
-
 .login-signup {
     text-align: center;
     font-size: 13px;
@@ -375,8 +357,6 @@ form button:hover {
 .login-signup a:hover {
     text-decoration: underline;
 }
-
-/* MESSAGES AND ERRORS */
 
 .login-message {
     background-color: #EAF5E9;
@@ -406,7 +386,6 @@ form button:hover {
 /* RESPONSIVE LOGIN */
 
 @media (max-width: 800px) {
-
     .login-page {
         padding: 20px;
     }
@@ -426,7 +405,6 @@ form button:hover {
 }
 
 @media (max-width: 480px) {
-
     .login-page {
         padding: 12px;
     }
@@ -445,7 +423,6 @@ form button:hover {
 ============================== */
 
 @media (max-width: 600px) {
-
     .register-container {
         padding: 25px 20px;
     }
@@ -484,8 +461,6 @@ form button:hover {
     width: 100%;
 }
 
-/* SIDEBAR */
-
 .dashboard-sidebar {
     width: clamp(230px, 17vw, 280px);
     min-width: 230px;
@@ -512,8 +487,6 @@ form button:hover {
     height: auto;
     object-fit: contain;
 }
-
-/* SIDEBAR NAVIGATION */
 
 .sidebar-navigation {
     padding: 0 20px;
@@ -544,8 +517,6 @@ form button:hover {
     color: #FF8988;
 }
 
-/* LOGOUT */
-
 .sidebar-logout {
     margin: 30px 20px 0;
     padding-top: 18px;
@@ -573,8 +544,6 @@ form button:hover {
     color: white;
 }
 
-/* SIDEBAR DECORATION */
-
 .sidebar-decoration {
     position: absolute;
     bottom: 0;
@@ -585,8 +554,6 @@ form button:hover {
     pointer-events: none;
 }
 
-/* MAIN CONTENT */
-
 .dashboard-main {
     flex: 1;
     min-width: 0;
@@ -594,8 +561,6 @@ form button:hover {
     display: flex;
     flex-direction: column;
 }
-
-/* HEADER */
 
 .dashboard-header {
     display: flex;
@@ -618,8 +583,6 @@ form button:hover {
     letter-spacing: 0.5px;
     margin: 0;
 }
-
-/* ADD A BOOK BUTTON */
 
 .add-book-button {
     background-color: #FFD5D3;
@@ -680,8 +643,6 @@ form button:hover {
     text-align: center;
     min-width: 0;
 }
-
-/* BOOK COVERS */
 
 .book-cover {
     width: clamp(135px, 10.5vw, 170px);
@@ -757,7 +718,7 @@ form button:hover {
 .view-notes-button {
     width: 85%;
     padding: 10px;
-    margin-top: auto;
+    margin-top: 12px;
     border: 2px solid #FFE2A6;
     border-radius: 28px;
     background-color: #FFF4D9;
@@ -780,12 +741,9 @@ form button:hover {
     letter-spacing: 1.5px;
 }
 
-/* ==============================
-   RESPONSIVE DASHBOARD
-============================== */
+/* RESPONSIVE DASHBOARD */
 
 @media (max-width: 1200px) {
-
     .dashboard-sidebar {
         width: 230px;
         min-width: 230px;
@@ -814,7 +772,6 @@ form button:hover {
 }
 
 @media (max-width: 900px) {
-
     .dashboard-container {
         flex-direction: column;
     }
@@ -872,7 +829,6 @@ form button:hover {
 }
 
 @media (max-width: 600px) {
-
     .dashboard-header {
         flex-direction: column;
         align-items: flex-start;
@@ -927,8 +883,6 @@ form button:hover {
     padding: 20px;
     z-index: 1000;
 }
-
-/* Show modal when its ID is targeted in the URL */
 
 .book-modal-overlay:target {
     display: flex;
@@ -1267,10 +1221,110 @@ form button:hover {
     font-size: 14px;
 }
 
+/* ==============================
+   DELETE BOOK MODAL
+============================== */
+
+.delete-confirm-modal {
+    max-width: 450px;
+}
+
+/* CENTER ALL TEXT */
+
+.delete-confirm-modal .book-modal-header {
+    position: relative;
+    justify-content: center;
+    text-align: center;
+}
+
+.delete-confirm-modal .book-modal-header > div {
+    width: 100%;
+}
+
+.delete-confirm-modal .close-modal-button {
+    position: absolute;
+    right: 0;
+    top: 0;
+}
+
+.delete-confirm-content {
+    text-align: center;
+    margin-top: 25px;
+}
+
+/* BOOK TITLE */
+
+.delete-book-title {
+    font-family: Georgia, serif;
+    font-size: 27px;
+    font-weight: bold;
+    color: #FFABA8;
+    margin: 0 0 30px;
+}
+
+.delete-confirm-content > p:not(.delete-book-title) {
+    font-size: 14px;
+    color: #A58B78;
+    margin-bottom: 20px;
+}
+
+/* BUTTONS */
+
+.delete-confirm-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.delete-confirm-actions form {
+    width: 100%;
+    margin: 0;
+}
+
+/* RED REMOVE BUTTON */
+
+.delete-confirm-actions .confirm-delete-button {
+    width: 100%;
+    padding: 13px 22px;
+    margin: 0;
+    border: none;
+    border-radius: 12px;
+    background-color: #E85D5D;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.delete-confirm-actions .confirm-delete-button:hover {
+    background-color: #D94444;
+}
+
+/* CANCEL BUTTON */
+
+.cancel-delete-button {
+    width: 100%;
+    display: inline-block;
+    padding: 11px 25px;
+    border: 1px solid #E8DCCF;
+    border-radius: 12px;
+    background-color: #FFF8F2;
+    color: #8A6D60;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.cancel-delete-button:hover {
+    background-color: #F5E8DC;
+}
+
 /* RESPONSIVE MODAL */
 
 @media (max-width: 600px) {
-
     .book-modal {
         padding: 22px 18px;
         max-height: 85vh;
