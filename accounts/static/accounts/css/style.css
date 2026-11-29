@@ -1228,4 +1228,50 @@ a.close-modal-button {
     color: #8A6D60;
 }
 
+/* ---------- Edit book form ---------- */
+.book-form {
+    max-width: 560px;
+}
+
+.book-form .form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid #9B7C6D;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 15px;
+    resize: vertical;
+    box-sizing: border-box;
+}
+
+.book-form-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 18px;
+}
+
+.save-book-button {
+    padding: 10px 26px;
+    border: 2px solid #FFE2A6;
+    border-radius: 28px;
+    background-color: #FFF4D9;
+    color: #8A6D60;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.cancel-link {
+    color: #8A6D60;
+}
+
+.book-card-actions {
+    width: 100%;
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
 }

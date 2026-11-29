@@ -2,11 +2,12 @@ from urllib.parse import urlencode
 
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
-from django.shortcuts import redirect
+from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.views.decorators.http import require_POST
 
-from .forms import AddFromSearchForm
+from .forms import AddFromSearchForm, BookForm
+from .models import Book
 
 
 @login_required
@@ -30,3 +31,30 @@ def add_book_from_search(request):
 
     # Go back to the dashboard with the add-book modal still open on the same search
     return redirect(f"{reverse('reader_dashboard')}?{urlencode({'q': query})}#bookModal")
+
+def get_user_book_or_404(request, book_id):
+    # SECURITY: Only look inside the logged-in user's own books. A book that
+    # belongs to someone else gets the same 404 as one that does not exist.
+    return get_object_or_404(Book, pk=book_id, user=request.user)
+
+
+@login_required
+def edit_book(request, book_id):
+    book = get_user_book_or_404(request, book_id)
+
+    if request.method == 'POST':
+        form = BookForm(request.POST, instance=book)
+
+        if form.is_valid():
+            form.save()
+
+            messages.success(request, f'“{book.title}” was updated.')
+            return redirect('reader_dashboard')
+
+    else:
+        form = BookForm(instance=book)
+
+    return render(request, 'books/book_form.html', {
+        'form': form,
+        'book': book
+    })

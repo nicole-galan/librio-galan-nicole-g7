@@ -116,6 +116,10 @@
                                     <p class="book-description">{{ book.description|truncatewords:18 }}</p>
                                 {% endif %}
 
+                                <div class="book-card-actions">
+                                    <a href="{% url 'edit_book' book.book_id %}" class="view-notes-button">Edit</a>
+                                </div>
+
                             </article>
                         {% endfor %}
 
