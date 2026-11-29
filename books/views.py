@@ -58,3 +58,17 @@ def edit_book(request, book_id):
         'form': form,
         'book': book
     })
+
+@login_required
+def delete_book(request, book_id):
+    book = get_user_book_or_404(request, book_id)
+
+    if request.method == 'POST':
+        title = book.title
+        book.delete()
+
+        messages.success(request, f'“{title}” was removed from your shelf.')
+        return redirect('reader_dashboard')
+
+    # GET only shows the "Are you sure?" page; nothing is deleted.
+    return render(request, 'books/book_confirm_delete.html', {'book': book})

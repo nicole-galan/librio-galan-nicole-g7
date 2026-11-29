@@ -7,4 +7,7 @@ urlpatterns = [
     
     # BUSINESS LOGIC: Edit a book that belongs to the logged-in user
     path('<int:book_id>/edit/', views.edit_book, name='edit_book'),
+
+    # BUSINESS LOGIC: Remove a book that belongs to the logged-in user
+    path('<int:book_id>/delete/', views.delete_book, name='delete_book'),
 ]

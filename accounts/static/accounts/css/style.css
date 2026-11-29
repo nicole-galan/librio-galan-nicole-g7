@@ -1274,4 +1274,23 @@ a.close-modal-button {
     gap: 8px;
 }
 
+.delete-book-link {
+    color: #b3261e;
+    font-size: 14px;
+}
+
+.delete-confirm-button {
+    padding: 10px 26px;
+    border: 2px solid #f0b8b4;
+    border-radius: 28px;
+    background-color: #fff;
+    color: #b3261e;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.delete-confirm-button:hover {
+    background-color: #fdecea;
+}
+
 }
