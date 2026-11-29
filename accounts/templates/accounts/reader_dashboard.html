@@ -6,7 +6,9 @@
 <body>
     <h1>Welcome to LIBRIO!</h1>
     <p>This is your Reader Dashboard.</p>
+
     <a href="{% url 'profile' %}">My Profile</a>
+    <a href="{% url 'search_books' %}">Search Books</a>
 
     <form method="POST" action="{% url 'logout' %}">
         {% csrf_token %}

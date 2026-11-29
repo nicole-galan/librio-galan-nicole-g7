@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Search Books | LIBRIO</title>
+</head>
+<body>
+    <h1>Search Books</h1>
+    <p>Find books by title or author.</p>
+
+    <a href="{% url 'reader_dashboard' %}">Back to Dashboard</a>
+
+    <form method="GET" action="{% url 'search_books' %}">
+        <input
+            type="text"
+            name="q"
+            placeholder="Search by title or author..."
+            value="{{ query }}"
+            required
+        >
+
+        <button type="submit">Search</button>
+    </form>
+
+    {% if books %}
+        <h2>Search Results</h2>
+
+        <div class="book-results">
+            {% for book in books %}
+                <div class="book-card">
+                    {% if book.thumbnail %}
+                        <img src="{{ book.thumbnail }}" alt="{{ book.title }} cover" width="120">
+                    {% endif %}
+
+                    <h3>{{ book.title }}</h3>
+                    <p><strong>Author:</strong> {{ book.authors|join:", "|default:"Unknown Author" }}</p>
+                    <p><strong>Publisher:</strong> {{ book.publisher|default:"Not available" }}</p>
+                    <p>{{ book.description|truncatewords:35 }}</p>
+                </div>
+            {% endfor %}
+        </div>
+
+    {% elif query %}
+        <p>No books found for "{{ query }}".</p>
+    {% endif %}
+</body>
+</html>
