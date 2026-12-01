@@ -1,3 +1,4 @@
+
 {% load static %}
 
 <!DOCTYPE html>
@@ -14,7 +15,7 @@
 
     <div class="dashboard-container">
 
-        <!-- SHARED SIDEBAR -->
+        <!-- SHARED SIDEBAR FOR ADMIN AND READER -->
         <aside class="dashboard-sidebar">
 
             <!-- LOGO -->
@@ -25,18 +26,33 @@
             <!-- NAVIGATION -->
             <nav class="sidebar-navigation">
 
-                <a href="{% url 'reader_dashboard' %}"
-                    class="sidebar-link {% if request.resolver_match.url_name == 'reader_dashboard' %}active{% endif %}">
-                    <span>▮</span>
-                    Dashboard
-                </a>
+                <!-- BUSINESS LOGIC: Redirect Dashboard based on account type -->
+                {% if request.user.username == 'admin' and request.user.email == 'admin.librio@gmail.com' %}
 
+                    <a href="{% url 'admin_dashboard' %}"
+                        class="sidebar-link {% if request.resolver_match.url_name == 'admin_dashboard' %}active{% endif %}">
+                        <span>▮</span>
+                        Dashboard
+                    </a>
+
+                {% else %}
+
+                    <a href="{% url 'reader_dashboard' %}"
+                        class="sidebar-link {% if request.resolver_match.url_name == 'reader_dashboard' %}active{% endif %}">
+                        <span>▮</span>
+                        Dashboard
+                    </a>
+
+                {% endif %}
+
+                <!-- SHARED PROFILE -->
                 <a href="{% url 'profile' %}"
                     class="sidebar-link {% if request.resolver_match.url_name == 'profile' %}active{% endif %}">
                     <span>▮</span>
                     Profile
                 </a>
 
+                <!-- SHARED SETTINGS -->
                 <a href="{% url 'settings' %}"
                     class="sidebar-link {% if request.resolver_match.url_name == 'settings' %}active{% endif %}">
                     <span>▮</span>
