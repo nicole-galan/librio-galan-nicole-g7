@@ -3921,3 +3921,352 @@ form button:hover {
         width: 100%;
     }
 }
+
+/* ============================= */
+/* ADMIN DASHBOARD */
+/* ============================= */
+
+.admin-stats-section,
+.admin-overview-section {
+    margin-bottom: 35px;
+}
+
+.admin-stats-section h2,
+.admin-overview-section h2 {
+    margin-bottom: 20px;
+}
+
+.admin-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.admin-stat-card {
+    background: #fff;
+    border: 1px solid #e8dfd5;
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 4px 12px rgba(65, 45, 30, 0.04);
+}
+
+.admin-stat-label {
+    display: block;
+    font-size: 14px;
+    color: #8b8177;
+    margin-bottom: 12px;
+}
+
+.admin-stat-card h3 {
+    font-size: 32px;
+    margin: 0 0 8px;
+    color: #49382c;
+}
+
+.admin-stat-card p {
+    margin: 0;
+    font-size: 13px;
+    color: #968b80;
+}
+
+.admin-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    background: #fff;
+    border: 1px solid #e8dfd5;
+    border-radius: 18px;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 16px 20px;
+    text-align: left;
+    border-bottom: 1px solid #f0eae4;
+    font-size: 14px;
+}
+
+.admin-table th {
+    color: #897d71;
+    font-weight: 600;
+    background: #faf7f3;
+}
+
+.admin-table td {
+    color: #554538;
+}
+
+.admin-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.admin-role-badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: #f1e7dc;
+    color: #785a42;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* BUSINESS LOGIC: Keep the admin dashboard responsive on smaller screens. */
+@media (max-width: 1100px) {
+
+    .admin-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .admin-stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-stat-card {
+        padding: 20px;
+    }
+
+}
+
+/* ==============================
+    ADMIN USER DELETION
+============================== */
+
+.admin-delete-user-button {
+    width: 30px;
+    height: 30px;
+    border: 1px solid #FFABA8;
+    border-radius: 50%;
+    background: #FFD5D3;
+    color: #8A6D60;
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.admin-delete-user-button:hover {
+    background: #FFABA8;
+    color: #FFFFFF;
+    transform: scale(1.05);
+}
+
+.admin-protected-label {
+    color: #A58B78;
+    font-size: 12px;
+    font-style: italic;
+}
+
+/* ==============================
+    DELETE CONFIRMATION MODAL
+============================== */
+
+.admin-delete-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(89, 70, 56, 0.48);
+    backdrop-filter: blur(3px);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.admin-delete-modal.show {
+    display: flex;
+}
+
+.admin-delete-modal-content {
+    background: #FFFCF8;
+    border: 2px solid #FFABA8;
+    border-radius: 22px;
+    padding: 32px;
+    width: 100%;
+    max-width: 430px;
+    position: relative;
+    box-shadow: 0 12px 35px rgba(89, 70, 56, 0.18);
+    animation: adminModalFadeIn 0.2s ease;
+}
+
+@keyframes adminModalFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.admin-modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #FFD5D3;
+    border: 1px solid #FFABA8;
+    border-radius: 50%;
+    color: #8A6D60;
+    font-size: 21px;
+    font-weight: normal;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.admin-modal-close:hover {
+    background: #FFABA8;
+    color: #FFFFFF;
+    transform: rotate(90deg);
+}
+
+.admin-delete-modal-content h2 {
+    color: #8A6D60;
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: normal;
+    margin: 0 42px 12px 0;
+}
+
+.admin-delete-warning {
+    color: #8A6D60;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 22px;
+}
+
+.admin-delete-warning strong {
+    color: #C65D5D;
+}
+
+/* ==============================
+    ADMIN PASSWORD INPUT
+============================== */
+
+.admin-delete-modal-content label {
+    display: block;
+    color: #594638;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.admin-delete-modal-content input[type="password"] {
+    width: 100%;
+    padding: 12px 14px;
+    background: #FFF9EF;
+    border: 1px solid #E8DCCF;
+    border-radius: 10px;
+    color: #594638;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+    transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+.admin-delete-modal-content input[type="password"]:focus {
+    border-color: #FFABA8;
+    box-shadow: 0 0 0 3px rgba(255, 171, 168, 0.18);
+}
+
+.admin-delete-modal-content input[type="password"]::placeholder {
+    color: #A58B78;
+}
+
+/* ==============================
+    ERROR MESSAGE
+============================== */
+
+.admin-delete-error {
+    color: #C65D5D;
+    font-size: 13px;
+    margin-top: 10px;
+    margin-bottom: 0;
+}
+
+/* ==============================
+    MODAL ACTION BUTTONS
+============================== */
+
+.admin-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.admin-modal-cancel-button,
+.admin-modal-confirm-button {
+    padding: 11px 20px;
+    border-radius: 999px;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.admin-modal-cancel-button {
+    background: #FFF4E9;
+    border-color: #E8DCCF;
+    color: #8A6D60;
+}
+
+.admin-modal-cancel-button:hover {
+    background: #F1E7DC;
+}
+
+.admin-modal-confirm-button {
+    background: #E98582;
+    border-color: #E98582;
+    color: #FFFFFF;
+}
+
+.admin-modal-confirm-button:hover {
+    background: #D96F6C;
+    border-color: #D96F6C;
+    transform: translateY(-1px);
+}
+
+/* ==============================
+    RESPONSIVE MODAL
+============================== */
+
+@media (max-width: 480px) {
+    .admin-delete-modal-content {
+        padding: 28px 20px 22px;
+    }
+
+    .admin-delete-modal-content h2 {
+        font-size: 21px;
+    }
+
+    .admin-modal-actions {
+        flex-direction: column-reverse;
+    }
+
+    .admin-modal-cancel-button,
+    .admin-modal-confirm-button {
+        width: 100%;
+    }
+}

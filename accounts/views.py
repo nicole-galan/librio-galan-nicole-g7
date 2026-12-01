@@ -1,14 +1,18 @@
+
 from django.shortcuts import render, redirect
 from django.contrib.auth import login, logout
 from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponseForbidden
+from django.contrib import messages
+from django.contrib.auth import update_session_auth_hash
+from django.views.decorators.csrf import ensure_csrf_cookie
+
 from books.services import search_google_books
+from books.models import Book, Note
+
 from .forms import UserRegistrationForm, UserProfileForm
 from .models import User
-from django.contrib import messages
-from books.models import Book
-from django.contrib.auth import update_session_auth_hash
 
 
 def register(request):
@@ -25,6 +29,8 @@ def register(request):
 
     return render(request, 'accounts/register.html', {'form': form})
 
+
+@ensure_csrf_cookie
 def user_login(request):
     if request.method == 'POST':
         form = AuthenticationForm(request, data=request.POST)
@@ -33,7 +39,11 @@ def user_login(request):
             user = form.get_user()
             login(request, user)
 
-            if user.role == User.Role.ADMIN:
+            # BUSINESS LOGIC: Only the designated Admin account enters Admin Dashboard.
+            if (
+                user.username == 'admin'
+                and user.email == 'admin.librio@gmail.com'
+            ):
                 return redirect('admin_dashboard')
 
             return redirect('reader_dashboard')
@@ -47,12 +57,12 @@ def user_login(request):
 @login_required
 def reader_dashboard(request):
     if request.user.role != User.Role.READER:
-        return HttpResponseForbidden('You are not auithorized to access this page.')
+        return HttpResponseForbidden('You are not authorized to access this page.')
 
-    # SECURITY: Only the logged-in user's own books are loaded
+    # BUSINESS LOGIC: Only load books belonging to the logged-in Reader.
     books = Book.objects.filter(user=request.user).order_by('-created_at')
 
-    # The add-book modal is opened by a "?q=" in the URL (no JavaScript needed)
+    # BUSINESS LOGIC: Open the add-book modal using the "?q=" URL parameter.
     modal_open = 'q' in request.GET
     query = request.GET.get('q', '').strip()
     results = []
@@ -60,18 +70,21 @@ def reader_dashboard(request):
 
     if query:
         try:
-            # BUSINESS LOGIC: Search Google Books using the reader's query
+            # BUSINESS LOGIC: Search Google Books using the Reader's query.
             results = search_google_books(query)
-        except Exception as e:
-            search_error = str(e)
 
-            # BUSINESS LOGIC: Mark results the user has already saved
+            # BUSINESS LOGIC: Mark books the Reader has already saved.
             saved_ids = set(
-                books.exclude(google_book_id='').values_list('google_book_id', flat=True)
+                books.exclude(google_book_id='').values_list(
+                    'google_book_id', flat=True
+                )
             )
 
             for book in results:
                 book['saved'] = book['google_book_id'] in saved_ids
+
+        except Exception as e:
+            search_error = str(e)
 
     return render(request, 'accounts/reader_dashboard.html', {
         'books': books,
@@ -81,12 +94,93 @@ def reader_dashboard(request):
         'search_error': search_error,
     })
 
+
 @login_required
 def admin_dashboard(request):
-    if request.user.role != User.Role.ADMIN:
+
+    # BUSINESS LOGIC: Only the designated Admin account can access this dashboard.
+    if (
+        request.user.username != 'admin'
+        or request.user.email != 'admin.librio@gmail.com'
+    ):
         return HttpResponseForbidden('You are not allowed to access this page.')
 
-    return render(request, 'accounts/admin_dashboard.html')
+    # BUSINESS LOGIC: Prepare dashboard data for display.
+    def get_dashboard_context():
+
+        return {
+            'total_users': User.objects.count(),
+            'total_readers': User.objects.filter(role=User.Role.READER).count(),
+            'total_books': Book.objects.count(),
+            'total_notes': Note.objects.count(),
+
+            # BUSINESS LOGIC: Display the newest registered accounts.
+            'recent_users': User.objects.order_by('-date_joined')[:5],
+
+            # BUSINESS LOGIC: Display the newest books across the system.
+            'recent_books': Book.objects.select_related('user').order_by('-created_at')[:5],
+        }
+
+    # BUSINESS LOGIC: Handle Admin's delete-user request.
+    if request.method == 'POST' and request.POST.get('action') == 'delete_user':
+
+        target_user_id = request.POST.get('delete_user_id')
+        admin_password = request.POST.get('admin_password', '')
+
+        # BUSINESS LOGIC: Verify Admin's password before allowing deletion.
+        if not request.user.check_password(admin_password):
+
+            context = get_dashboard_context()
+            context.update({
+                'delete_modal_open': True,
+                'delete_error': 'Incorrect Admin password. Please try again.',
+                'delete_user_id': target_user_id,
+            })
+
+            # BUSINESS LOGIC: Retrieve the username for the confirmation modal.
+            target_user = User.objects.filter(pk=target_user_id).first()
+
+            if target_user:
+                context['delete_username'] = target_user.username
+
+            return render(request, 'accounts/admin_dashboard.html', context)
+
+        # BUSINESS LOGIC: Find the account selected for deletion.
+        target_user = User.objects.filter(pk=target_user_id).first()
+
+        if not target_user:
+            messages.error(request, 'The selected user no longer exists.')
+            return redirect('admin_dashboard')
+
+        # BUSINESS LOGIC: Protect the designated Admin account.
+        if (
+            target_user.username == 'admin'
+            and target_user.email == 'admin.librio@gmail.com'
+        ):
+            messages.error(request, 'The Admin account cannot be deleted.')
+            return redirect('admin_dashboard')
+
+        # BUSINESS LOGIC: Prevent Admin from deleting their own account.
+        if target_user.pk == request.user.pk:
+            messages.error(request, 'You cannot delete your own account.')
+            return redirect('admin_dashboard')
+
+        # BUSINESS LOGIC: Delete the selected user.
+        deleted_username = target_user.username
+        target_user.delete()
+
+        messages.success(
+            request,
+            f'User "{deleted_username}" was successfully deleted.'
+        )
+
+        # BUSINESS LOGIC: Reload dashboard after deletion.
+        return redirect('admin_dashboard')
+
+    # BUSINESS LOGIC: Display dashboard normally.
+    context = get_dashboard_context()
+
+    return render(request, 'accounts/admin_dashboard.html', context)
 
 
 def user_logout(request):
@@ -147,11 +241,10 @@ def user_profile(request):
 
 @login_required
 def user_settings(request):
-    if request.user.role != User.Role.READER:
-        return HttpResponseForbidden('You are not allowed to access this page.')
 
     if request.method == 'POST':
-        # BUSINESS LOGIC: Save the reader's background music preference.
+
+        # BUSINESS LOGIC: Save the logged-in user's background music preference.
         request.user.music_enabled = request.POST.get('music_enabled') == 'on'
         request.user.save(update_fields=['music_enabled'])
 
