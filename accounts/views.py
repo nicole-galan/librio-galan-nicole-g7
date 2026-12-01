@@ -8,6 +8,7 @@ from .forms import UserRegistrationForm, UserProfileForm
 from .models import User
 from django.contrib import messages
 from books.models import Book
+from django.contrib.auth import update_session_auth_hash
 
 
 def register(request):
@@ -94,19 +95,55 @@ def user_logout(request):
 
     return redirect('login')
 
+
 @login_required
 def user_profile(request):
-    if request.method == 'POST':
-        form = UserProfileForm(request.POST, instance=request.user)
+    logged_in_user = request.user
 
-        if form.is_valid():
-            form.save()
-            return redirect('profile')
+    # BUSINESS LOGIC: Handle the Change Password form submission.
+    if request.method == 'POST' and request.POST.get('action') == 'change_password':
+        current_password = request.POST.get('current_password', '')
+        new_password = request.POST.get('new_password', '')
+        confirm_password = request.POST.get('confirm_password', '')
 
-    else:
-        form = UserProfileForm(instance=request.user)
+        password_message = ''
+        password_message_type = 'error'
 
-    return render(request, 'accounts/profile.html', {'form': form})
+        # BUSINESS LOGIC: Verify that the current password is correct.
+        if not logged_in_user.check_password(current_password):
+            password_message = 'Your current password is incorrect.'
+
+        # BUSINESS LOGIC: Confirm both new password fields match.
+        elif new_password != confirm_password:
+            password_message = 'New password and confirm password do not match.'
+
+        # BUSINESS LOGIC: Prevent users from reusing their current password.
+        elif logged_in_user.check_password(new_password):
+            password_message = 'Your new password cannot be the same as your current password.'
+
+        # BUSINESS LOGIC: Save the new password securely.
+        else:
+            logged_in_user.set_password(new_password)
+            logged_in_user.save()
+
+            # BUSINESS LOGIC: Keep the user logged in after changing password.
+            update_session_auth_hash(request, logged_in_user)
+
+            password_message = 'Your password has been changed successfully!'
+            password_message_type = 'success'
+
+        return render(request, 'accounts/profile.html', {
+            'profile_user': logged_in_user,
+            'password_message': password_message,
+            'password_message_type': password_message_type,
+            'password_modal_open': True,
+        })
+
+    # BUSINESS LOGIC: Display the logged-in user's database information.
+    return render(request, 'accounts/profile.html', {
+        'profile_user': logged_in_user,
+    })
+
 
 @login_required
 def user_settings(request):
@@ -122,4 +159,3 @@ def user_settings(request):
         return redirect('settings')
 
     return render(request, 'accounts/settings.html')
-

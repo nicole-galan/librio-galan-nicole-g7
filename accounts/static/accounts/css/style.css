@@ -3538,3 +3538,386 @@ form button:hover {
 .settings-toggle-status.status-off {
     color: #5d4b43;
 }
+
+/* ============================= */
+/* PROFILE PAGE */
+/* ============================= */
+
+.profile-page {
+    width: 100%;
+    padding: 20px 0;
+}
+
+/* PAGE HEADER */
+.profile-header {
+    margin-bottom: 35px;
+}
+
+.profile-header h1 {
+    color: #A96558;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.profile-header p {
+    color: #987D72;
+    font-size: 15px;
+}
+
+/* PROFILE CARD */
+.profile-card {
+    width: 100%;
+    max-width: 520px;
+    margin: 35px auto;
+    padding: 45px 35px;
+
+    background-color: #FFF9F2;
+    border: 1px solid #EEDDD0;
+    border-radius: 25px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    box-shadow: 0 8px 25px rgba(169, 101, 88, 0.08);
+}
+
+/* PROFILE PICTURE */
+.profile-picture-container {
+    margin-bottom: 25px;
+}
+
+.profile-picture {
+    width: 150px;
+    height: 150px;
+
+    border-radius: 50%;
+    overflow: hidden;
+
+    background-color: #FFD5D3;
+    border: 5px solid #F3C3C0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-picture img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* USER INFORMATION */
+.profile-information {
+    margin-bottom: 30px;
+}
+
+.profile-information h2 {
+    color: #795548;
+    font-size: 25px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+}
+
+.profile-email {
+    color: #A88779;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+/* PROFILE ACTIONS */
+.profile-actions {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.profile-password-button {
+    display: inline-block;
+    width: 100%;
+    max-width: 240px;
+
+    padding: 13px 22px;
+
+    background-color: #FFD5D3;
+    color: #A96558;
+
+    border: none;
+    border-radius: 14px;
+
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+
+    transition: 0.2s ease;
+}
+
+.profile-password-button:hover {
+    background-color: #FFBDBA;
+    color: #8F5146;
+    transform: translateY(-2px);
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 600px) {
+
+    .profile-page {
+        padding: 10px 0;
+    }
+
+    .profile-header h1 {
+        font-size: 26px;
+    }
+
+    .profile-card {
+        margin: 20px auto;
+        padding: 35px 22px;
+    }
+
+    .profile-picture {
+        width: 125px;
+        height: 125px;
+    }
+
+    .profile-information h2 {
+        font-size: 22px;
+    }
+
+}
+
+
+/* ============================= */
+/* CHANGE PASSWORD MODAL */
+/* ============================= */
+
+.password-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    background-color: rgba(65, 43, 39, 0.45);
+    backdrop-filter: blur(4px);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.25s ease;
+}
+
+.password-modal-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* MODAL CARD */
+.password-modal {
+    position: relative;
+
+    width: 100%;
+    max-width: 450px;
+    max-height: 90vh;
+    overflow-y: auto;
+
+    padding: 35px;
+
+    background-color: #FFF9F2;
+    border: 1px solid #EEDDD0;
+    border-radius: 25px;
+
+    box-shadow: 0 15px 45px rgba(75, 45, 35, 0.18);
+
+    transform: translateY(20px);
+    transition: 0.25s ease;
+}
+
+.password-modal-overlay.show .password-modal {
+    transform: translateY(0);
+}
+
+/* CLOSE BUTTON */
+.password-modal-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+
+    width: 35px;
+    height: 35px;
+
+    border: none;
+    border-radius: 50%;
+
+    background-color: #F8E8DE;
+    color: #A96558;
+
+    font-size: 26px;
+    line-height: 1;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.password-modal-close:hover {
+    background-color: #FFD5D3;
+}
+
+/* MODAL HEADER */
+.password-modal-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.password-modal-header h2 {
+    color: #A96558;
+    font-size: 25px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.password-modal-header p {
+    color: #987D72;
+    font-size: 14px;
+}
+
+/* ERROR AND SUCCESS MESSAGES */
+.password-message {
+    padding: 12px 15px;
+    margin-bottom: 20px;
+
+    border-radius: 12px;
+
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.password-message.error {
+    background-color: #FCE4E4;
+    color: #C62828;
+    border: 1px solid #F3BABA;
+}
+
+.password-message.success {
+    background-color: #E5F5E8;
+    color: #287A3D;
+    border: 1px solid #B8E0C1;
+}
+
+/* FORM GROUPS */
+.password-form-group {
+    display: flex;
+    flex-direction: column;
+
+    margin-bottom: 18px;
+}
+
+.password-form-group label {
+    color: #795548;
+    font-size: 14px;
+    font-weight: 600;
+
+    margin-bottom: 8px;
+}
+
+.password-form-group input {
+    width: 100%;
+    padding: 13px 15px;
+
+    background-color: #FFFFFF;
+    color: #795548;
+
+    border: 1px solid #E5CFC0;
+    border-radius: 12px;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.password-form-group input::placeholder {
+    color: #BBA396;
+}
+
+.password-form-group input:focus {
+    border-color: #D78D83;
+    box-shadow: 0 0 0 3px rgba(215, 141, 131, 0.15);
+}
+
+/* MODAL ACTIONS */
+.password-modal-actions {
+    display: flex;
+    gap: 12px;
+
+    margin-top: 25px;
+}
+
+.password-cancel-button,
+.password-save-button {
+    flex: 1;
+
+    padding: 13px 15px;
+
+    border: none;
+    border-radius: 12px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+/* CANCEL */
+.password-cancel-button {
+    background-color: #F3E5DA;
+    color: #987D72;
+}
+
+.password-cancel-button:hover {
+    background-color: #EBD5C7;
+}
+
+/* SAVE */
+.password-save-button {
+    background-color: #FFD5D3;
+    color: #A96558;
+}
+
+.password-save-button:hover {
+    background-color: #FFBDBA;
+    color: #8F5146;
+    transform: translateY(-1px);
+}
+
+/* RESPONSIVE */
+@media (max-width: 500px) {
+
+    .password-modal {
+        padding: 30px 22px;
+    }
+
+    .password-modal-header h2 {
+        font-size: 22px;
+    }
+
+    .password-modal-actions {
+        flex-direction: column-reverse;
+    }
+
+    .password-cancel-button,
+    .password-save-button {
+        width: 100%;
+    }
+}
