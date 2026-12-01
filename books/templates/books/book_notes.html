@@ -1,3 +1,4 @@
+
 {% load static %}
 
 <!DOCTYPE html>
@@ -11,6 +12,32 @@
 </head>
 
 <body class="dashboard-page">
+
+    {% if user.is_authenticated and user.music_enabled %}
+        <audio id="background-music" loop>
+            <source src="{% static 'accounts/music/cozy-bg.mp3' %}" type="audio/mpeg">
+        </audio>
+
+        <script>
+            const music = document.getElementById('background-music');
+
+            music.volume = 0.5;
+
+            // BUSINESS LOGIC: Attempt to play music when the page loads.
+            music.play().catch(() => {
+                // Browser may block autoplay until the user interacts.
+            });
+
+            // BUSINESS LOGIC: Retry playback after user interaction.
+            document.addEventListener('click', function startMusic() {
+                music.play().catch(() => {});
+            }, { once: true });
+
+            document.addEventListener('keydown', function startMusic() {
+                music.play().catch(() => {});
+            }, { once: true });
+        </script>
+    {% endif %}
 
     <div class="dashboard-container">
 
@@ -32,7 +59,7 @@
                     Profile
                 </a>
 
-                <a href="#" class="sidebar-link">
+                <a href="{% url 'settings' %}" class="sidebar-link">
                     <span>▮</span>
                     Settings
                 </a>
@@ -132,7 +159,8 @@
                             <!-- VIEW FULL NOTE MODAL -->
                             <div class="book-modal-overlay" id="viewNote{{ note.pk }}">
 
-                                <a href="{% url 'book_notes' book.book_id %}"
+                                <!-- BACKDROP: CLOSE MODAL -->
+                                <a href="#"
                                     class="modal-backdrop-link"
                                     aria-label="Close"></a>
 
@@ -143,7 +171,8 @@
                                             <h2>{{ note.title }}</h2>
                                         </div>
 
-                                        <a href="{% url 'book_notes' book.book_id %}"
+                                        <!-- CLOSE BUTTON -->
+                                        <a href="#"
                                             class="close-modal-button"
                                             aria-label="Close">
                                             &times;
@@ -184,7 +213,8 @@
     <!-- ADD NOTE MODAL -->
     <div class="book-modal-overlay" id="addNoteModal">
 
-        <a href="{% url 'book_notes' book.book_id %}"
+        <!-- BACKDROP: CLOSE MODAL -->
+        <a href="#"
             class="modal-backdrop-link"
             aria-label="Close"></a>
 
@@ -198,7 +228,8 @@
                     <p>Capture your thoughts, feelings, and favorite annotations.</p>
                 </div>
 
-                <a href="{% url 'book_notes' book.book_id %}"
+                <!-- CLOSE BUTTON -->
+                <a href="#"
                     class="close-modal-button"
                     aria-label="Close">
                     &times;
@@ -240,8 +271,8 @@
                         Add note
                     </button>
 
-                    <a href="{% url 'book_notes' book.book_id %}"
-                        class="cancel-delete-button">
+                    <!-- CANCEL BUTTON -->
+                    <a href="#" class="cancel-delete-button">
                         Cancel
                     </a>
 

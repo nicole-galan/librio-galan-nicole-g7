@@ -1,5 +1,5 @@
 /* ==============================
-   GLOBAL STYLES
+    GLOBAL STYLES
 ============================== */
 
 html {
@@ -13,10 +13,6 @@ html {
 @media (min-width: 2200px) {
     html { font-size: 19px; }
 }
-
-/* ==============================
-   GLOBAL STYLES
-============================== */
 
 * {
     margin: 0;
@@ -36,7 +32,7 @@ body {
 }
 
 /* ==============================
-   REGISTER PAGE
+    REGISTER PAGE
 ============================== */
 
 .register-container {
@@ -205,7 +201,7 @@ form button:hover {
 }
 
 /* ==============================
-   LIBRIO LOGIN PAGE
+    LIBRIO LOGIN PAGE
 ============================== */
 
 .login-page {
@@ -434,7 +430,7 @@ form button:hover {
 }
 
 /* ==============================
-   LIBRIO SIGNUP PAGE
+    LIBRIO SIGNUP PAGE
 ============================== */
 
 @media (max-width: 600px) {
@@ -456,7 +452,7 @@ form button:hover {
 }
 
 /* ==============================
-   LIBRIO DASHBOARD
+    LIBRIO DASHBOARD
 ============================== */
 
 .dashboard-page {
@@ -848,7 +844,7 @@ form button:hover {
 }
 
 /* ==============================
-   ADD BOOK MODAL
+    ADD BOOK MODAL
 ============================== */
 
 .book-modal-overlay {
@@ -1203,7 +1199,7 @@ form button:hover {
 }
 
 /* ==============================
-   DELETE BOOK MODAL
+    DELETE BOOK MODAL
 ============================== */
 
 .delete-confirm-modal {
@@ -1329,7 +1325,7 @@ form button:hover {
 
 
 /* ==============================
-   BOOK NOTES PAGE
+    BOOK NOTES PAGE
 ============================== */
 
 /* BACK TO DASHBOARD BUTTON */
@@ -1477,7 +1473,7 @@ form button:hover {
 }
 
 /* ==============================
-   FULL NOTE MODAL
+    FULL NOTE MODAL
 ============================== */
 
 .full-note-modal {
@@ -1520,7 +1516,7 @@ form button:hover {
 }
 
 /* ==============================
-   ADD NOTE MODAL
+    ADD NOTE MODAL
 ============================== */
 
 .add-note-modal {
@@ -1656,7 +1652,7 @@ form button:hover {
 }
 
 /* ==============================
-   FIX LOGIN / REGISTER OVERFLOW
+    FIX LOGIN / REGISTER OVERFLOW
 ============================== */
 
 .login-page {
@@ -1738,7 +1734,7 @@ form button:hover {
 }
 
 /* ==============================
-   LIBRIO LOGIN PAGE
+    LIBRIO LOGIN PAGE
 ============================== */
 
 .login-page {
@@ -1967,7 +1963,7 @@ form button:hover {
 }
 
 /* ==============================
-   LIBRIO SIGNUP PAGE
+    LIBRIO SIGNUP PAGE
 ============================== */
 
 @media (max-width: 600px) {
@@ -1989,7 +1985,7 @@ form button:hover {
 }
 
 /* ==============================
-   LIBRIO DASHBOARD
+    LIBRIO DASHBOARD
 ============================== */
 
 .dashboard-page {
@@ -2415,7 +2411,7 @@ form button:hover {
 }
 
 /* ==============================
-   ADD BOOK MODAL
+    ADD BOOK MODAL
 ============================== */
 
 .book-modal-overlay {
@@ -2770,7 +2766,7 @@ form button:hover {
 }
 
 /* ==============================
-   DELETE BOOK MODAL
+    DELETE BOOK MODAL
 ============================== */
 
 .delete-confirm-modal {
@@ -2871,7 +2867,7 @@ form button:hover {
 }
 
 /* ==============================
-   BOOK NOTES PAGE
+    BOOK NOTES PAGE
 ============================== */
 
 /* BACK TO DASHBOARD BUTTON */
@@ -2950,7 +2946,7 @@ form button:hover {
 }
 
 /* ==============================
-   ADD NOTE FORM
+    ADD NOTE FORM
 ============================== */
 
 .add-note-form {
@@ -3047,7 +3043,7 @@ form button:hover {
 
 
 /* ==============================
-   BOOK NOTES PAGE
+    BOOK NOTES PAGE
 ============================== */
 
 /* BACK TO DASHBOARD BUTTON */
@@ -3135,6 +3131,7 @@ form button:hover {
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 5;
+    line-clamp: 5;
 }
 
 /* NOTE CARD BUTTONS */
@@ -3195,7 +3192,7 @@ form button:hover {
 }
 
 /* ==============================
-   FULL NOTE MODAL
+    FULL NOTE MODAL
 ============================== */
 
 .full-note-modal {
@@ -3238,7 +3235,7 @@ form button:hover {
 }
 
 /* ==============================
-   ADD NOTE MODAL
+    ADD NOTE MODAL
 ============================== */
 
 .add-note-modal {
@@ -3373,3 +3370,171 @@ form button:hover {
     }
 }
 
+
+/* SETTINGS PAGE */
+
+.settings-page {
+    width: 100%;
+    padding: 35px 45px;
+}
+
+.settings-header {
+    margin-bottom: 35px;
+}
+
+.settings-header h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #5d4b43;
+    margin-bottom: 8px;
+}
+
+.settings-header p {
+    color: #FF8988;
+    font-size: 15px;
+}
+
+.settings-section {
+    max-width: 850px;
+}
+
+.settings-section h2 {
+    color: #5d4b43;
+    font-size: 20px;
+    margin-bottom: 18px;
+}
+
+.settings-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 25px;
+    background: #FFFFFF;
+    border: 1px solid #E9DFF0;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(74, 49, 95, 0.05);
+}
+
+.settings-card-info h3 {
+    color: #5d4b43;
+    font-size: 17px;
+    margin-bottom: 7px;
+}
+
+.settings-card-info p {
+    color: #8B7899;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* MUSIC TOGGLE */
+
+.settings-toggle {
+    position: relative;
+    display: inline-block;
+    width: 52px;
+    height: 28px;
+    flex-shrink: 0;
+}
+
+.settings-toggle input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.settings-toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background: #4f4040;
+    border-radius: 30px;
+    transition: 0.3s;
+}
+
+.settings-toggle-slider::before {
+    content: "";
+    position: absolute;
+    height: 20px;
+    width: 20px;
+    left: 4px;
+    bottom: 4px;
+    background: white;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.settings-toggle input:checked + .settings-toggle-slider {
+    background: #FF8988;
+}
+
+.settings-toggle input:checked + .settings-toggle-slider::before {
+    transform: translateX(24px);
+}
+
+.settings-save-button {
+    margin-top: 22px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 10px;
+    background: #FF8988;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.settings-save-button:hover {
+    background: #FFD5D3;
+    color: #FF8988;
+}
+
+.settings-message {
+    max-width: 850px;
+    margin-bottom: 20px;
+    padding: 13px 18px;
+    border-radius: 10px;
+    background: #E8F5E9;
+    color: #357A38;
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    .settings-page {
+        padding: 25px 20px;
+    }
+
+    .settings-card {
+        padding: 20px;
+    }
+}
+
+
+/* MUSIC TOGGLE CONTAINER */
+
+.settings-toggle-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+}
+
+/* MUSIC STATUS */
+
+.settings-toggle-status {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: color 0.3s;
+}
+
+.settings-toggle-status.status-on {
+    color: #299a31;
+}
+
+.settings-toggle-status.status-off {
+    color: #5d4b43;
+}

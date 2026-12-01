@@ -10,5 +10,5 @@ urlpatterns = [
     path('admin/dashboard/', views.admin_dashboard, name='admin_dashboard'),
 
     path('profile/', views.user_profile, name='profile'),
-
+    path('settings/', views.user_settings, name='settings'),
 ]

@@ -108,5 +108,18 @@ def user_profile(request):
 
     return render(request, 'accounts/profile.html', {'form': form})
 
+@login_required
+def user_settings(request):
+    if request.user.role != User.Role.READER:
+        return HttpResponseForbidden('You are not allowed to access this page.')
 
+    if request.method == 'POST':
+        # BUSINESS LOGIC: Save the reader's background music preference.
+        request.user.music_enabled = request.POST.get('music_enabled') == 'on'
+        request.user.save(update_fields=['music_enabled'])
+
+        messages.success(request, 'Settings updated successfully!')
+        return redirect('settings')
+
+    return render(request, 'accounts/settings.html')
 

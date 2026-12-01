@@ -1,0 +1,125 @@
+
+{% extends 'accounts/base_reader.html' %}
+
+{% block title %}Settings | LIBRIO{% endblock %}
+
+{% block content %}
+
+<div class="settings-page">
+
+    <!-- SETTINGS HEADER -->
+    <div class="settings-header">
+        <h1>Settings</h1>
+        <p>Customize your LIBRIO reading experience.</p>
+    </div>
+
+    <!-- MESSAGES -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="settings-message">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <!-- PREFERENCES -->
+    <section class="settings-section">
+
+        <h2>Preferences</h2>
+
+        <form method="POST" action="{% url 'settings' %}">
+            {% csrf_token %}
+
+            <div class="settings-card">
+
+                <div class="settings-card-info">
+                    <h3>Background Music</h3>
+                    <p>
+                        Play cozy background music while you enjoy writing
+                        your notes on LIBRIO.
+                    </p>
+                </div>
+
+                <!-- MUSIC TOGGLE -->
+                <div class="settings-toggle-container">
+
+                    <label class="settings-toggle">
+                        <input
+                            type="checkbox"
+                            name="music_enabled"
+                            id="music-toggle"
+                            {% if user.music_enabled %}checked{% endif %}
+                        >
+                        <span class="settings-toggle-slider"></span>
+                    </label>
+
+                    <span
+                        id="music-status"
+                        class="settings-toggle-status {% if user.music_enabled %}status-on{% else %}status-off{% endif %}"
+                    >
+                        {% if user.music_enabled %}ON{% else %}OFF{% endif %}
+                    </span>
+
+                </div>
+
+            </div>
+
+            <button type="submit" class="settings-save-button">
+                Save Changes
+            </button>
+
+        </form>
+
+    </section>
+
+</div>
+
+<!-- MUSIC TOGGLE LOGIC -->
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+
+        const musicToggle = document.getElementById('music-toggle');
+        const musicStatus = document.getElementById('music-status');
+        const music = document.getElementById('background-music');
+
+        if (!musicToggle || !musicStatus) return;
+
+        // BUSINESS LOGIC: Update the music status and control playback.
+        musicToggle.addEventListener('change', function () {
+
+            if (this.checked) {
+
+                // BUSINESS LOGIC: Display ON status.
+                musicStatus.textContent = 'ON';
+                musicStatus.classList.remove('status-off');
+                musicStatus.classList.add('status-on');
+
+                // BUSINESS LOGIC: Play music when enabled.
+                if (music) {
+                    music.loop = true;
+                    music.play().catch(error => {
+                        console.log('Music playback requires user interaction:', error);
+                    });
+                }
+
+            } else {
+
+                // BUSINESS LOGIC: Display OFF status.
+                musicStatus.textContent = 'OFF';
+                musicStatus.classList.remove('status-on');
+                musicStatus.classList.add('status-off');
+
+                // BUSINESS LOGIC: Immediately stop music when disabled.
+                if (music) {
+                    music.pause();
+                    music.currentTime = 0;
+                }
+
+            }
+
+        });
+
+    });
+</script>
+
+{% endblock %}

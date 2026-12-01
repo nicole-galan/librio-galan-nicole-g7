@@ -5,7 +5,6 @@ from .models import Book
 
 MAX_DESCRIPTION_LENGTH = 5000
 
-
 class DescriptionLimitMixin:
 
     def clean_description(self):
