@@ -10,5 +10,4 @@ urlpatterns = [
     path('<int:book_id>/notes/', views.book_notes, name='book_notes'),
     path('<int:book_id>/notes/add/', views.add_note, name='add_note'),
     path('<int:book_id>/notes/<int:note_id>/delete/', views.delete_note, name='delete_note'),
-
 ]

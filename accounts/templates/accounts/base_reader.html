@@ -1,4 +1,3 @@
-
 {% load static %}
 
 <!DOCTYPE html>
@@ -27,19 +26,19 @@
             <nav class="sidebar-navigation">
 
                 <a href="{% url 'reader_dashboard' %}"
-                   class="sidebar-link {% if request.resolver_match.url_name == 'reader_dashboard' %}active{% endif %}">
+                    class="sidebar-link {% if request.resolver_match.url_name == 'reader_dashboard' %}active{% endif %}">
                     <span>▮</span>
                     Dashboard
                 </a>
 
                 <a href="{% url 'profile' %}"
-                   class="sidebar-link {% if request.resolver_match.url_name == 'profile' %}active{% endif %}">
+                    class="sidebar-link {% if request.resolver_match.url_name == 'profile' %}active{% endif %}">
                     <span>▮</span>
                     Profile
                 </a>
 
-                <a href="#"
-                   class="sidebar-link">
+                <a href="{% url 'settings' %}"
+                    class="sidebar-link {% if request.resolver_match.url_name == 'settings' %}active{% endif %}">
                     <span>▮</span>
                     Settings
                 </a>
@@ -75,6 +74,47 @@
         </main>
 
     </div>
+
+    <!-- BACKGROUND MUSIC -->
+    {% if user.is_authenticated and user.music_enabled %}
+
+        <audio id="background-music" loop preload="auto">
+            <source src="{% static 'accounts/music/cozy-bg.mp3' %}" type="audio/mpeg">
+        </audio>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+
+                const music = document.getElementById('background-music');
+
+                if (!music) return;
+
+                // BUSINESS LOGIC: Keep background music looping.
+                music.loop = true;
+                music.volume = 0.5;
+
+                // BUSINESS LOGIC: Attempt playback when the page loads.
+                function playMusic() {
+
+                    if (!music.paused) return;
+
+                    music.play().catch(error => {
+                        console.log('Music playback requires user interaction:', error);
+                    });
+
+                }
+
+                // BUSINESS LOGIC: Attempt autoplay.
+                playMusic();
+
+                // BUSINESS LOGIC: Retry playback after browser interaction.
+                document.addEventListener('click', playMusic);
+                document.addEventListener('keydown', playMusic);
+
+            });
+        </script>
+
+    {% endif %}
 
 </body>
 </html>
