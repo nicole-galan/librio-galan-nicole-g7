@@ -1,3 +1,18 @@
+/* ==============================
+   GLOBAL STYLES
+============================== */
+
+html {
+    font-size: 15px;
+}
+
+@media (min-width: 1700px) {
+    html { font-size: 17px; }
+}
+
+@media (min-width: 2200px) {
+    html { font-size: 19px; }
+}
 
 /* ==============================
    GLOBAL STYLES
@@ -17,7 +32,7 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 30px 15px;
+    padding: 2rem 1rem;
 }
 
 /* ==============================
@@ -27,27 +42,27 @@ body {
 .register-container {
     background-color: #FFFFFF;
     width: 100%;
-    max-width: 440px;
-    padding: 40px;
-    border-radius: 20px;
-    box-shadow: 0 8px 25px rgba(89, 70, 56, 0.08);
+    max-width: 29.3333rem;
+    padding: 2.66667rem;
+    border-radius: 1.33333rem;
+    box-shadow: 0 0.533333rem 1.66667rem rgba(89, 70, 56, 0.08);
 }
 
 .brand {
     text-align: center;
-    margin-bottom: 35px;
+    margin-bottom: 2.33333rem;
 }
 
 .brand h1 {
-    font-size: 32px;
-    letter-spacing: 3px;
+    font-size: 2.13333rem;
+    letter-spacing: 0.2rem;
     color: #8A654E;
 }
 
 .brand p {
-    font-size: 13px;
+    font-size: 0.866667rem;
     color: #A58B78;
-    margin-top: 5px;
+    margin-top: 0.333333rem;
 }
 
 .register-content h2 {
@@ -58,29 +73,29 @@ body {
 }
 
 .subtitle {
-    font-size: 14px;
+    font-size: 0.933333rem;
     color: #A58B78;
-    margin-bottom: 25px;
+    margin-bottom: 1.66667rem;
 }
 
 form p {
-    margin-bottom: 18px;
+    margin-bottom: 1.2rem;
 }
 
 form label {
     display: block;
-    font-size: 14px;
+    font-size: 0.933333rem;
     font-weight: bold;
-    margin-bottom: 8px;
+    margin-bottom: 0.533333rem;
 }
 
 form input {
     width: 100%;
-    padding: 12px;
+    padding: 0.8rem;
     border: 1px solid #E8DCCF;
-    border-radius: 9px;
+    border-radius: 0.6rem;
     background-color: #FFFCF7;
-    font-size: 14px;
+    font-size: 0.933333rem;
 }
 
 form input:focus {
@@ -89,9 +104,9 @@ form input:focus {
 }
 
 form ul {
-    font-size: 12px;
+    font-size: 0.8rem;
     color: #A58B78;
-    margin: 8px 0 0 18px;
+    margin: 0.533333rem 0 0 1.2rem;
 }
 
 form button {
@@ -101,8 +116,8 @@ form button {
     background-color: #FFABA8;
     color: #594638;
     border: none;
-    border-radius: 10px;
-    font-size: 15px;
+    border-radius: 0.666667rem;
+    font-size: 1rem;
     font-weight: bold;
     cursor: pointer;
 }
@@ -113,8 +128,8 @@ form button:hover {
 
 .login-text {
     text-align: center;
-    font-size: 13px;
-    margin-top: 25px;
+    font-size: 0.866667rem;
+    margin-top: 1.66667rem;
 }
 
 .login-text a {
@@ -132,61 +147,1594 @@ form button:hover {
 }
 
 .form-group {
-    margin-bottom: 20px;
+    margin-bottom: 1.33333rem;
 }
 
 .form-group label {
     display: block;
-    font-size: 14px;
+    font-size: 0.933333rem;
     font-weight: bold;
-    margin-bottom: 8px;
+    margin-bottom: 0.533333rem;
 }
 
 .form-group input {
     width: 100%;
-    padding: 13px;
+    padding: 0.866667rem;
     border: 1px solid #E8DCCF;
-    border-radius: 9px;
+    border-radius: 0.6rem;
     background-color: #FFFCF7;
-    font-size: 14px;
+    font-size: 0.933333rem;
 }
 
 .form-group input:focus {
     outline: none;
     border-color: #D9A6B5;
-    box-shadow: 0 0 0 3px rgba(217, 166, 181, 0.15);
+    box-shadow: 0 0 0 0.2rem rgba(217, 166, 181, 0.15);
 }
 
 .field-hint {
     display: block;
     color: #A58B78;
-    font-size: 12px;
-    margin-top: 7px;
+    font-size: 0.8rem;
+    margin-top: 0.466667rem;
 }
 
 .field-error {
     display: block;
     color: #C65D5D;
-    font-size: 12px;
-    margin-top: 6px;
+    font-size: 0.8rem;
+    margin-top: 0.4rem;
 }
 
 .error-message {
     background-color: #FFF0F0;
     color: #C65D5D;
-    padding: 12px;
-    border-radius: 8px;
-    font-size: 13px;
-    margin-bottom: 18px;
+    padding: 0.8rem;
+    border-radius: 0.533333rem;
+    font-size: 0.866667rem;
+    margin-bottom: 1.2rem;
 }
 
 .success-message {
     color: #477A50;
     background-color: #EAF5E9;
-    padding: 10px;
-    border-radius: 8px;
-    margin-bottom: 15px;
+    padding: 0.666667rem;
+    border-radius: 0.533333rem;
+    margin-bottom: 1rem;
     text-align: center;
+}
+
+/* ==============================
+   LIBRIO LOGIN PAGE
+============================== */
+
+.login-page {
+    margin: 0;
+    padding: 2rem;
+    min-height: 100vh;
+    background-color: #F8EEE2;
+    color: #594638;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-layout {
+    width: 100%;
+    max-width: 93.3333rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(1.33333rem, 5vw, 5.33333rem);
+    padding: clamp(0.666667rem, 3vw, 2.66667rem);
+}
+
+.login-art-section {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-art {
+    display: block;
+    width: 100%;
+    max-width: clamp(16.6667rem, 35vw, 36.6667rem);
+    height: auto;
+    object-fit: contain;
+}
+
+.login-card {
+    flex: 1;
+    width: 100%;
+    max-width: clamp(23.3333rem, 35vw, 36.6667rem);
+    padding: clamp(1.66667rem, 4vw, 3.66667rem);
+    background-color: #FFFCF8;
+    border: 2px solid #C9A58A;
+    border-radius: 1.46667rem;
+    box-shadow: 0 0.533333rem 1.66667rem rgba(89, 70, 56, 0.08);
+}
+
+.login-brand {
+    text-align: center;
+    margin-bottom: 2.33333rem;
+}
+
+.login-brand h1 {
+    font-size: clamp(1.73333rem, 2.5vw, 2.53333rem);
+    letter-spacing: 0.2rem;
+    color: #8A654E;
+}
+
+.login-brand p {
+    font-size: 0.866667rem;
+    color: #FFABA8;
+    margin-top: 0.333333rem;
+}
+
+.login-heading {
+    margin-bottom: 1.66667rem;
+}
+
+.login-heading h2 {
+    font-size: clamp(1.46667rem, 2.2vw, 2.26667rem);
+    margin-bottom: 0.533333rem;
+    color: #594638;
+    text-align: center;
+}
+
+.login-heading p {
+    font-size: 0.933333rem;
+    color: #A58B78;
+    text-align: center;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.login-field {
+    margin-bottom: 1.2rem;
+}
+
+.login-field label {
+    display: block;
+    font-size: 0.933333rem;
+    font-weight: bold;
+    margin-bottom: 0.533333rem;
+    color: #594638;
+}
+
+.login-field input {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #E8DCCF;
+    border-radius: 0.6rem;
+    background-color: #FFFCF7;
+    font-size: 0.933333rem;
+    color: #594638;
+}
+
+.login-field input:focus {
+    outline: none;
+    border-color: #D9A6B5;
+    box-shadow: 0 0 0 0.2rem rgba(217, 166, 181, 0.15);
+}
+
+.forgot-password {
+    text-align: right;
+    margin-top: -0.333333rem;
+    margin-bottom: 1rem;
+}
+
+.forgot-password a {
+    font-size: 0.866667rem;
+    color: #BD8295;
+    text-decoration: none;
+}
+
+.forgot-password a:hover {
+    text-decoration: underline;
+}
+
+.login-button {
+    width: 100%;
+    padding: 0.866667rem;
+    margin-top: 0.333333rem;
+    background-color: #FFABA8;
+    color: #594638;
+    border: none;
+    border-radius: 0.666667rem;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.login-button:hover {
+    background-color: #F39895;
+}
+
+.login-signup {
+    text-align: center;
+    font-size: 0.866667rem;
+    margin-top: 1.66667rem;
+    color: #A58B78;
+}
+
+.login-signup a {
+    color: #BD8295;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.login-signup a:hover {
+    text-decoration: underline;
+}
+
+.login-message {
+    background-color: #EAF5E9;
+    color: #477A50;
+    padding: 0.8rem;
+    border-radius: 0.533333rem;
+    font-size: 0.866667rem;
+    margin-bottom: 1.2rem;
+}
+
+.login-error,
+.login-field .errorlist {
+    background-color: #FFF0F0;
+    color: #C65D5D;
+    padding: 0.666667rem;
+    border-radius: 0.533333rem;
+    font-size: 0.866667rem;
+    margin-bottom: 1rem;
+    list-style: none;
+}
+
+.login-field .errorlist {
+    margin-top: 0.533333rem;
+    margin-bottom: 0;
+}
+
+/* RESPONSIVE LOGIN */
+
+@media (max-width: 800px) {
+    .login-page {
+        padding: 1.33333rem;
+    }
+
+    .login-layout {
+        flex-direction: column;
+        gap: 1.66667rem;
+    }
+
+    .login-art {
+        max-width: 15.3333rem;
+    }
+
+    .login-card {
+        max-width: 32rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .login-page {
+        padding: 0.8rem;
+    }
+
+    .login-art {
+        max-width: 12rem;
+    }
+
+    .login-card {
+        padding: 1.86667rem 1.46667rem;
+    }
+}
+
+/* ==============================
+   LIBRIO SIGNUP PAGE
+============================== */
+
+@media (max-width: 600px) {
+    .register-container {
+        padding: 1.66667rem 1.33333rem;
+    }
+
+    .brand {
+        margin-bottom: 1.66667rem;
+    }
+
+    .brand h1 {
+        font-size: 1.86667rem;
+    }
+
+    .form-group input {
+        padding: 0.733333rem;
+    }
+}
+
+/* ==============================
+   LIBRIO DASHBOARD
+============================== */
+
+.dashboard-page {
+    margin: 0;
+    padding: 0;
+    min-height: 100dvh;
+    width: 100%;
+    background-color: #F8EEE2;
+    color: #8A6D60;
+    font-family: Arial, sans-serif;
+    display: block;
+}
+
+.dashboard-container {
+    display: flex;
+    min-height: 100dvh;
+    width: 100%;
+}
+
+.dashboard-sidebar {
+    width: clamp(15.3333rem, 17vw, 18.6667rem);
+    min-width: 15.3333rem;
+    min-height: 100dvh;
+    background-color: #FFFCF8;
+    border: 2px solid #FFABA8;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.sidebar-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2.53333rem 1.2rem 2.13333rem;
+}
+
+.sidebar-logo img {
+    width: clamp(10.3333rem, 12vw, 13rem);
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.sidebar-navigation {
+    padding: 0 1.33333rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 0.866667rem;
+    padding: 0.866667rem 1.06667rem;
+    border-radius: 1.6rem;
+    color: #8A6D60;
+    font-family: Georgia, serif;
+    font-size: clamp(1.13333rem, 1.2vw, 1.33333rem);
+    text-decoration: none;
+}
+
+.sidebar-link span {
+    font-size: 1.13333rem;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+    background-color: #FFD5D3;
+    color: #FF8988;
+}
+
+.sidebar-logout {
+    margin: 2rem 1.33333rem 0;
+    padding-top: 1.2rem;
+    border-top: 2px solid #FFD5D3;
+    z-index: 2;
+}
+
+.sidebar-logout form {
+    margin: 0;
+}
+
+.logout-button {
+    display: flex;
+    align-items: center;
+    gap: 0.866667rem;
+    background: none;
+    border: none;
+    color: #8A6D60;
+    font-family: Georgia, serif;
+    font-size: clamp(1.06667rem, 1.1vw, 1.26667rem);
+    cursor: pointer;
+}
+
+.logout-button:hover {
+    color: white;
+}
+
+.sidebar-decoration {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.dashboard-main {
+    flex: 1;
+    min-width: 0;
+    padding: clamp(1.66667rem, 2.8vw, 2.8rem);
+    display: flex;
+    flex-direction: column;
+}
+
+.dashboard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.46667rem;
+    margin-bottom: clamp(2rem, 2.5vw, 2.66667rem);
+}
+
+.dashboard-greeting h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(2.53333rem, 3.1vw, 3.33333rem);
+    font-weight: normal;
+    margin: 0 0 0.6rem;
+    color: #8A6D60;
+}
+
+.dashboard-greeting p {
+    font-size: clamp(1.06667rem, 1.1vw, 1.26667rem);
+    letter-spacing: 0.0333333rem;
+    margin: 0;
+}
+
+.add-book-button {
+    background-color: #FFD5D3;
+    color: #FF8988;
+    border: none;
+    cursor: pointer;
+    padding: 1rem 1.73333rem;
+    border-radius: 2.13333rem;
+    font-family: Georgia, serif;
+    font-size: clamp(1.13333rem, 1.2vw, 1.33333rem);
+    font-weight: bold;
+    white-space: nowrap;
+    flex-shrink: 0;
+    box-shadow: 0 0.266667rem 0.666667rem rgba(89, 70, 56, 0.10);
+    transition: 0.2s ease;
+}
+
+.add-book-button:hover {
+    background-color: #FFABA8;
+    color: white;
+    transform: scale(1.03);
+}
+
+/* YOUR READS */
+
+.reads-section {
+    width: 100%;
+    background-color: #FFFCFA;
+    border: 2px solid #FFABA8;
+    border-radius: 1.46667rem;
+    padding: clamp(1.66667rem, 2.3vw, 2.33333rem);
+    box-shadow: 0 0.533333rem 0.933333rem rgba(89, 70, 56, 0.14);
+}
+
+.reads-section h2 {
+    text-align: center;
+    font-size: clamp(1.86667rem, 2.2vw, 2.26667rem);
+    font-weight: normal;
+    letter-spacing: 0.0666667rem;
+    margin: 0 0 2.13333rem;
+}
+
+/* BOOK GRID */
+
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: clamp(1.06667rem, 1.7vw, 1.6rem);
+}
+
+.book-card {
+    border: 1.5px solid #9B7C6D;
+    border-radius: 1.33333rem;
+    padding: clamp(1.13333rem, 1.7vw, 1.6rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    min-width: 0;
+}
+
+.book-cover {
+    width: clamp(9rem, 10.5vw, 11.3333rem);
+    max-width: 100%;
+    height: clamp(12rem, 14.5vw, 15rem);
+    border: 2px solid #FFABA8;
+    border-radius: 0.866667rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.866667rem;
+    overflow: hidden;
+}
+
+.book-cover span {
+    font-family: Georgia, serif;
+    font-size: clamp(1.4rem, 1.7vw, 1.8rem);
+    font-weight: bold;
+    line-height: 1.15;
+}
+
+.book-cover small {
+    font-size: 0.666667rem;
+    letter-spacing: 0.0866667rem;
+}
+
+.book-cover-one {
+    background: linear-gradient(145deg, #E5E8B5, #FFF0D7, #DCE9C4);
+    color: #68733E;
+}
+
+.book-cover-two {
+    background: linear-gradient(145deg, #283D76, #D88D9C);
+    color: white;
+}
+
+.book-cover-three {
+    background: linear-gradient(145deg, #9CD4F1, #E5F4FA);
+    color: #405B78;
+}
+
+/* BOOK INFORMATION */
+
+.book-card h3 {
+    font-size: clamp(1.13333rem, 1.3vw, 1.33333rem);
+    margin: 1.06667rem 0 0.4rem;
+    color: #8A6D60;
+}
+
+.book-author {
+    font-size: clamp(0.866667rem, 1vw, 1rem);
+    margin: 0;
+}
+
+.book-status {
+    font-size: clamp(0.933333rem, 1vw, 1.06667rem);
+    font-style: italic;
+    margin: 1.46667rem 0 0.866667rem;
+}
+
+.currently-reading {
+    color: #FF8988;
+}
+
+.completed {
+    color: #83C94E;
+}
+
+/* VIEW NOTES BUTTON */
+
+.view-notes-button {
+    width: 85%;
+    padding: 0.666667rem;
+    margin-top: 0.8rem;
+    border: 2px solid #FFE2A6;
+    border-radius: 1.86667rem;
+    background-color: #FFF4D9;
+    color: #8A6D60;
+    font-size: clamp(0.933333rem, 1vw, 1.06667rem);
+    text-decoration: none;
+}
+
+.view-notes-button:hover {
+    background-color: #FFE2A6;
+}
+
+/* FOOTER */
+
+.dashboard-footer {
+    margin-top: auto;
+    padding-top: 2.13333rem;
+    text-align: center;
+    font-size: 0.8rem;
+    letter-spacing: 0.1rem;
+}
+
+/* RESPONSIVE DASHBOARD */
+
+@media (max-width: 900px) {
+    .dashboard-container {
+        flex-direction: column;
+    }
+
+    .dashboard-sidebar {
+        width: 100%;
+        min-width: 0;
+        min-height: auto;
+    }
+
+    .sidebar-logo {
+        padding: 1.06667rem;
+    }
+
+    .sidebar-logo img {
+        width: 9.66667rem;
+    }
+
+    .sidebar-navigation {
+        flex-direction: row;
+        justify-content: center;
+        flex-wrap: wrap;
+        padding: 0 1rem 1rem;
+    }
+
+    .sidebar-link {
+        font-size: 1.06667rem;
+        padding: 0.666667rem 0.933333rem;
+    }
+
+    .sidebar-logout {
+        margin: 0 1.33333rem 1rem;
+        padding-top: 0.8rem;
+    }
+
+    .logout-button {
+        font-size: 1.06667rem;
+    }
+
+    .sidebar-decoration {
+        display: none;
+    }
+
+    .dashboard-main {
+        padding: 1.66667rem 1.33333rem;
+    }
+
+    .dashboard-header {
+        margin-bottom: 1.86667rem;
+    }
+
+}
+
+@media (max-width: 600px) {
+    .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .dashboard-greeting h1 {
+        font-size: 2.26667rem;
+    }
+
+    .add-book-button {
+        font-size: 1.06667rem;
+        padding: 0.8rem 1.4rem;
+    }
+
+
+    .book-card {
+        max-width: 22rem;
+        width: 100%;
+        margin: auto;
+    }
+
+    .reads-section {
+        padding: 1.33333rem 0.933333rem;
+    }
+
+    .reads-section h2 {
+        font-size: 1.73333rem;
+    }
+
+    .dashboard-footer {
+        font-size: 0.666667rem;
+    }
+}
+
+/* ==============================
+   ADD BOOK MODAL
+============================== */
+
+.book-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(57, 42, 35, 0.45);
+    backdrop-filter: blur(3px);
+    justify-content: center;
+    align-items: center;
+    padding: 1.33333rem;
+    z-index: 1000;
+}
+
+.book-modal-overlay:target {
+    display: flex;
+}
+
+.modal-backdrop-link {
+    position: absolute;
+    inset: 0;
+    cursor: default;
+}
+
+.book-modal {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 36.6667rem;
+    max-height: 75vh;
+    background-color: #FFFCF8;
+    border: 2px solid #FFABA8;
+    border-radius: 1.46667rem;
+    padding: 1.86667rem;
+    box-shadow: 0 0.8rem 2.33333rem rgba(89, 70, 56, 0.20);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* MODAL HEADER */
+
+.book-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.66667rem;
+}
+
+.book-modal-header h2 {
+    font-family: Georgia, serif;
+    font-size: 1.86667rem;
+    font-weight: normal;
+    color: #8A6D60;
+    margin-bottom: 0.466667rem;
+}
+
+.book-modal-header p {
+    font-size: 0.933333rem;
+    color: #A58B78;
+}
+
+.close-modal-button {
+    width: 2.26667rem;
+    height: 2.26667rem;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: #FFD5D3;
+    color: #8A6D60;
+    font-size: 1.6rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+}
+
+.close-modal-button:hover {
+    background-color: #FFABA8;
+    color: white;
+}
+
+/* MODAL SEARCH FORM */
+
+.modal-search-form {
+    display: flex;
+    gap: 0.666667rem;
+    margin-bottom: 1.46667rem;
+}
+
+.modal-search-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.866667rem 1rem;
+    border: 1px solid #E8DCCF;
+    border-radius: 0.666667rem;
+    background-color: #FFF9EF;
+    color: #594638;
+    font-size: 0.933333rem;
+}
+
+.modal-search-form input:focus {
+    outline: none;
+    border-color: #FFABA8;
+    box-shadow: 0 0 0 0.2rem rgba(255, 171, 168, 0.15);
+}
+
+.modal-search-form button {
+    width: auto;
+    padding: 0.8rem 1.46667rem;
+    margin: 0;
+    border-radius: 0.666667rem;
+    background-color: #FFABA8;
+    color: #594638;
+    font-size: 0.933333rem;
+    white-space: nowrap;
+}
+
+.modal-search-form button:hover {
+    background-color: #F39895;
+}
+
+/* SCROLLABLE SEARCH RESULTS */
+
+.modal-search-results {
+    min-height: 14.6667rem;
+    max-height: 25.3333rem;
+    overflow-y: auto;
+    padding-right: 0.533333rem;
+}
+
+.modal-search-results::-webkit-scrollbar {
+    width: 0.466667rem;
+}
+
+.modal-search-results::-webkit-scrollbar-track {
+    background-color: #FFF4E9;
+    border-radius: 0.666667rem;
+}
+
+.modal-search-results::-webkit-scrollbar-thumb {
+    background-color: #FFABA8;
+    border-radius: 0.666667rem;
+}
+
+/* EMPTY SEARCH STATE */
+
+.modal-empty-state {
+    min-height: 14.6667rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 1.33333rem;
+}
+
+.modal-empty-state span {
+    font-size: 2.8rem;
+    margin-bottom: 1rem;
+}
+
+.modal-empty-state h3 {
+    font-family: Georgia, serif;
+    font-size: 1.26667rem;
+    font-weight: normal;
+    color: #8A6D60;
+    margin-bottom: 0.533333rem;
+}
+
+.modal-empty-state p {
+    font-size: 0.866667rem;
+    color: #A58B78;
+    line-height: 1.5;
+}
+
+/* SEARCH RESULT CARDS */
+
+.result-card {
+    display: flex;
+    gap: 1.06667rem;
+    padding: 0.933333rem;
+    margin-bottom: 0.8rem;
+    border: 1.5px solid #E8DCCF;
+    border-radius: 1.06667rem;
+    text-align: left;
+}
+
+.result-cover {
+    flex: 0 0 70px;
+    height: 6.66667rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 0.533333rem;
+    background-color: #FFF4D9;
+    color: #8A6D60;
+    font-size: 0.733333rem;
+    text-align: center;
+}
+
+.result-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.result-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.result-details h3 {
+    margin: 0 0 0.266667rem;
+    font-size: 1.06667rem;
+    color: #594638;
+}
+
+.result-author {
+    margin: 0 0 0.4rem;
+    color: #8A6D60;
+    font-size: 0.933333rem;
+}
+
+.result-description {
+    margin: 0 0 0.666667rem;
+    font-size: 0.866667rem;
+    line-height: 1.4;
+    color: #A58B78;
+}
+
+.add-to-shelf-button {
+    padding: 0.533333rem 1.2rem;
+    border: none;
+    border-radius: 1.6rem;
+    background-color: #FFD5D3;
+    color: #FF8988;
+    font-weight: bold;
+    font-size: 0.933333rem;
+    cursor: pointer;
+}
+
+.add-to-shelf-button:hover {
+    background-color: #FFABA8;
+    color: white;
+}
+
+/* BOOKSHELF CARDS */
+
+.book-cover:has(img) {
+    padding: 0;
+    overflow: hidden;
+}
+
+.book-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+}
+
+.book-description {
+    margin: 0.533333rem 0 0.933333rem;
+    font-size: 0.866667rem;
+    line-height: 1.4;
+    color: #8A6D60;
+}
+
+.empty-shelf {
+    width: 100%;
+    padding: 2.66667rem 0;
+    margin: 0 auto;
+    text-align: center;
+    color: #8A6D60;
+}
+
+/* EDIT BOOK FORM */
+
+.book-form {
+    max-width: 37.3333rem;
+}
+
+.book-form .form-group textarea {
+    width: 100%;
+    padding: 0.8rem 0.933333rem;
+    border: 1.5px solid #9B7C6D;
+    border-radius: 0.8rem;
+    font-family: inherit;
+    font-size: 1rem;
+    resize: vertical;
+    box-sizing: border-box;
+}
+
+.book-form-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    margin-top: 1.2rem;
+}
+
+.save-book-button {
+    padding: 0.666667rem 1.73333rem;
+    border: 2px solid #FFE2A6;
+    border-radius: 1.86667rem;
+    background-color: #FFF4D9;
+    color: #8A6D60;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.cancel-link {
+    color: #8A6D60;
+}
+
+.book-card-actions {
+    width: 100%;
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.533333rem;
+}
+
+.delete-book-link {
+    color: #b3261e;
+    font-size: 0.933333rem;
+}
+
+.delete-confirm-button {
+    padding: 0.666667rem 1.73333rem;
+    border: 2px solid #f0b8b4;
+    border-radius: 1.86667rem;
+    background-color: #fff;
+    color: #b3261e;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.delete-confirm-button:hover {
+    background-color: #fdecea;
+}
+
+.on-shelf-label {
+    margin-top: 0.666667rem;
+    color: #2e7d32;
+    font-size: 0.933333rem;
+}
+
+/* ==============================
+   DELETE BOOK MODAL
+============================== */
+
+.delete-confirm-modal {
+    max-width: 30rem;
+}
+
+/* CENTER ALL TEXT */
+
+.delete-confirm-modal .book-modal-header {
+    position: relative;
+    justify-content: center;
+    text-align: center;
+}
+
+.delete-confirm-modal .book-modal-header > div {
+    width: 100%;
+}
+
+.delete-confirm-modal .close-modal-button {
+    position: absolute;
+    right: 0;
+    top: 0;
+}
+
+.delete-confirm-content {
+    text-align: center;
+    margin-top: 1.66667rem;
+}
+
+/* BOOK TITLE */
+
+.delete-book-title {
+    font-family: Georgia, serif;
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #FFABA8;
+    margin: 0 0 2rem;
+}
+
+.delete-confirm-content > p:not(.delete-book-title) {
+    font-size: 0.933333rem;
+    color: #A58B78;
+    margin-bottom: 1.33333rem;
+}
+
+/* BUTTONS */
+
+.delete-confirm-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+    margin-top: 1.66667rem;
+}
+
+.delete-confirm-actions form {
+    width: 100%;
+    margin: 0;
+}
+
+/* RED REMOVE BUTTON */
+
+.delete-confirm-actions .confirm-delete-button {
+    width: 100%;
+    padding: 0.866667rem 1.46667rem;
+    margin: 0;
+    border: none;
+    border-radius: 0.8rem;
+    background-color: #E85D5D;
+    color: white;
+    font-size: 0.933333rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.delete-confirm-actions .confirm-delete-button:hover {
+    background-color: #D94444;
+}
+
+/* CANCEL BUTTON */
+
+.cancel-delete-button {
+    width: 100%;
+    display: inline-block;
+    padding: 0.733333rem 1.66667rem;
+    border: 1px solid #E8DCCF;
+    border-radius: 0.8rem;
+    background-color: #FFF8F2;
+    color: #8A6D60;
+    text-decoration: none;
+    font-size: 0.933333rem;
+    font-weight: bold;
+    text-align: center;
+}
+
+.cancel-delete-button:hover {
+    background-color: #F5E8DC;
+}
+
+/* ==============================
+    RESPONSIVE MODAL AND NOTES
+============================== */
+
+@media (max-width: 600px) {
+    .book-modal {
+        padding: 1.46667rem 1.2rem;
+        max-height: 85vh;
+    }
+
+    .book-modal-header h2 {
+        font-size: 1.53333rem;
+    }
+
+    .modal-search-form {
+        flex-direction: column;
+    }
+
+    .modal-search-form button {
+        width: 100%;
+    }
+
+}
+
+
+/* ==============================
+   BOOK NOTES PAGE
+============================== */
+
+/* BACK TO DASHBOARD BUTTON */
+
+.notes-back-button {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    padding: 0.733333rem 1.33333rem;
+    margin-bottom: 1.86667rem;
+
+    background-color: #FFFCF8;
+    border: 1px solid #FFABA8;
+    border-radius: 0.666667rem;
+
+    color: #8A6D60;
+    font-size: 0.866667rem;
+    font-weight: bold;
+    text-decoration: none;
+
+    transition: 0.2s ease;
+}
+
+.notes-back-button:hover {
+    background-color: #FFD5D3;
+}
+
+/* NOTES GRID */
+
+.notes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 1.46667rem;
+    margin-top: 1.66667rem;
+}
+
+/* NOTE CARDS */
+
+.note-card {
+    min-height: 20.6667rem;
+    min-width: 0;
+    padding: 1.46667rem;
+
+    display: flex;
+    flex-direction: column;
+
+    background-color: #FFFCF8;
+    border: 1.5px solid #FFABA8;
+    border-radius: 1.06667rem;
+    box-shadow: 0 0.266667rem 0.666667rem rgba(138, 109, 96, 0.08);
+
+    transition: 0.2s ease;
+}
+
+.note-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0.466667rem 1rem rgba(138, 109, 96, 0.13);
+}
+
+.note-card h3 {
+    font-family: Georgia, serif;
+    font-size: 1.33333rem;
+    color: #8A6D60;
+    margin: 0 0 0.533333rem;
+    overflow-wrap: anywhere;
+}
+
+.note-card-date {
+    color: #B49A8D;
+    font-size: 0.733333rem;
+    margin: 0 0 1rem;
+}
+
+.note-card-content {
+    color: #6F5A50;
+    font-size: 0.866667rem;
+    line-height: 1.6;
+    margin: 0;
+
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    line-clamp: 5;
+    -webkit-line-clamp: 5;
+}
+
+/* NOTE CARD BUTTONS */
+
+.note-card-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.533333rem;
+    margin-top: auto;
+    padding-top: 0.933333rem;
+}
+
+.note-card-actions form {
+    width: 100%;
+    margin: 0;
+}
+
+.view-full-note-button,
+.remove-note-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 0.6rem 0.933333rem;
+
+    border-radius: 0.666667rem;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+/* VIEW FULL NOTE */
+
+.view-full-note-button {
+    background-color: #FFD5D3;
+    color: #8A6D60;
+    border: 1px solid #FFABA8;
+}
+
+.view-full-note-button:hover {
+    background-color: #FFABA8;
+    color: white;
+}
+
+/* REMOVE NOTE */
+
+.remove-note-button {
+    margin: 0;
+    background-color: #FFF8F2;
+    color: #8A6D60;
+    border: 1px solid #E8DCCF;
+}
+
+.remove-note-button:hover {
+    background-color: #F5E8DC;
+}
+
+/* ==============================
+   FULL NOTE MODAL
+============================== */
+
+.full-note-modal {
+    max-width: 40rem;
+    max-height: 85vh;
+}
+
+.full-note-modal .book-modal-header {
+    margin-bottom: 1rem;
+}
+
+.full-note-content {
+    max-height: 60vh;
+    overflow-y: auto;
+    padding: 1.46667rem;
+
+    background-color: #FFFCF8;
+    border: 1px solid #FFABA8;
+    border-radius: 0.933333rem;
+
+    color: #6F5A50;
+    font-size: 0.933333rem;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
+.full-note-content::-webkit-scrollbar {
+    width: 0.466667rem;
+}
+
+.full-note-content::-webkit-scrollbar-track {
+    background-color: #FFF4E9;
+    border-radius: 0.666667rem;
+}
+
+.full-note-content::-webkit-scrollbar-thumb {
+    background-color: #FFABA8;
+    border-radius: 0.666667rem;
+}
+
+/* ==============================
+   ADD NOTE MODAL
+============================== */
+
+.add-note-modal {
+    max-width: 40rem;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.add-note-modal::-webkit-scrollbar {
+    width: 0.466667rem;
+}
+
+.add-note-modal::-webkit-scrollbar-thumb {
+    background-color: #FFABA8;
+    border-radius: 0.666667rem;
+}
+
+.add-note-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.note-form-field {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.533333rem;
+}
+
+.note-form-field label {
+    color: #8A6D60;
+    font-weight: bold;
+    font-size: 0.933333rem;
+}
+
+.note-title-input,
+.note-content-input {
+    width: 100%;
+    padding: 0.866667rem 1rem;
+    border: 1px solid #E8DCCF;
+    border-radius: 0.666667rem;
+    background-color: #FFFCF8;
+    color: #6F5A50;
+    font-family: Arial, sans-serif;
+    font-size: 0.933333rem;
+}
+
+.note-title-input:focus,
+.note-content-input:focus {
+    outline: none;
+    border-color: #FFABA8;
+}
+
+.note-content-input {
+    min-height: 14.6667rem;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+/* ADD NOTE BUTTONS */
+
+.add-note-modal-actions {
+    display: flex;
+    gap: 0.8rem;
+    width: 100%;
+    margin-top: 0.533333rem;
+}
+
+.add-note-submit-button,
+.add-note-modal-actions .cancel-delete-button {
+    flex: 1;
+    width: 50%;
+    min-width: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 0.866667rem 1rem;
+    margin: 0;
+
+    border-radius: 0.8rem;
+    font-size: 0.933333rem;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.add-note-submit-button {
+    background-color: #FFABA8;
+    color: white;
+    border: none;
+}
+
+.add-note-submit-button:hover {
+    background-color: #F39895;
+}
+
+.add-note-modal-actions .cancel-delete-button {
+    background-color: #FFF8F2;
+    color: #8A6D60;
+    border: 1px solid #E8DCCF;
+}
+
+.add-note-modal-actions .cancel-delete-button:hover {
+    background-color: #F5E8DC;
+}
+
+/* RESPONSIVE NOTES */
+
+@media (max-width: 600px) {
+    .notes-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .note-card {
+        min-height: 20rem;
+    }
+
+    .add-note-modal {
+        padding: 1.46667rem 1.2rem;
+    }
+
+    .add-note-modal-actions {
+        flex-direction: column;
+    }
+
+    .add-note-submit-button,
+    .add-note-modal-actions .cancel-delete-button {
+        width: 100%;
+    }
+}
+
+/* ==============================
+   FIX LOGIN / REGISTER OVERFLOW
+============================== */
+
+.login-page {
+    height: 100dvh;
+    min-height: 0;
+    padding: 1rem;
+    overflow: hidden;
+}
+
+.login-layout {
+    height: 100%;
+    min-height: 0;
+    padding: 0;
+    gap: clamp(1rem, 4vw, 4rem);
+    align-items: center;
+}
+
+/* LEFT ILLUSTRATION */
+.login-art-section {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+}
+
+.login-art {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: calc(100dvh - 2rem);
+    object-fit: contain;
+}
+
+/* RIGHT REGISTER FORM */
+.register-container {
+    flex-shrink: 0;
+    max-height: calc(100dvh - 2rem);
+    overflow-y: auto;
+}
+
+/* SHORTER SCREENS */
+@media (max-height: 800px) {
+    .login-page {
+        padding: 0.75rem;
+    }
+
+    .login-layout {
+        gap: 1.5rem;
+    }
+
+    .login-art {
+        max-height: calc(100dvh - 1.5rem);
+    }
+
+    .register-container {
+        max-height: calc(100dvh - 1.5rem);
+        padding: 1.5rem;
+    }
+
+    .register-content h2 {
+        margin-bottom: 0.4rem;
+    }
+
+    .form-group {
+        margin-bottom: 0.8rem;
+    }
+
+    .form-group label {
+        margin-bottom: 0.35rem;
+    }
+
+    .form-group input {
+        padding: 0.65rem;
+    }
+
+    .login-text {
+        margin-top: 1rem;
+    }
 }
 
 /* ==============================
