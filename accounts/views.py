@@ -3,9 +3,11 @@ from django.contrib.auth import login, logout
 from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponseForbidden
+from books.services import search_google_books
 from .forms import UserRegistrationForm, UserProfileForm
 from .models import User
 from django.contrib import messages
+from books.models import Book
 
 
 def register(request):
@@ -44,10 +46,39 @@ def user_login(request):
 @login_required
 def reader_dashboard(request):
     if request.user.role != User.Role.READER:
-        return HttpResponseForbidden('You are not allowed to access this page.')
+        return HttpResponseForbidden('You are not auithorized to access this page.')
 
-    return render(request, 'accounts/reader_dashboard.html')
+    # SECURITY: Only the logged-in user's own books are loaded
+    books = Book.objects.filter(user=request.user).order_by('-created_at')
 
+    # The add-book modal is opened by a "?q=" in the URL (no JavaScript needed)
+    modal_open = 'q' in request.GET
+    query = request.GET.get('q', '').strip()
+    results = []
+    search_error = None
+
+    if query:
+        try:
+            # BUSINESS LOGIC: Search Google Books using the reader's query
+            results = search_google_books(query)
+        except Exception as e:
+            search_error = str(e)
+
+            # BUSINESS LOGIC: Mark results the user has already saved
+            saved_ids = set(
+                books.exclude(google_book_id='').values_list('google_book_id', flat=True)
+            )
+
+            for book in results:
+                book['saved'] = book['google_book_id'] in saved_ids
+
+    return render(request, 'accounts/reader_dashboard.html', {
+        'books': books,
+        'modal_open': modal_open,
+        'query': query,
+        'results': results,
+        'search_error': search_error,
+    })
 
 @login_required
 def admin_dashboard(request):
@@ -76,3 +107,6 @@ def user_profile(request):
         form = UserProfileForm(instance=request.user)
 
     return render(request, 'accounts/profile.html', {'form': form})
+
+
+

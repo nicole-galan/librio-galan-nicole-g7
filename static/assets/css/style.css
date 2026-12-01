@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+@theme {
+    --color-librio-pink: #F8D9D8;
+    --color-librio-yellow: #F6D58D;
+    --color-librio-cream: #F8EEE2;
+    --color-librio-brown: #A96558;
+    --color-librio-rose: #DDA7A5;
+    --color-librio-coral: #FFABA8;
+}
+
+@source "../../../accounts/templates/**/*.html";
+@source "../../../books/templates/**/*.html";

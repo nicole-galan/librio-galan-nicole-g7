@@ -1,4 +1,3 @@
-
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
@@ -8,54 +7,78 @@
     <title>Login | LIBRIO</title>
     <link rel="stylesheet" href="{% static 'accounts/css/style.css' %}">
 </head>
-<body>
+<body class="login-page">
 
-    <div class="register-container">
+    <main class="login-layout">
 
-        <div class="brand">
-            <h1>LIBRIO</h1>
-            <p>Your Books, Your Corner.</p>
-        </div>
+        <!-- LEFT: YOUR ILLUSTRATION -->
+        <section class="login-art-section">
+            <img
+                src="{% static 'assets/welcome-art.png' %}"
+                alt="Illustration of a stack of cute books"
+                class="login-art"
+            >
+        </section>
 
-        <div class="register-content">
-            <h2>Welcome back!</h2>
-            <p class="subtitle">Sign in to return to your little book corner.</p>
+        <!-- RIGHT: LOGIN CARD -->
+        <section class="login-card">
+
+            <div class="login-brand">
+                <h1>LIBRIO</h1>
+                <p>– a space for every story –</p>
+            </div>
+
+            <div class="login-heading">
+                <h2>Welcome back!</h2>
+                <p>Your little corner is waiting for you.</p>
+            </div>
 
             {% if messages %}
                 {% for message in messages %}
-                    <p class="success-message">{{ message }}</p>
+                    <p class="login-message">{{ message }}</p>
                 {% endfor %}
             {% endif %}
-            
-            <form method="POST">
+
+            <form method="POST" class="login-form">
                 {% csrf_token %}
 
                 {% if form.non_field_errors %}
-                    <div class="error-message">
+                    <div class="login-error">
                         {{ form.non_field_errors }}
                     </div>
                 {% endif %}
 
-                <div class="form-group">
-                    {{ form.username.label_tag }}
+                <div class="login-field">
+                    <label for="{{ form.username.id_for_label }}">
+                        Username or Email
+                    </label>
                     {{ form.username }}
                 </div>
 
-                <div class="form-group">
-                    {{ form.password.label_tag }}
+                <div class="login-field">
+                    <label for="{{ form.password.id_for_label }}">
+                        Password
+                    </label>
                     {{ form.password }}
                 </div>
 
-                <button type="submit">Log In</button>
+                <div class="forgot-password">
+                    <a href="#">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="login-button">
+                    Log in
+                </button>
             </form>
 
-            <p class="login-text">
-                Don't have an account?
-                <a href="{% url 'register' %}">Create one</a>
+            <p class="login-signup">
+                New here?
+                <a href="{% url 'register' %}">Sign up.</a>
             </p>
-        </div>
 
-    </div>
+        </section>
+
+    </main>
 
 </body>
 </html>
