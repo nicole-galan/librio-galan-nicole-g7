@@ -1,6 +1,3 @@
-
-<<<<<<< Updated upstream
-=======
 /* ==============================
    GLOBAL STYLES
 ============================== */
@@ -17,7 +14,6 @@ html {
     html { font-size: 19px; }
 }
 
->>>>>>> Stashed changes
 * {
     margin: 0;
     padding: 0;
@@ -62,15 +58,10 @@ body {
 }
 
 .register-content h2 {
-<<<<<<< Updated upstream
-    font-size: 23px;
-    margin-bottom: 8px;
-=======
     font-size: clamp(1.46667rem, 2.2vw, 2.26667rem);
     margin-bottom: 0.533333rem;
     color: #594638;
     text-align: center;
->>>>>>> Stashed changes
 }
 
 .subtitle {
@@ -112,15 +103,9 @@ form ul {
 
 form button {
     width: 100%;
-<<<<<<< Updated upstream
-    padding: 13px;
-    margin-top: 10px;
-    background-color: #E9C66B;
-=======
     padding: 0.866667rem;
     margin-top: 0.333333rem;
     background-color: #FFABA8;
->>>>>>> Stashed changes
     color: #594638;
     border: none;
     border-radius: 0.666667rem;
@@ -203,8 +188,6 @@ form button:hover {
     margin-bottom: 1rem;
     text-align: center;
 }
-<<<<<<< Updated upstream
-=======
 
 /* ==============================
    LIBRIO LOGIN PAGE
@@ -1738,4 +1721,3 @@ form button:hover {
         margin-top: 1rem;
     }
 }
->>>>>>> Stashed changes

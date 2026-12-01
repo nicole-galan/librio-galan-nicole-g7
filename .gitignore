@@ -17,3 +17,5 @@ media/
 
 # VS Code
 .vscode/
+
+.history/
