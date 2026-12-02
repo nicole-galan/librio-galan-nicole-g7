@@ -1,11 +1,12 @@
 
 from django.contrib import messages
-from django.contrib.auth.decorators import login_required
 from django.db import IntegrityError, transaction
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.views.decorators.http import require_POST
+
+from accounts.decorators import reader_required
 
 from .forms import AddFromSearchForm, BookForm, NoteForm
 from .models import Book, Note
@@ -13,19 +14,20 @@ from .models import Book, Note
 
 def get_user_book_or_404(request, book_id):
     # SECURITY: Only access books belonging to the logged-in user.
+    # A book owned by someone else (or a wrong ID) gives a 404 page.
     return get_object_or_404(Book, pk=book_id, user=request.user)
 
 
-@login_required
-@require_POST
-
-@login_required
+# SECURITY: every view below requires a logged-in Reader (role checked in the view).
+@reader_required
 @require_POST
 def add_book_from_search(request):
     form = AddFromSearchForm(request.POST, user=request.user)
 
     if form.is_valid():
         book = form.save(commit=False)
+
+        # SECURITY: the owner always comes from the session, never from the request data.
         book.user = request.user
 
         try:
@@ -50,6 +52,7 @@ def add_book_from_search(request):
             })
 
         except IntegrityError:
+            # Database-level safety net against duplicates (e.g. double click).
             return JsonResponse({
                 'success': False,
                 'message': f'“{book.title}” is already on your shelf.'
@@ -69,7 +72,7 @@ def add_book_from_search(request):
     }, status=400)
 
 
-@login_required
+@reader_required
 def edit_book(request, book_id):
     book = get_user_book_or_404(request, book_id)
 
@@ -79,6 +82,8 @@ def edit_book(request, book_id):
         if form.is_valid():
             form.save()
             messages.success(request, f'“{book.title}” was updated.')
+
+            # Redirect after POST so refreshing cannot resubmit the form.
             return redirect('reader_dashboard')
     else:
         form = BookForm(instance=book, user=request.user)
@@ -89,10 +94,11 @@ def edit_book(request, book_id):
     })
 
 
-@login_required
+@reader_required
 def delete_book(request, book_id):
     book = get_user_book_or_404(request, book_id)
 
+    # SECURITY: a GET request only shows the confirmation page; it never deletes.
     if request.method == 'POST':
         title = book.title
         book.delete()
@@ -102,7 +108,7 @@ def delete_book(request, book_id):
     return render(request, 'books/book_confirm_delete.html', {'book': book})
 
 
-@login_required
+@reader_required
 def book_notes(request, book_id):
     book = get_user_book_or_404(request, book_id)
 
@@ -117,7 +123,7 @@ def book_notes(request, book_id):
     })
 
 
-@login_required
+@reader_required
 @require_POST
 def delete_note(request, book_id, note_id):
     book = get_user_book_or_404(request, book_id)
@@ -132,7 +138,7 @@ def delete_note(request, book_id, note_id):
     return redirect('book_notes', book_id=book.book_id)
 
 
-@login_required
+@reader_required
 @require_POST
 def add_note(request, book_id):
     book = get_user_book_or_404(request, book_id)
@@ -149,6 +155,7 @@ def add_note(request, book_id):
             for error in errors:
                 messages.error(request, error)
 
+    # Redirect after POST so refreshing cannot add the note twice.
     return redirect(
         f"{reverse('book_notes', args=[book.book_id])}?modal_open=1#addNoteModal"
     )
