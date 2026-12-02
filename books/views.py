@@ -1,9 +1,8 @@
 
-from urllib.parse import urlencode
-
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db import IntegrityError, transaction
+from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.views.decorators.http import require_POST
@@ -19,8 +18,10 @@ def get_user_book_or_404(request, book_id):
 
 @login_required
 @require_POST
+
+@login_required
+@require_POST
 def add_book_from_search(request):
-    query = request.POST.get('q', '').strip()
     form = AddFromSearchForm(request.POST, user=request.user)
 
     if form.is_valid():
@@ -30,16 +31,42 @@ def add_book_from_search(request):
         try:
             with transaction.atomic():
                 book.save()
-            messages.success(request, f'“{book.title}” was added to your shelf.')
-        except IntegrityError:
-            messages.error(request, f'“{book.title}” is already on your shelf.')
-    else:
-        for field, errors in form.errors.items():
-            for error in errors:
-                label = '' if field == '__all__' else f'{field.replace("_", " ").capitalize()}: '
-                messages.error(request, f'{label}{error}')
 
-    return redirect(f"{reverse('reader_dashboard')}?{urlencode({'q': query})}#bookModal")
+            # BUSINESS LOGIC: Prepare the saved book information for the dashboard.
+            book_data = {
+                'book_id': book.book_id,
+                'title': book.title,
+                'author': book.author,
+                'thumbnail': book.thumbnail,
+                'notes_url': reverse('book_notes', args=[book.book_id]),
+                'delete_url': reverse('delete_book', args=[book.book_id]),
+            }
+
+            # BUSINESS LOGIC: Return the saved book and success message as JSON.
+            return JsonResponse({
+                'success': True,
+                'message': f'“{book.title}” was added to your shelf.',
+                'book': book_data,
+            })
+
+        except IntegrityError:
+            return JsonResponse({
+                'success': False,
+                'message': f'“{book.title}” is already on your shelf.'
+            }, status=409)
+
+    # BUSINESS LOGIC: Return validation errors as JSON.
+    errors = []
+
+    for field, field_errors in form.errors.items():
+        for error in field_errors:
+            label = '' if field == '__all__' else f'{field.replace("_", " ").capitalize()}: '
+            errors.append(f'{label}{error}')
+
+    return JsonResponse({
+        'success': False,
+        'message': ' '.join(errors)
+    }, status=400)
 
 
 @login_required
@@ -75,7 +102,6 @@ def delete_book(request, book_id):
     return render(request, 'books/book_confirm_delete.html', {'book': book})
 
 
-
 @login_required
 def book_notes(request, book_id):
     book = get_user_book_or_404(request, book_id)
@@ -104,7 +130,6 @@ def delete_note(request, book_id, note_id):
 
     messages.success(request, f'“{note_title}” was removed successfully.')
     return redirect('book_notes', book_id=book.book_id)
-
 
 
 @login_required
