@@ -2,16 +2,30 @@ from django.shortcuts import render, redirect
 from django.contrib.auth import login, logout
 from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth.decorators import login_required
-from django.http import HttpResponseForbidden
 from django.contrib import messages
 from django.contrib.auth import update_session_auth_hash
+from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import PermissionDenied, ValidationError
+from django.db import transaction
+from django.urls import reverse
 from django.views.decorators.csrf import ensure_csrf_cookie
 
 from books.services import search_google_books
 from books.models import Book, Note
 
+from .decorators import reader_required
 from .forms import UserRegistrationForm, UserProfileForm
 from .models import User
+
+MAX_SEARCH_LENGTH = 100
+
+
+def parse_user_id(raw_value):
+    # SECURITY: an invalid ID (e.g. "abc") must never crash the page.
+    try:
+        return int(raw_value)
+    except (TypeError, ValueError):
+        return None
 
 
 def register(request):
@@ -59,11 +73,8 @@ def user_login(request):
     return render(request, 'accounts/login.html', {'form': form})
 
 
-@login_required
+@reader_required
 def reader_dashboard(request):
-    if request.user.role != User.Role.READER:
-        return HttpResponseForbidden('You are not authorized to access this page.')
-
     # BUSINESS LOGIC: Only load books belonging to the logged-in Reader.
     books = Book.objects.filter(user=request.user).order_by('-created_at')
 
@@ -73,7 +84,12 @@ def reader_dashboard(request):
     results = []
     search_error = None
 
-    if query:
+    # VALIDATION: reject a search that is too long before calling the API.
+    if len(query) > MAX_SEARCH_LENGTH:
+        search_error = f'Please keep your search to {MAX_SEARCH_LENGTH} characters or fewer.'
+        query = query[:MAX_SEARCH_LENGTH]
+
+    elif query:
         try:
             # BUSINESS LOGIC: Search Google Books using the Reader's query.
             results = search_google_books(query)
@@ -108,7 +124,7 @@ def admin_dashboard(request):
         request.user.username != 'admin'
         or request.user.email != 'admin.librio@gmail.com'
     ):
-        return HttpResponseForbidden('You are not allowed to access this page.')
+        raise PermissionDenied('You are not allowed to access this page.')
 
     # BUSINESS LOGIC: Prepare dashboard data for display.
     def get_dashboard_context():
@@ -129,7 +145,8 @@ def admin_dashboard(request):
     # BUSINESS LOGIC: Handle Admin's delete-user request.
     if request.method == 'POST' and request.POST.get('action') == 'delete_user':
 
-        target_user_id = request.POST.get('delete_user_id')
+        raw_user_id = request.POST.get('delete_user_id', '')
+        target_user_id = parse_user_id(raw_user_id)
         admin_password = request.POST.get('admin_password', '')
 
         # BUSINESS LOGIC: Verify Admin's password before allowing deletion.
@@ -139,11 +156,14 @@ def admin_dashboard(request):
             context.update({
                 'delete_modal_open': True,
                 'delete_error': 'Incorrect Admin password. Please try again.',
-                'delete_user_id': target_user_id,
+                'delete_user_id': raw_user_id,
             })
 
             # BUSINESS LOGIC: Retrieve the username for the confirmation modal.
-            target_user = User.objects.filter(pk=target_user_id).first()
+            target_user = (
+                User.objects.filter(pk=target_user_id).first()
+                if target_user_id is not None else None
+            )
 
             if target_user:
                 context['delete_username'] = target_user.username
@@ -151,7 +171,10 @@ def admin_dashboard(request):
             return render(request, 'accounts/admin_dashboard.html', context)
 
         # BUSINESS LOGIC: Find the account selected for deletion.
-        target_user = User.objects.filter(pk=target_user_id).first()
+        target_user = (
+            User.objects.filter(pk=target_user_id).first()
+            if target_user_id is not None else None
+        )
 
         if not target_user:
             messages.error(request, 'The selected user no longer exists.')
@@ -172,7 +195,9 @@ def admin_dashboard(request):
 
         # BUSINESS LOGIC: Delete the selected user.
         deleted_username = target_user.username
-        target_user.delete()
+
+        with transaction.atomic():
+            target_user.delete()
 
         messages.success(
             request,
@@ -206,7 +231,6 @@ def user_profile(request):
         confirm_password = request.POST.get('confirm_password', '')
 
         password_message = ''
-        password_message_type = 'error'
 
         # BUSINESS LOGIC: Verify that the current password is correct.
         if not logged_in_user.check_password(current_password):
@@ -220,28 +244,45 @@ def user_profile(request):
         elif logged_in_user.check_password(new_password):
             password_message = 'Your new password cannot be the same as your current password.'
 
-        # BUSINESS LOGIC: Save the new password securely.
         else:
-            logged_in_user.set_password(new_password)
-            logged_in_user.save()
+            try:
+                # VALIDATION: apply Django's password rules (length, common, numeric...).
+                validate_password(new_password, logged_in_user)
 
-            # BUSINESS LOGIC: Keep the user logged in after changing password.
-            update_session_auth_hash(request, logged_in_user)
+            except ValidationError as error:
+                password_message = ' '.join(error.messages)
 
-            password_message = 'Your password has been changed successfully!'
-            password_message_type = 'success'
+            else:
+                # BUSINESS LOGIC: Save the new password securely.
+                with transaction.atomic():
+                    logged_in_user.set_password(new_password)
+                    logged_in_user.save()
+
+                # BUSINESS LOGIC: Keep the user logged in after changing password.
+                update_session_auth_hash(request, logged_in_user)
+
+                # Redirect after POST so refreshing the page cannot resubmit the form.
+                return redirect(f"{reverse('profile')}?password_changed=1")
 
         return render(request, 'accounts/profile.html', {
             'profile_user': logged_in_user,
             'password_message': password_message,
-            'password_message_type': password_message_type,
+            'password_message_type': 'error',
+            'password_modal_open': True,
+        })
+
+    context = {'profile_user': logged_in_user}
+
+    # BUSINESS LOGIC: Show the success message after the redirect.
+    if request.GET.get('password_changed') == '1':
+        context.update({
+            'password_message': 'Your password has been changed successfully!',
+            'password_message_type': 'success',
             'password_modal_open': True,
         })
 
     # BUSINESS LOGIC: Display the logged-in user's database information.
-    return render(request, 'accounts/profile.html', {
-        'profile_user': logged_in_user,
-    })
+    return render(request, 'accounts/profile.html', context)
 
 
 @login_required
