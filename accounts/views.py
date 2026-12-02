@@ -1,4 +1,3 @@
-
 from django.shortcuts import render, redirect
 from django.contrib.auth import login, logout
 from django.contrib.auth.forms import AuthenticationForm
@@ -38,6 +37,12 @@ def user_login(request):
         if form.is_valid():
             user = form.get_user()
             login(request, user)
+
+            # ISS-04: Confirm to the user that sign-in was successful.
+            messages.success(
+                request,
+                f'Welcome back, {user.username}! You have signed in successfully.'
+            )
 
             # BUSINESS LOGIC: Only the designated Admin account enters Admin Dashboard.
             if (
