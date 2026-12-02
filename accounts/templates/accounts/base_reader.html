@@ -1,0 +1,136 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}LIBRIO{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'accounts/css/style.css' %}">
+</head>
+
+<body class="dashboard-page">
+
+    <div class="dashboard-container">
+
+        <!-- SHARED SIDEBAR FOR ADMIN AND READER -->
+        <aside class="dashboard-sidebar">
+
+            <!-- LOGO -->
+            <div class="sidebar-logo">
+                <img src="{% static 'assets/librio-logo.png' %}" alt="LIBRIO Logo">
+            </div>
+
+            <!-- NAVIGATION -->
+            <nav class="sidebar-navigation">
+
+                <!-- BUSINESS LOGIC: Redirect Dashboard based on account type -->
+                {% if request.user.username == 'admin' and request.user.email == 'admin.librio@gmail.com' %}
+
+                    <a href="{% url 'admin_dashboard' %}"
+                        class="sidebar-link {% if request.resolver_match.url_name == 'admin_dashboard' %}active{% endif %}">
+                        <span>▮</span>
+                        Dashboard
+                    </a>
+
+                {% else %}
+
+                    <a href="{% url 'reader_dashboard' %}"
+                        class="sidebar-link {% if request.resolver_match.url_name == 'reader_dashboard' %}active{% endif %}">
+                        <span>▮</span>
+                        Dashboard
+                    </a>
+
+                {% endif %}
+
+                <!-- SHARED PROFILE -->
+                <a href="{% url 'profile' %}"
+                    class="sidebar-link {% if request.resolver_match.url_name == 'profile' %}active{% endif %}">
+                    <span>▮</span>
+                    Profile
+                </a>
+
+                <!-- SHARED SETTINGS -->
+                <a href="{% url 'settings' %}"
+                    class="sidebar-link {% if request.resolver_match.url_name == 'settings' %}active{% endif %}">
+                    <span>▮</span>
+                    Settings
+                </a>
+
+            </nav>
+
+            <!-- LOGOUT -->
+            <div class="sidebar-logout">
+                <form method="POST" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="logout-button">
+                        <span>⇥</span>
+                        Log out
+                    </button>
+                </form>
+            </div>
+
+            <!-- BOTTOM DECORATION -->
+            <img
+                src="{% static 'assets/dashboard-sidebar.png' %}"
+                alt=""
+                class="sidebar-decoration"
+            >
+
+        </aside>
+
+        <!-- PAGE CONTENT -->
+        <main class="dashboard-main">
+
+            {% block content %}
+            {% endblock %}
+
+        </main>
+
+    </div>
+
+    <!-- BACKGROUND MUSIC -->
+    {% if user.is_authenticated and user.music_enabled %}
+
+        <audio id="background-music" loop preload="auto">
+            <source src="{% static 'accounts/music/cozy-bg.mp3' %}" type="audio/mpeg">
+        </audio>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+
+                const music = document.getElementById('background-music');
+
+                if (!music) return;
+
+                // BUSINESS LOGIC: Keep background music looping.
+                music.loop = true;
+                music.volume = 0.5;
+
+                // BUSINESS LOGIC: Attempt playback when the page loads.
+                function playMusic() {
+
+                    if (!music.paused) return;
+
+                    music.play().catch(error => {
+                        console.log('Music playback requires user interaction:', error);
+                    });
+
+                }
+
+                // BUSINESS LOGIC: Attempt autoplay.
+                playMusic();
+
+                // BUSINESS LOGIC: Retry playback after browser interaction.
+                document.addEventListener('click', playMusic);
+                document.addEventListener('keydown', playMusic);
+
+            });
+        </script>
+
+    {% endif %}
+
+</body>
+</html>

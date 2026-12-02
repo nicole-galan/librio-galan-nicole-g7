@@ -1,0 +1,614 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | LIBRIO</title>
+
+    <link rel="stylesheet" href="{% static 'accounts/css/style.css' %}">
+</head>
+
+<body class="dashboard-page">
+
+    <div class="dashboard-container">
+
+        <!-- SIDEBAR -->
+        <aside class="dashboard-sidebar">
+
+            <div class="sidebar-logo">
+                <img src="{% static 'assets/librio-logo.png' %}" alt="LIBRIO Logo">
+            </div>
+
+            <nav class="sidebar-navigation">
+
+                <a href="{% url 'reader_dashboard' %}" class="sidebar-link active">
+                    <span>▮</span>
+                    Dashboard
+                </a>
+
+                <a href="{% url 'profile' %}" class="sidebar-link">
+                    <span>▮</span>
+                    Profile
+                </a>
+
+                <a href="{% url 'settings' %}" class="sidebar-link">
+                    <span>▮</span>
+                    Settings
+                </a>
+
+            </nav>
+
+            <div class="sidebar-logout">
+                <form method="POST" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="logout-button">
+                        <span>⇥</span>
+                        Log out
+                    </button>
+                </form>
+            </div>
+
+            <img
+                src="{% static 'assets/dashboard-sidebar.png' %}"
+                alt=""
+                class="sidebar-decoration"
+            >
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="dashboard-main">
+
+            <!-- HEADER -->
+            <header class="dashboard-header">
+
+                <div class="dashboard-greeting">
+                    <h1>
+                        Hello, {{ request.user.first_name|default:request.user.username }}
+                    </h1>
+                    <p>This is your space.</p>
+                </div>
+
+                <a href="#bookModal" class="add-book-button">
+                    + Add a book
+                </a>
+
+            </header>
+
+
+            <!-- YOUR READS -->
+            <section class="reads-section">
+
+                <h2>Your Reads</h2>
+
+                {% if messages and not modal_open %}
+                    <div class="dashboard-messages">
+                        {% for message in messages %}
+                            <p class="{% if message.tags == 'error' %}error-message{% else %}success-message{% endif %}">
+                                {{ message }}
+                            </p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                {% if books %}
+
+                    <div class="book-grid">
+
+                        {% for book in books %}
+
+                            <article class="book-card">
+
+                                <div class="book-cover {% cycle 'book-cover-one' 'book-cover-two' 'book-cover-three' %}">
+
+                                    {% if book.thumbnail %}
+                                        <img src="{{ book.thumbnail }}" alt="{{ book.title }} cover">
+                                    {% else %}
+                                        <span>{{ book.title|truncatechars:28 }}</span>
+                                        <small>{{ book.author|truncatechars:24|upper }}</small>
+                                    {% endif %}
+
+                                </div>
+
+                                <h3>{{ book.title }}</h3>
+                                <p class="book-author">{{ book.author }}</p>
+
+                                <div class="book-card-actions">
+
+                                    <a href="{% url 'book_notes' book.book_id %}" class="view-notes-button">
+                                        View Notes
+                                    </a>
+
+                                    <a href="#deleteBook{{ book.book_id }}" class="delete-book-link">
+                                        Remove
+                                    </a>
+
+                                </div>
+
+                            </article>
+
+
+                            <!-- DELETE BOOK MODAL -->
+                            <div class="book-modal-overlay" id="deleteBook{{ book.book_id }}">
+
+                                <a href="#" class="modal-backdrop-link" aria-label="Close"></a>
+
+                                <div class="book-modal delete-confirm-modal">
+
+                                    <div class="book-modal-header">
+
+                                        <div>
+                                            <h2>Remove Book?</h2>
+                                            <p>Are you sure you want to remove this book from your shelf?</p>
+                                        </div>
+
+                                        <a href="#" class="close-modal-button" aria-label="Close">
+                                            &times;
+                                        </a>
+
+                                    </div>
+
+
+                                    <div class="delete-confirm-content">
+
+                                        <p class="delete-book-title">{{ book.title }}</p>
+
+                                        <p>This action cannot be undone.</p>
+
+                                        <div class="delete-confirm-actions">
+
+                                            <form method="POST" action="{% url 'delete_book' book.book_id %}">
+                                                {% csrf_token %}
+
+                                                <button type="submit" class="confirm-delete-button">
+                                                    Yes, remove book
+                                                </button>
+                                            </form>
+
+                                            <a href="#" class="cancel-delete-button">
+                                                Cancel
+                                            </a>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% else %}
+
+                    <p class="empty-shelf">
+                        Your shelf is empty. Add a book to fill your corner.
+                    </p>
+
+                {% endif %}
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer class="dashboard-footer">
+                All rights reserved. 2026 LIBRIO.
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- ADD BOOK MODAL -->
+    <div class="book-modal-overlay" id="bookModal">
+
+        <!-- BUSINESS LOGIC: Close the modal without navigating to another page. -->
+        <a href="#" class="modal-backdrop-link" aria-label="Close"></a>
+
+        <div class="book-modal">
+
+            <!-- MODAL HEADER -->
+            <div class="book-modal-header">
+
+                <div>
+                    <h2>Grow Your Corner.</h2>
+                    <p>Find a book you love and give it a special place on your shelf.</p>
+                </div>
+
+                <a href="#" class="close-modal-button" aria-label="Close">
+                    &times;
+                </a>
+
+            </div>
+
+
+            <!-- SEARCH FORM -->
+            <form
+                class="modal-search-form"
+                method="GET"
+                action="{% url 'reader_dashboard' %}#bookModal"
+            >
+
+                <input
+                    type="text"
+                    name="q"
+                    value="{{ query }}"
+                    placeholder="Search by book title or author..."
+                    required
+                >
+
+                <button type="submit">
+                    Search
+                </button>
+
+            </form>
+
+
+            <!-- SEARCH RESULTS -->
+            <div class="modal-search-results" id="modal-search-results">
+
+                {% if modal_open and messages %}
+
+                    <div class="dashboard-messages" id="modal-messages">
+
+                        {% for message in messages %}
+                            <p class="{% if message.tags == 'error' %}error-message{% else %}success-message{% endif %}">
+                                {{ message }}
+                            </p>
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+
+                {% if search_error %}
+
+                    <p class="error-message">{{ search_error }}</p>
+
+                {% elif results %}
+
+                    {% for book in results %}
+
+                        <article class="result-card">
+
+                            <div class="result-cover">
+
+                                {% if book.thumbnail %}
+                                    <img src="{{ book.thumbnail }}" alt="{{ book.title }} cover">
+                                {% else %}
+                                    No cover
+                                {% endif %}
+
+                            </div>
+
+
+                            <div class="result-details">
+
+                                <h3>{{ book.title }}</h3>
+
+                                <p class="result-author">
+                                    {{ book.authors|join:", "|default:"Unknown Author" }}
+                                </p>
+
+                                <p class="result-description">
+                                    {{ book.description|truncatewords:25 }}
+                                </p>
+
+
+                                {% if book.saved %}
+
+                                    <p class="on-shelf-label">
+                                        ✓ Already on your shelf
+                                    </p>
+
+                                {% else %}
+
+                                    <form
+                                        method="POST"
+                                        action="{% url 'add_book_from_search' %}"
+                                        class="add-to-shelf-form"
+                                    >
+
+                                        {% csrf_token %}
+
+                                        <input type="hidden" name="q" value="{{ query }}">
+
+                                        <input
+                                            type="hidden"
+                                            name="google_book_id"
+                                            value="{{ book.google_book_id }}"
+                                        >
+
+                                        <input
+                                            type="hidden"
+                                            name="title"
+                                            value="{{ book.title }}"
+                                        >
+
+                                        <input
+                                            type="hidden"
+                                            name="author"
+                                            value="{{ book.authors|join:', '|default:'Unknown Author' }}"
+                                        >
+
+                                        <input
+                                            type="hidden"
+                                            name="description"
+                                            value="{{ book.description|truncatechars:2000 }}"
+                                        >
+
+                                        <input
+                                            type="hidden"
+                                            name="thumbnail"
+                                            value="{{ book.thumbnail }}"
+                                        >
+
+                                        <button type="submit" class="add-to-shelf-button">
+                                            + Add to my shelf
+                                        </button>
+
+                                    </form>
+
+                                {% endif %}
+
+                            </div>
+
+                        </article>
+
+                    {% endfor %}
+
+
+                {% elif query %}
+
+                    <div class="modal-empty-state">
+                        <span>🔍</span>
+                        <h3>No books found</h3>
+                        <p>Try another title or author name.</p>
+                    </div>
+
+
+                {% else %}
+
+                    <div class="modal-empty-state">
+                        <h3>Your next favorite book awaits!</h3>
+                        <p>Search for a book title or author to get started.</p>
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- AJAX ADD BOOK -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const resultsContainer = document.getElementById('modal-search-results');
+
+            if (!resultsContainer) return;
+
+            // BUSINESS LOGIC: Get the CSRF token from Django's generated form.
+            function getCsrfToken(form) {
+                return form.querySelector('[name="csrfmiddlewaretoken"]').value;
+            }
+
+            // BUSINESS LOGIC: Safely display book information as text.
+            function createShelfCard(book) {
+
+                const article = document.createElement('article');
+                article.className = 'book-card';
+
+                const cover = document.createElement('div');
+                cover.className = 'book-cover book-cover-one';
+
+                if (book.thumbnail) {
+
+                    const image = document.createElement('img');
+                    image.src = book.thumbnail;
+                    image.alt = book.title + ' cover';
+
+                    cover.appendChild(image);
+
+                } else {
+
+                    const titleText = document.createElement('span');
+                    titleText.textContent = book.title;
+
+                    const authorText = document.createElement('small');
+                    authorText.textContent = book.author.toUpperCase();
+
+                    cover.appendChild(titleText);
+                    cover.appendChild(authorText);
+
+                }
+
+                const title = document.createElement('h3');
+                title.textContent = book.title;
+
+                const author = document.createElement('p');
+                author.className = 'book-author';
+                author.textContent = book.author;
+
+                const actions = document.createElement('div');
+                actions.className = 'book-card-actions';
+
+                const notesLink = document.createElement('a');
+                notesLink.href = book.notes_url;
+                notesLink.className = 'view-notes-button';
+                notesLink.textContent = 'View Notes';
+
+                const removeLink = document.createElement('a');
+                removeLink.href = book.delete_url;
+                removeLink.className = 'delete-book-link';
+                removeLink.textContent = 'Remove';
+
+                actions.appendChild(notesLink);
+                actions.appendChild(removeLink);
+
+                article.appendChild(cover);
+                article.appendChild(title);
+                article.appendChild(author);
+                article.appendChild(actions);
+
+                return article;
+            }
+
+
+            // BUSINESS LOGIC: Add the newly saved book to the shelf immediately.
+            function updateShelf(book) {
+
+                let bookGrid = document.querySelector('.book-grid');
+
+                if (!bookGrid) {
+
+                    const emptyShelf = document.querySelector('.empty-shelf');
+
+                    if (emptyShelf) {
+
+                        bookGrid = document.createElement('div');
+                        bookGrid.className = 'book-grid';
+
+                        emptyShelf.replaceWith(bookGrid);
+
+                    }
+
+                }
+
+                if (!bookGrid) return;
+
+                bookGrid.appendChild(createShelfCard(book));
+            }
+
+
+            // BUSINESS LOGIC: Display AJAX feedback inside the Add Book modal.
+            function showAjaxMessage(message, isSuccess) {
+
+                const oldMessage = document.getElementById('ajax-book-message');
+
+                if (oldMessage) {
+                    oldMessage.remove();
+                }
+
+                const messageElement = document.createElement('p');
+
+                messageElement.id = 'ajax-book-message';
+                messageElement.className = isSuccess
+                    ? 'success-message'
+                    : 'error-message';
+
+                messageElement.textContent = message;
+
+                resultsContainer.prepend(messageElement);
+            }
+
+
+            // BUSINESS LOGIC: Submit Add to Shelf forms without refreshing the page.
+            resultsContainer.addEventListener('submit', async function (event) {
+
+                const form = event.target.closest('.add-to-shelf-form');
+
+                if (!form) return;
+
+                event.preventDefault();
+
+                const button = form.querySelector('button[type="submit"]');
+
+                button.disabled = true;
+                button.textContent = 'Adding...';
+
+                try {
+
+                    const response = await fetch(form.action, {
+                        method: 'POST',
+                        headers: {
+                            'X-Requested-With': 'XMLHttpRequest'
+                        },
+                        body: new FormData(form)
+                    });
+
+                    const data = await response.json();
+
+                    if (!response.ok || !data.success) {
+                        throw new Error(data.message || 'Unable to add this book.');
+                    }
+
+                    // BUSINESS LOGIC: Update the shelf without reloading the dashboard.
+                    updateShelf(data.book);
+
+                    // BUSINESS LOGIC: Replace the Add button with the saved status.
+                    const savedLabel = document.createElement('p');
+                    savedLabel.className = 'on-shelf-label';
+                    savedLabel.textContent = '✓ Already on your shelf';
+
+                    form.replaceWith(savedLabel);
+
+                    showAjaxMessage(data.message, true);
+
+                } catch (error) {
+
+                    button.disabled = false;
+                    button.textContent = '+ Add to my shelf';
+
+                    showAjaxMessage(error.message, false);
+
+                }
+
+            });
+
+        });
+    </script>
+
+
+    <!-- BACKGROUND MUSIC -->
+    {% if user.is_authenticated and user.music_enabled %}
+
+        <audio id="background-music" loop preload="auto">
+            <source src="{% static 'accounts/music/cozy-bg.mp3' %}" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+
+                const music = document.getElementById('background-music');
+
+                if (!music) return;
+
+                // BUSINESS LOGIC: Keep background music looping continuously.
+                music.loop = true;
+                music.volume = 0.5;
+
+                // BUSINESS LOGIC: Attempt autoplay when the dashboard loads.
+                music.play().catch(() => {
+
+                    // BUSINESS LOGIC: Retry playback after browser interaction.
+                    const startMusic = function () {
+                        music.play().catch(error => {
+                            console.error('Music playback failed:', error);
+                        });
+                    };
+
+                    document.addEventListener('click', startMusic, { once: true });
+                    document.addEventListener('keydown', startMusic, { once: true });
+
+                });
+
+            });
+        </script>
+
+    {% endif %}
+
+</body>
+</html>

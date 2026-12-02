@@ -1,0 +1,289 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Notes | LIBRIO</title>
+
+    <link rel="stylesheet" href="{% static 'accounts/css/style.css' %}">
+</head>
+
+<body class="dashboard-page">
+
+    {% if user.is_authenticated and user.music_enabled %}
+        <audio id="background-music" loop>
+            <source src="{% static 'accounts/music/cozy-bg.mp3' %}" type="audio/mpeg">
+        </audio>
+
+        <script>
+            const music = document.getElementById('background-music');
+
+            music.volume = 0.5;
+
+            // BUSINESS LOGIC: Attempt to play music when the page loads.
+            music.play().catch(() => {
+                // Browser may block autoplay until the user interacts.
+            });
+
+            // BUSINESS LOGIC: Retry playback after user interaction.
+            document.addEventListener('click', function startMusic() {
+                music.play().catch(() => {});
+            }, { once: true });
+
+            document.addEventListener('keydown', function startMusic() {
+                music.play().catch(() => {});
+            }, { once: true });
+        </script>
+    {% endif %}
+
+    <div class="dashboard-container">
+
+        <!-- SIDEBAR -->
+        <aside class="dashboard-sidebar">
+
+            <div class="sidebar-logo">
+                <img src="{% static 'assets/librio-logo.png' %}" alt="LIBRIO Logo">
+            </div>
+
+            <nav class="sidebar-navigation">
+                <a href="{% url 'reader_dashboard' %}" class="sidebar-link active">
+                    <span>▮</span>
+                    Dashboard
+                </a>
+
+                <a href="{% url 'profile' %}" class="sidebar-link">
+                    <span>▮</span>
+                    Profile
+                </a>
+
+                <a href="{% url 'settings' %}" class="sidebar-link">
+                    <span>▮</span>
+                    Settings
+                </a>
+            </nav>
+
+            <div class="sidebar-logout">
+                <form method="POST" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="logout-button">
+                        <span>⇥</span>
+                        Log out
+                    </button>
+                </form>
+            </div>
+
+            <img
+                src="{% static 'assets/dashboard-sidebar.png' %}"
+                alt=""
+                class="sidebar-decoration"
+            >
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="dashboard-main">
+
+            <!-- BACK BUTTON -->
+            <a href="{% url 'reader_dashboard' %}" class="notes-back-button">
+                &larr; Back to Dashboard
+            </a>
+
+            <!-- HEADER -->
+            <header class="dashboard-header">
+
+                <div class="dashboard-greeting">
+                    <h1>{{ book.title }}</h1>
+                    <p>Your personal notes and annotations for this book.</p>
+                </div>
+
+                <a href="#addNoteModal" class="add-book-button">
+                    + Add a note
+                </a>
+
+            </header>
+
+            <!-- NOTES SECTION -->
+            <section class="reads-section">
+
+                <h2>Your Notes</h2>
+
+                {% if messages and not modal_open %}
+                    <div class="dashboard-messages">
+                        {% for message in messages %}
+                            <p class="{% if message.tags == 'error' %}error-message{% else %}success-message{% endif %}">
+                                {{ message }}
+                            </p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                {% if notes %}
+                    <div class="notes-grid">
+
+                        {% for note in notes %}
+
+                            <!-- NOTE CARD -->
+                            <article class="note-card">
+
+                                <h3>{{ note.title }}</h3>
+
+                                <p class="note-card-date">
+                                    {{ note.created_at|date:"F d, Y" }}
+                                </p>
+
+                                <p class="note-card-content">
+                                    {{ note.content|truncatechars:220 }}
+                                </p>
+
+                                <div class="note-card-actions">
+
+                                    <a href="#viewNote{{ note.pk }}" class="view-full-note-button">
+                                        View Full Note
+                                    </a>
+
+                                    <form method="POST"
+                                        action="{% url 'delete_note' book.book_id note.pk %}"
+                                        onsubmit="return confirm('Remove this note? This cannot be undone.');">
+                                        {% csrf_token %}
+                                        <button type="submit" class="remove-note-button">
+                                            Remove
+                                        </button>
+                                    </form>
+
+                                </div>
+
+                            </article>
+
+                            <!-- VIEW FULL NOTE MODAL -->
+                            <div class="book-modal-overlay" id="viewNote{{ note.pk }}">
+
+                                <!-- BACKDROP: CLOSE MODAL -->
+                                <a href="#"
+                                    class="modal-backdrop-link"
+                                    aria-label="Close"></a>
+
+                                <div class="book-modal full-note-modal">
+
+                                    <div class="book-modal-header">
+                                        <div>
+                                            <h2>{{ note.title }}</h2>
+                                        </div>
+
+                                        <!-- CLOSE BUTTON -->
+                                        <a href="#"
+                                            class="close-modal-button"
+                                            aria-label="Close">
+                                            &times;
+                                        </a>
+                                    </div>
+
+                                    <div class="full-note-content">
+                                        {{ note.content|linebreaksbr }}
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% else %}
+                    <p class="empty-shelf">
+                        You haven't written any notes for this book yet.
+                        Start capturing your thoughts!
+                    </p>
+                {% endif %}
+
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="dashboard-footer">
+                All rights reserved. 2026 LIBRIO.
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- ADD NOTE MODAL -->
+    <div class="book-modal-overlay" id="addNoteModal">
+
+        <!-- BACKDROP: CLOSE MODAL -->
+        <a href="#"
+            class="modal-backdrop-link"
+            aria-label="Close"></a>
+
+        <div class="book-modal add-note-modal">
+
+            <!-- MODAL HEADER -->
+            <div class="book-modal-header">
+
+                <div>
+                    <h2>Add a Note</h2>
+                    <p>Capture your thoughts, feelings, and favorite annotations.</p>
+                </div>
+
+                <!-- CLOSE BUTTON -->
+                <a href="#"
+                    class="close-modal-button"
+                    aria-label="Close">
+                    &times;
+                </a>
+
+            </div>
+
+            <!-- FORM MESSAGES -->
+            {% if modal_open and messages %}
+                <div class="dashboard-messages">
+                    {% for message in messages %}
+                        <p class="{% if message.tags == 'error' %}error-message{% else %}success-message{% endif %}">
+                            {{ message }}
+                        </p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <!-- ADD NOTE FORM -->
+            <form method="POST"
+                action="{% url 'add_note' book.book_id %}"
+                class="add-note-form">
+
+                {% csrf_token %}
+
+                <div class="note-form-field">
+                    <label for="{{ note_form.title.id_for_label }}">Note Title</label>
+                    {{ note_form.title }}
+                </div>
+
+                <div class="note-form-field">
+                    <label for="{{ note_form.content.id_for_label }}">Your Notes</label>
+                    {{ note_form.content }}
+                </div>
+
+                <div class="add-note-modal-actions">
+
+                    <button type="submit" class="add-note-submit-button">
+                        Add note
+                    </button>
+
+                    <!-- CANCEL BUTTON -->
+                    <a href="#" class="cancel-delete-button">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

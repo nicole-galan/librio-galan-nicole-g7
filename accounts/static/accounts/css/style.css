@@ -1,0 +1,4272 @@
+/* ==============================
+    GLOBAL STYLES
+============================== */
+
+html {
+    font-size: 15px;
+}
+
+@media (min-width: 1700px) {
+    html { font-size: 17px; }
+}
+
+@media (min-width: 2200px) {
+    html { font-size: 19px; }
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #FFF9EF;
+    color: #594638;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem 1rem;
+}
+
+/* ==============================
+    REGISTER PAGE
+============================== */
+
+.register-container {
+    background-color: #FFFFFF;
+    width: 100%;
+    max-width: 29.3333rem;
+    padding: 2.66667rem;
+    border-radius: 1.33333rem;
+    box-shadow: 0 0.533333rem 1.66667rem rgba(89, 70, 56, 0.08);
+}
+
+.brand {
+    text-align: center;
+    margin-bottom: 2.33333rem;
+}
+
+.brand h1 {
+    font-size: 2.13333rem;
+    letter-spacing: 0.2rem;
+    color: #8A654E;
+}
+
+.brand p {
+    font-size: 0.866667rem;
+    color: #A58B78;
+    margin-top: 0.333333rem;
+}
+
+.register-content h2 {
+    font-size: clamp(22px, 2.2vw, 34px);
+    margin-bottom: 8px;
+    color: #594638;
+    text-align: center;
+}
+
+.subtitle {
+    font-size: 0.933333rem;
+    color: #A58B78;
+    margin-bottom: 1.66667rem;
+}
+
+form p {
+    margin-bottom: 1.2rem;
+}
+
+form label {
+    display: block;
+    font-size: 0.933333rem;
+    font-weight: bold;
+    margin-bottom: 0.533333rem;
+}
+
+form input {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #E8DCCF;
+    border-radius: 0.6rem;
+    background-color: #FFFCF7;
+    font-size: 0.933333rem;
+}
+
+form input:focus {
+    outline: none;
+    border-color: #D9A6B5;
+}
+
+form ul {
+    font-size: 0.8rem;
+    color: #A58B78;
+    margin: 0.533333rem 0 0 1.2rem;
+}
+
+form button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 5px;
+    background-color: #FFABA8;
+    color: #594638;
+    border: none;
+    border-radius: 0.666667rem;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+form button:hover {
+    background-color: #F39895;
+}
+
+.login-text {
+    text-align: center;
+    font-size: 0.866667rem;
+    margin-top: 1.66667rem;
+}
+
+.login-text a {
+    color: #BD8295;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.login-art {
+    display: block;
+    width: 100%;
+    max-width: clamp(250px, 35vw, 550px);
+    height: auto;
+    object-fit: contain;
+}
+
+.form-group {
+    margin-bottom: 1.33333rem;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.933333rem;
+    font-weight: bold;
+    margin-bottom: 0.533333rem;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 0.866667rem;
+    border: 1px solid #E8DCCF;
+    border-radius: 0.6rem;
+    background-color: #FFFCF7;
+    font-size: 0.933333rem;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #D9A6B5;
+    box-shadow: 0 0 0 0.2rem rgba(217, 166, 181, 0.15);
+}
+
+.field-hint {
+    display: block;
+    color: #A58B78;
+    font-size: 0.8rem;
+    margin-top: 0.466667rem;
+}
+
+.field-error {
+    display: block;
+    color: #C65D5D;
+    font-size: 0.8rem;
+    margin-top: 0.4rem;
+}
+
+.error-message {
+    background-color: #FFF0F0;
+    color: #C65D5D;
+    padding: 0.8rem;
+    border-radius: 0.533333rem;
+    font-size: 0.866667rem;
+    margin-bottom: 1.2rem;
+}
+
+.success-message {
+    color: #477A50;
+    background-color: #EAF5E9;
+    padding: 0.666667rem;
+    border-radius: 0.533333rem;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+/* ==============================
+    LIBRIO LOGIN PAGE
+============================== */
+
+.login-page {
+    margin: 0;
+    padding: 2rem;
+    min-height: 100vh;
+    background-color: #F8EEE2;
+    color: #594638;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-layout {
+    width: 100%;
+    max-width: 93.3333rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(1.33333rem, 5vw, 5.33333rem);
+    padding: clamp(0.666667rem, 3vw, 2.66667rem);
+}
+
+.login-art-section {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-art {
+    display: block;
+    width: 100%;
+    max-width: clamp(16.6667rem, 35vw, 36.6667rem);
+    height: auto;
+    object-fit: contain;
+}
+
+.login-card {
+    flex: 1;
+    width: 100%;
+    max-width: clamp(23.3333rem, 35vw, 36.6667rem);
+    padding: clamp(1.66667rem, 4vw, 3.66667rem);
+    background-color: #FFFCF8;
+    border: 2px solid #C9A58A;
+    border-radius: 1.46667rem;
+    box-shadow: 0 0.533333rem 1.66667rem rgba(89, 70, 56, 0.08);
+}
+
+.login-brand {
+    text-align: center;
+    margin-bottom: 2.33333rem;
+}
+
+.login-brand h1 {
+    font-size: clamp(1.73333rem, 2.5vw, 2.53333rem);
+    letter-spacing: 0.2rem;
+    color: #8A654E;
+}
+
+.login-brand p {
+    font-size: 0.866667rem;
+    color: #FFABA8;
+    margin-top: 0.333333rem;
+}
+
+.login-heading {
+    margin-bottom: 1.66667rem;
+}
+
+.login-heading h2 {
+    font-size: clamp(1.46667rem, 2.2vw, 2.26667rem);
+    margin-bottom: 0.533333rem;
+    color: #594638;
+    text-align: center;
+}
+
+.login-heading p {
+    font-size: 0.933333rem;
+    color: #A58B78;
+    text-align: center;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.login-field {
+    margin-bottom: 1.2rem;
+}
+
+.login-field label {
+    display: block;
+    font-size: 0.933333rem;
+    font-weight: bold;
+    margin-bottom: 0.533333rem;
+    color: #594638;
+}
+
+.login-field input {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #E8DCCF;
+    border-radius: 0.6rem;
+    background-color: #FFFCF7;
+    font-size: 0.933333rem;
+    color: #594638;
+}
+
+.login-field input:focus {
+    outline: none;
+    border-color: #D9A6B5;
+    box-shadow: 0 0 0 0.2rem rgba(217, 166, 181, 0.15);
+}
+
+.forgot-password {
+    text-align: right;
+    margin-top: -0.333333rem;
+    margin-bottom: 1rem;
+}
+
+.forgot-password a {
+    font-size: 0.866667rem;
+    color: #BD8295;
+    text-decoration: none;
+}
+
+.forgot-password a:hover {
+    text-decoration: underline;
+}
+
+.login-button {
+    width: 100%;
+    padding: 0.866667rem;
+    margin-top: 0.333333rem;
+    background-color: #FFABA8;
+    color: #594638;
+    border: none;
+    border-radius: 0.666667rem;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.login-button:hover {
+    background-color: #F39895;
+}
+
+.login-signup {
+    text-align: center;
+    font-size: 0.866667rem;
+    margin-top: 1.66667rem;
+    color: #A58B78;
+}
+
+.login-signup a {
+    color: #BD8295;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.login-signup a:hover {
+    text-decoration: underline;
+}
+
+.login-message {
+    background-color: #EAF5E9;
+    color: #477A50;
+    padding: 0.8rem;
+    border-radius: 0.533333rem;
+    font-size: 0.866667rem;
+    margin-bottom: 1.2rem;
+}
+
+.login-error,
+.login-field .errorlist {
+    background-color: #FFF0F0;
+    color: #C65D5D;
+    padding: 0.666667rem;
+    border-radius: 0.533333rem;
+    font-size: 0.866667rem;
+    margin-bottom: 1rem;
+    list-style: none;
+}
+
+.login-field .errorlist {
+    margin-top: 0.533333rem;
+    margin-bottom: 0;
+}
+
+/* RESPONSIVE LOGIN */
+
+@media (max-width: 800px) {
+    .login-page {
+        padding: 1.33333rem;
+    }
+
+    .login-layout {
+        flex-direction: column;
+        gap: 1.66667rem;
+    }
+
+    .login-art {
+        max-width: 15.3333rem;
+    }
+
+    .login-card {
+        max-width: 32rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .login-page {
+        padding: 0.8rem;
+    }
+
+    .login-art {
+        max-width: 12rem;
+    }
+
+    .login-card {
+        padding: 1.86667rem 1.46667rem;
+    }
+}
+
+/* ==============================
+    LIBRIO SIGNUP PAGE
+============================== */
+
+@media (max-width: 600px) {
+    .register-container {
+        padding: 1.66667rem 1.33333rem;
+    }
+
+    .brand {
+        margin-bottom: 1.66667rem;
+    }
+
+    .brand h1 {
+        font-size: 1.86667rem;
+    }
+
+    .form-group input {
+        padding: 0.733333rem;
+    }
+}
+
+/* ==============================
+    LIBRIO DASHBOARD
+============================== */
+
+.dashboard-page {
+    margin: 0;
+    padding: 0;
+    min-height: 100dvh;
+    width: 100%;
+    background-color: #F8EEE2;
+    color: #8A6D60;
+    font-family: Arial, sans-serif;
+    display: block;
+}
+
+.dashboard-container {
+    display: flex;
+    min-height: 100dvh;
+    width: 100%;
+}
+
+.dashboard-sidebar {
+    width: clamp(15.3333rem, 17vw, 18.6667rem);
+    min-width: 15.3333rem;
+    min-height: 100dvh;
+    background-color: #FFFCF8;
+    border: 2px solid #FFABA8;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.sidebar-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2.53333rem 1.2rem 2.13333rem;
+}
+
+.sidebar-logo img {
+    width: clamp(10.3333rem, 12vw, 13rem);
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.sidebar-navigation {
+    padding: 0 1.33333rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 0.866667rem;
+    padding: 0.866667rem 1.06667rem;
+    border-radius: 1.6rem;
+    color: #8A6D60;
+    font-family: Georgia, serif;
+    font-size: clamp(1.13333rem, 1.2vw, 1.33333rem);
+    text-decoration: none;
+}
+
+.sidebar-link span {
+    font-size: 1.13333rem;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+    background-color: #FFD5D3;
+    color: #FF8988;
+}
+
+.sidebar-logout {
+    margin: 2rem 1.33333rem 0;
+    padding-top: 1.2rem;
+    border-top: 2px solid #FFD5D3;
+    z-index: 2;
+}
+
+.sidebar-logout form {
+    margin: 0;
+}
+
+.logout-button {
+    display: flex;
+    align-items: center;
+    gap: 0.866667rem;
+    background: none;
+    border: none;
+    color: #8A6D60;
+    font-family: Georgia, serif;
+    font-size: clamp(1.06667rem, 1.1vw, 1.26667rem);
+    cursor: pointer;
+}
+
+.logout-button:hover {
+    color: white;
+}
+
+.sidebar-decoration {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.dashboard-main {
+    flex: 1;
+    min-width: 0;
+    padding: clamp(1.66667rem, 2.8vw, 2.8rem);
+    display: flex;
+    flex-direction: column;
+}
+
+.dashboard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.46667rem;
+    margin-bottom: clamp(2rem, 2.5vw, 2.66667rem);
+}
+
+.dashboard-greeting h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(2.53333rem, 3.1vw, 3.33333rem);
+    font-weight: normal;
+    margin: 0 0 0.6rem;
+    color: #8A6D60;
+}
+
+.dashboard-greeting p {
+    font-size: clamp(1.06667rem, 1.1vw, 1.26667rem);
+    letter-spacing: 0.0333333rem;
+    margin: 0;
+}
+
+.add-book-button {
+    background-color: #FFD5D3;
+    color: #FF8988;
+    border: none;
+    cursor: pointer;
+    padding: 1rem 1.73333rem;
+    border-radius: 2.13333rem;
+    font-family: Georgia, serif;
+    font-size: clamp(1.13333rem, 1.2vw, 1.33333rem);
+    font-weight: bold;
+    white-space: nowrap;
+    flex-shrink: 0;
+    box-shadow: 0 0.266667rem 0.666667rem rgba(89, 70, 56, 0.10);
+    transition: 0.2s ease;
+}
+
+.add-book-button:hover {
+    background-color: #FFABA8;
+    color: white;
+    transform: scale(1.03);
+}
+
+/* YOUR READS */
+
+.reads-section {
+    width: 100%;
+    background-color: #FFFCFA;
+    border: 2px solid #FFABA8;
+    border-radius: 1.46667rem;
+    padding: clamp(1.66667rem, 2.3vw, 2.33333rem);
+    box-shadow: 0 0.533333rem 0.933333rem rgba(89, 70, 56, 0.14);
+}
+
+.reads-section h2 {
+    text-align: center;
+    font-size: clamp(1.86667rem, 2.2vw, 2.26667rem);
+    font-weight: normal;
+    letter-spacing: 0.0666667rem;
+    margin: 0 0 2.13333rem;
+}
+
+/* BOOK GRID */
+
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: clamp(1.06667rem, 1.7vw, 1.6rem);
+}
+
+.book-card {
+    border: 1.5px solid #9B7C6D;
+    border-radius: 1.33333rem;
+    padding: clamp(1.13333rem, 1.7vw, 1.6rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    min-width: 0;
+}
+
+.book-cover {
+    width: clamp(9rem, 10.5vw, 11.3333rem);
+    max-width: 100%;
+    height: clamp(12rem, 14.5vw, 15rem);
+    border: 2px solid #FFABA8;
+    border-radius: 0.866667rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.866667rem;
+    overflow: hidden;
+}
+
+.book-cover span {
+    font-family: Georgia, serif;
+    font-size: clamp(1.4rem, 1.7vw, 1.8rem);
+    font-weight: bold;
+    line-height: 1.15;
+}
+
+.book-cover small {
+    font-size: 0.666667rem;
+    letter-spacing: 0.0866667rem;
+}
+
+.book-cover-one {
+    background: linear-gradient(145deg, #E5E8B5, #FFF0D7, #DCE9C4);
+    color: #68733E;
+}
+
+.book-cover-two {
+    background: linear-gradient(145deg, #283D76, #D88D9C);
+    color: white;
+}
+
+.book-cover-three {
+    background: linear-gradient(145deg, #9CD4F1, #E5F4FA);
+    color: #405B78;
+}
+
+/* BOOK INFORMATION */
+
+.book-card h3 {
+    font-size: clamp(1.13333rem, 1.3vw, 1.33333rem);
+    margin: 1.06667rem 0 0.4rem;
+    color: #8A6D60;
+}
+
+.book-author {
+    font-size: clamp(0.866667rem, 1vw, 1rem);
+    margin: 0;
+}
+
+.book-status {
+    font-size: clamp(0.933333rem, 1vw, 1.06667rem);
+    font-style: italic;
+    margin: 1.46667rem 0 0.866667rem;
+}
+
+.currently-reading {
+    color: #FF8988;
+}
+
+.completed {
+    color: #83C94E;
+}
+
+/* VIEW NOTES BUTTON */
+
+.view-notes-button {
+    width: 85%;
+    padding: 0.666667rem;
+    margin-top: 0.8rem;
+    border: 2px solid #FFE2A6;
+    border-radius: 1.86667rem;
+    background-color: #FFF4D9;
+    color: #8A6D60;
+    font-size: clamp(0.933333rem, 1vw, 1.06667rem);
+    text-decoration: none;
+}
+
+.view-notes-button:hover {
+    background-color: #FFE2A6;
+}
+
+/* FOOTER */
+
+.dashboard-footer {
+    margin-top: auto;
+    padding-top: 2.13333rem;
+    text-align: center;
+    font-size: 0.8rem;
+    letter-spacing: 0.1rem;
+}
+
+/* RESPONSIVE DASHBOARD */
+
+@media (max-width: 900px) {
+    .dashboard-container {
+        flex-direction: column;
+    }
+
+    .dashboard-sidebar {
+        width: 100%;
+        min-width: 0;
+        min-height: auto;
+    }
+
+    .sidebar-logo {
+        padding: 1.06667rem;
+    }
+
+    .sidebar-logo img {
+        width: 9.66667rem;
+    }
+
+    .sidebar-navigation {
+        flex-direction: row;
+        justify-content: center;
+        flex-wrap: wrap;
+        padding: 0 1rem 1rem;
+    }
+
+    .sidebar-link {
+        font-size: 1.06667rem;
+        padding: 0.666667rem 0.933333rem;
+    }
+
+    .sidebar-logout {
+        margin: 0 1.33333rem 1rem;
+        padding-top: 0.8rem;
+    }
+
+    .logout-button {
+        font-size: 1.06667rem;
+    }
+
+    .sidebar-decoration {
+        display: none;
+    }
+
+    .dashboard-main {
+        padding: 1.66667rem 1.33333rem;
+    }
+
+    .dashboard-header {
+        margin-bottom: 1.86667rem;
+    }
+
+}
+
+@media (max-width: 600px) {
+    .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .dashboard-greeting h1 {
+        font-size: 2.26667rem;
+    }
+
+    .add-book-button {
+        font-size: 1.06667rem;
+        padding: 0.8rem 1.4rem;
+    }
+
+
+    .book-card {
+        max-width: 22rem;
+        width: 100%;
+        margin: auto;
+    }
+
+    .reads-section {
+        padding: 1.33333rem 0.933333rem;
+    }
+
+    .reads-section h2 {
+        font-size: 1.73333rem;
+    }
+
+    .dashboard-footer {
+        font-size: 0.666667rem;
+    }
+}
+
+/* ==============================
+    ADD BOOK MODAL
+============================== */
+
+.book-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(57, 42, 35, 0.45);
+    backdrop-filter: blur(3px);
+    justify-content: center;
+    align-items: center;
+    padding: 1.33333rem;
+    z-index: 1000;
+}
+
+.book-modal-overlay:target {
+    display: flex;
+}
+
+.modal-backdrop-link {
+    position: absolute;
+    inset: 0;
+    cursor: default;
+}
+
+.book-modal {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 36.6667rem;
+    max-height: 75vh;
+    background-color: #FFFCF8;
+    border: 2px solid #FFABA8;
+    border-radius: 1.46667rem;
+    padding: 1.86667rem;
+    box-shadow: 0 0.8rem 2.33333rem rgba(89, 70, 56, 0.20);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* MODAL HEADER */
+
+.book-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.66667rem;
+}
+
+.book-modal-header h2 {
+    font-family: Georgia, serif;
+    font-size: 1.86667rem;
+    font-weight: normal;
+    color: #8A6D60;
+    margin-bottom: 0.466667rem;
+}
+
+.book-modal-header p {
+    font-size: 0.933333rem;
+    color: #A58B78;
+}
+
+.close-modal-button {
+    width: 2.26667rem;
+    height: 2.26667rem;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: #FFD5D3;
+    color: #8A6D60;
+    font-size: 1.6rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+}
+
+.close-modal-button:hover {
+    background-color: #FFABA8;
+    color: white;
+}
+
+/* MODAL SEARCH FORM */
+
+.modal-search-form {
+    display: flex;
+    gap: 0.666667rem;
+    margin-bottom: 1.46667rem;
+}
+
+.modal-search-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.866667rem 1rem;
+    border: 1px solid #E8DCCF;
+    border-radius: 0.666667rem;
+    background-color: #FFF9EF;
+    color: #594638;
+    font-size: 0.933333rem;
+}
+
+.modal-search-form input:focus {
+    outline: none;
+    border-color: #FFABA8;
+    box-shadow: 0 0 0 0.2rem rgba(255, 171, 168, 0.15);
+}
+
+.modal-search-form button {
+    width: auto;
+    padding: 0.8rem 1.46667rem;
+    margin: 0;
+    border-radius: 0.666667rem;
+    background-color: #FFABA8;
+    color: #594638;
+    font-size: 0.933333rem;
+    white-space: nowrap;
+}
+
+.modal-search-form button:hover {
+    background-color: #F39895;
+}
+
+/* SCROLLABLE SEARCH RESULTS */
+
+.modal-search-results {
+    min-height: 14.6667rem;
+    max-height: 25.3333rem;
+    overflow-y: auto;
+    padding-right: 0.533333rem;
+}
+
+.modal-search-results::-webkit-scrollbar {
+    width: 0.466667rem;
+}
+
+.modal-search-results::-webkit-scrollbar-track {
+    background-color: #FFF4E9;
+    border-radius: 0.666667rem;
+}
+
+.modal-search-results::-webkit-scrollbar-thumb {
+    background-color: #FFABA8;
+    border-radius: 0.666667rem;
+}
+
+/* EMPTY SEARCH STATE */
+
+.modal-empty-state {
+    min-height: 14.6667rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 1.33333rem;
+}
+
+.modal-empty-state span {
+    font-size: 2.8rem;
+    margin-bottom: 1rem;
+}
+
+.modal-empty-state h3 {
+    font-family: Georgia, serif;
+    font-size: 1.26667rem;
+    font-weight: normal;
+    color: #8A6D60;
+    margin-bottom: 0.533333rem;
+}
+
+.modal-empty-state p {
+    font-size: 0.866667rem;
+    color: #A58B78;
+    line-height: 1.5;
+}
+
+/* SEARCH RESULT CARDS */
+
+.result-card {
+    display: flex;
+    gap: 1.06667rem;
+    padding: 0.933333rem;
+    margin-bottom: 0.8rem;
+    border: 1.5px solid #E8DCCF;
+    border-radius: 1.06667rem;
+    text-align: left;
+}
+
+.result-cover {
+    flex: 0 0 70px;
+    height: 6.66667rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 0.533333rem;
+    background-color: #FFF4D9;
+    color: #8A6D60;
+    font-size: 0.733333rem;
+    text-align: center;
+}
+
+.result-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.result-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.result-details h3 {
+    margin: 0 0 0.266667rem;
+    font-size: 1.06667rem;
+    color: #594638;
+}
+
+.result-author {
+    margin: 0 0 0.4rem;
+    color: #8A6D60;
+    font-size: 0.933333rem;
+}
+
+.result-description {
+    margin: 0 0 0.666667rem;
+    font-size: 0.866667rem;
+    line-height: 1.4;
+    color: #A58B78;
+}
+
+.add-to-shelf-button {
+    padding: 0.533333rem 1.2rem;
+    border: none;
+    border-radius: 1.6rem;
+    background-color: #FFD5D3;
+    color: #FF8988;
+    font-weight: bold;
+    font-size: 0.933333rem;
+    cursor: pointer;
+}
+
+.add-to-shelf-button:hover {
+    background-color: #FFABA8;
+    color: white;
+}
+
+/* BOOKSHELF CARDS */
+
+.book-cover:has(img) {
+    padding: 0;
+    overflow: hidden;
+}
+
+.book-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+}
+
+.book-description {
+    margin: 0.533333rem 0 0.933333rem;
+    font-size: 0.866667rem;
+    line-height: 1.4;
+    color: #8A6D60;
+}
+
+.empty-shelf {
+    width: 100%;
+    padding: 2.66667rem 0;
+    margin: 0 auto;
+    text-align: center;
+    color: #8A6D60;
+}
+
+/* EDIT BOOK FORM */
+
+.book-form {
+    max-width: 37.3333rem;
+}
+
+.book-form .form-group textarea {
+    width: 100%;
+    padding: 0.8rem 0.933333rem;
+    border: 1.5px solid #9B7C6D;
+    border-radius: 0.8rem;
+    font-family: inherit;
+    font-size: 1rem;
+    resize: vertical;
+    box-sizing: border-box;
+}
+
+.book-form-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    margin-top: 1.2rem;
+}
+
+.save-book-button {
+    padding: 0.666667rem 1.73333rem;
+    border: 2px solid #FFE2A6;
+    border-radius: 1.86667rem;
+    background-color: #FFF4D9;
+    color: #8A6D60;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.cancel-link {
+    color: #8A6D60;
+}
+
+.book-card-actions {
+    width: 100%;
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.533333rem;
+}
+
+.delete-book-link {
+    color: #b3261e;
+    font-size: 0.933333rem;
+}
+
+.delete-confirm-button {
+    padding: 0.666667rem 1.73333rem;
+    border: 2px solid #f0b8b4;
+    border-radius: 1.86667rem;
+    background-color: #fff;
+    color: #b3261e;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.delete-confirm-button:hover {
+    background-color: #fdecea;
+}
+
+.on-shelf-label {
+    margin-top: 0.666667rem;
+    color: #2e7d32;
+    font-size: 0.933333rem;
+}
+
+/* ==============================
+    DELETE BOOK MODAL
+============================== */
+
+.delete-confirm-modal {
+    max-width: 30rem;
+}
+
+/* CENTER ALL TEXT */
+
+.delete-confirm-modal .book-modal-header {
+    position: relative;
+    justify-content: center;
+    text-align: center;
+}
+
+.delete-confirm-modal .book-modal-header > div {
+    width: 100%;
+}
+
+.delete-confirm-modal .close-modal-button {
+    position: absolute;
+    right: 0;
+    top: 0;
+}
+
+.delete-confirm-content {
+    text-align: center;
+    margin-top: 1.66667rem;
+}
+
+/* BOOK TITLE */
+
+.delete-book-title {
+    font-family: Georgia, serif;
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #FFABA8;
+    margin: 0 0 2rem;
+}
+
+.delete-confirm-content > p:not(.delete-book-title) {
+    font-size: 0.933333rem;
+    color: #A58B78;
+    margin-bottom: 1.33333rem;
+}
+
+/* BUTTONS */
+
+.delete-confirm-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+    margin-top: 1.66667rem;
+}
+
+.delete-confirm-actions form {
+    width: 100%;
+    margin: 0;
+}
+
+/* RED REMOVE BUTTON */
+
+.delete-confirm-actions .confirm-delete-button {
+    width: 100%;
+    padding: 0.866667rem 1.46667rem;
+    margin: 0;
+    border: none;
+    border-radius: 0.8rem;
+    background-color: #E85D5D;
+    color: white;
+    font-size: 0.933333rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.delete-confirm-actions .confirm-delete-button:hover {
+    background-color: #D94444;
+}
+
+/* CANCEL BUTTON */
+
+.cancel-delete-button {
+    width: 100%;
+    display: inline-block;
+    padding: 0.733333rem 1.66667rem;
+    border: 1px solid #E8DCCF;
+    border-radius: 0.8rem;
+    background-color: #FFF8F2;
+    color: #8A6D60;
+    text-decoration: none;
+    font-size: 0.933333rem;
+    font-weight: bold;
+    text-align: center;
+}
+
+.cancel-delete-button:hover {
+    background-color: #F5E8DC;
+}
+
+/* ==============================
+    RESPONSIVE MODAL AND NOTES
+============================== */
+
+@media (max-width: 600px) {
+    .book-modal {
+        padding: 1.46667rem 1.2rem;
+        max-height: 85vh;
+    }
+
+    .book-modal-header h2 {
+        font-size: 1.53333rem;
+    }
+
+    .modal-search-form {
+        flex-direction: column;
+    }
+
+    .modal-search-form button {
+        width: 100%;
+    }
+
+}
+
+
+/* ==============================
+    BOOK NOTES PAGE
+============================== */
+
+/* BACK TO DASHBOARD BUTTON */
+
+.notes-back-button {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    padding: 0.733333rem 1.33333rem;
+    margin-bottom: 1.86667rem;
+
+    background-color: #FFFCF8;
+    border: 1px solid #FFABA8;
+    border-radius: 0.666667rem;
+
+    color: #8A6D60;
+    font-size: 0.866667rem;
+    font-weight: bold;
+    text-decoration: none;
+
+    transition: 0.2s ease;
+}
+
+.notes-back-button:hover {
+    background-color: #FFD5D3;
+}
+
+/* NOTES GRID */
+
+.notes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 1.46667rem;
+    margin-top: 1.66667rem;
+}
+
+/* NOTE CARDS */
+
+.note-card {
+    min-height: 20.6667rem;
+    min-width: 0;
+    padding: 1.46667rem;
+
+    display: flex;
+    flex-direction: column;
+
+    background-color: #FFFCF8;
+    border: 1.5px solid #FFABA8;
+    border-radius: 1.06667rem;
+    box-shadow: 0 0.266667rem 0.666667rem rgba(138, 109, 96, 0.08);
+
+    transition: 0.2s ease;
+}
+
+.note-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0.466667rem 1rem rgba(138, 109, 96, 0.13);
+}
+
+.note-card h3 {
+    font-family: Georgia, serif;
+    font-size: 1.33333rem;
+    color: #8A6D60;
+    margin: 0 0 0.533333rem;
+    overflow-wrap: anywhere;
+}
+
+.note-card-date {
+    color: #B49A8D;
+    font-size: 0.733333rem;
+    margin: 0 0 1rem;
+}
+
+.note-card-content {
+    color: #6F5A50;
+    font-size: 0.866667rem;
+    line-height: 1.6;
+    margin: 0;
+
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    line-clamp: 5;
+    -webkit-line-clamp: 5;
+}
+
+/* NOTE CARD BUTTONS */
+
+.note-card-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.533333rem;
+    margin-top: auto;
+    padding-top: 0.933333rem;
+}
+
+.note-card-actions form {
+    width: 100%;
+    margin: 0;
+}
+
+.view-full-note-button,
+.remove-note-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 0.6rem 0.933333rem;
+
+    border-radius: 0.666667rem;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+/* VIEW FULL NOTE */
+
+.view-full-note-button {
+    background-color: #FFD5D3;
+    color: #8A6D60;
+    border: 1px solid #FFABA8;
+}
+
+.view-full-note-button:hover {
+    background-color: #FFABA8;
+    color: white;
+}
+
+/* REMOVE NOTE */
+
+.remove-note-button {
+    margin: 0;
+    background-color: #FFF8F2;
+    color: #8A6D60;
+    border: 1px solid #E8DCCF;
+}
+
+.remove-note-button:hover {
+    background-color: #F5E8DC;
+}
+
+/* ==============================
+    FULL NOTE MODAL
+============================== */
+
+.full-note-modal {
+    max-width: 40rem;
+    max-height: 85vh;
+}
+
+.full-note-modal .book-modal-header {
+    margin-bottom: 1rem;
+}
+
+.full-note-content {
+    max-height: 60vh;
+    overflow-y: auto;
+    padding: 1.46667rem;
+
+    background-color: #FFFCF8;
+    border: 1px solid #FFABA8;
+    border-radius: 0.933333rem;
+
+    color: #6F5A50;
+    font-size: 0.933333rem;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
+.full-note-content::-webkit-scrollbar {
+    width: 0.466667rem;
+}
+
+.full-note-content::-webkit-scrollbar-track {
+    background-color: #FFF4E9;
+    border-radius: 0.666667rem;
+}
+
+.full-note-content::-webkit-scrollbar-thumb {
+    background-color: #FFABA8;
+    border-radius: 0.666667rem;
+}
+
+/* ==============================
+    ADD NOTE MODAL
+============================== */
+
+.add-note-modal {
+    max-width: 40rem;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.add-note-modal::-webkit-scrollbar {
+    width: 0.466667rem;
+}
+
+.add-note-modal::-webkit-scrollbar-thumb {
+    background-color: #FFABA8;
+    border-radius: 0.666667rem;
+}
+
+.add-note-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.note-form-field {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.533333rem;
+}
+
+.note-form-field label {
+    color: #8A6D60;
+    font-weight: bold;
+    font-size: 0.933333rem;
+}
+
+.note-title-input,
+.note-content-input {
+    width: 100%;
+    padding: 0.866667rem 1rem;
+    border: 1px solid #E8DCCF;
+    border-radius: 0.666667rem;
+    background-color: #FFFCF8;
+    color: #6F5A50;
+    font-family: Arial, sans-serif;
+    font-size: 0.933333rem;
+}
+
+.note-title-input:focus,
+.note-content-input:focus {
+    outline: none;
+    border-color: #FFABA8;
+}
+
+.note-content-input {
+    min-height: 14.6667rem;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+/* ADD NOTE BUTTONS */
+
+.add-note-modal-actions {
+    display: flex;
+    gap: 0.8rem;
+    width: 100%;
+    margin-top: 0.533333rem;
+}
+
+.add-note-submit-button,
+.add-note-modal-actions .cancel-delete-button {
+    flex: 1;
+    width: 50%;
+    min-width: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 0.866667rem 1rem;
+    margin: 0;
+
+    border-radius: 0.8rem;
+    font-size: 0.933333rem;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.add-note-submit-button {
+    background-color: #FFABA8;
+    color: white;
+    border: none;
+}
+
+.add-note-submit-button:hover {
+    background-color: #F39895;
+}
+
+.add-note-modal-actions .cancel-delete-button {
+    background-color: #FFF8F2;
+    color: #8A6D60;
+    border: 1px solid #E8DCCF;
+}
+
+.add-note-modal-actions .cancel-delete-button:hover {
+    background-color: #F5E8DC;
+}
+
+/* RESPONSIVE NOTES */
+
+@media (max-width: 600px) {
+    .notes-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .note-card {
+        min-height: 20rem;
+    }
+
+    .add-note-modal {
+        padding: 1.46667rem 1.2rem;
+    }
+
+    .add-note-modal-actions {
+        flex-direction: column;
+    }
+
+    .add-note-submit-button,
+    .add-note-modal-actions .cancel-delete-button {
+        width: 100%;
+    }
+}
+
+/* ==============================
+    FIX LOGIN / REGISTER OVERFLOW
+============================== */
+
+.login-page {
+    height: 100dvh;
+    min-height: 0;
+    padding: 1rem;
+    overflow: hidden;
+}
+
+.login-layout {
+    height: 100%;
+    min-height: 0;
+    padding: 0;
+    gap: clamp(1rem, 4vw, 4rem);
+    align-items: center;
+}
+
+/* LEFT ILLUSTRATION */
+.login-art-section {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+}
+
+.login-art {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: calc(100dvh - 2rem);
+    object-fit: contain;
+}
+
+/* RIGHT REGISTER FORM */
+.register-container {
+    flex-shrink: 0;
+    max-height: calc(100dvh - 2rem);
+    overflow-y: auto;
+}
+
+/* SHORTER SCREENS */
+@media (max-height: 800px) {
+    .login-page {
+        padding: 0.75rem;
+    }
+
+    .login-layout {
+        gap: 1.5rem;
+    }
+
+    .login-art {
+        max-height: calc(100dvh - 1.5rem);
+    }
+
+    .register-container {
+        max-height: calc(100dvh - 1.5rem);
+        padding: 1.5rem;
+    }
+
+    .register-content h2 {
+        margin-bottom: 0.4rem;
+    }
+
+    .form-group {
+        margin-bottom: 0.8rem;
+    }
+
+    .form-group label {
+        margin-bottom: 0.35rem;
+    }
+
+    .form-group input {
+        padding: 0.65rem;
+    }
+
+    .login-text {
+        margin-top: 1rem;
+    }
+}
+
+/* ==============================
+    LIBRIO LOGIN PAGE
+============================== */
+
+.login-page {
+    margin: 0;
+    padding: 30px;
+    min-height: 100vh;
+    background-color: #F8EEE2;
+    color: #594638;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-layout {
+    width: 100%;
+    max-width: 1400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(20px, 5vw, 80px);
+    padding: clamp(10px, 3vw, 40px);
+}
+
+.login-art-section {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-art {
+    display: block;
+    width: 100%;
+    max-width: clamp(250px, 35vw, 550px);
+    height: auto;
+    object-fit: contain;
+}
+
+.login-card {
+    flex: 1;
+    width: 100%;
+    max-width: clamp(350px, 35vw, 550px);
+    padding: clamp(25px, 4vw, 55px);
+    background-color: #FFFCF8;
+    border: 2px solid #C9A58A;
+    border-radius: 22px;
+    box-shadow: 0 8px 25px rgba(89, 70, 56, 0.08);
+}
+
+.login-brand {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.login-brand h1 {
+    font-size: clamp(26px, 2.5vw, 38px);
+    letter-spacing: 3px;
+    color: #8A654E;
+}
+
+.login-brand p {
+    font-size: 13px;
+    color: #FFABA8;
+    margin-top: 5px;
+}
+
+.login-heading {
+    margin-bottom: 25px;
+}
+
+.login-heading h2 {
+    font-size: clamp(22px, 2.2vw, 34px);
+    margin-bottom: 8px;
+    color: #594638;
+    text-align: center;
+}
+
+.login-heading p {
+    font-size: 14px;
+    color: #A58B78;
+    text-align: center;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.login-field {
+    margin-bottom: 18px;
+}
+
+.login-field label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #594638;
+}
+
+.login-field input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #E8DCCF;
+    border-radius: 9px;
+    background-color: #FFFCF7;
+    font-size: 14px;
+    color: #594638;
+}
+
+.login-field input:focus {
+    outline: none;
+    border-color: #D9A6B5;
+    box-shadow: 0 0 0 3px rgba(217, 166, 181, 0.15);
+}
+
+.forgot-password {
+    text-align: right;
+    margin-top: -5px;
+    margin-bottom: 15px;
+}
+
+.forgot-password a {
+    font-size: 13px;
+    color: #BD8295;
+    text-decoration: none;
+}
+
+.forgot-password a:hover {
+    text-decoration: underline;
+}
+
+.login-button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 5px;
+    background-color: #FFABA8;
+    color: #594638;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.login-button:hover {
+    background-color: #F39895;
+}
+
+.login-signup {
+    text-align: center;
+    font-size: 13px;
+    margin-top: 25px;
+    color: #A58B78;
+}
+
+.login-signup a {
+    color: #BD8295;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.login-signup a:hover {
+    text-decoration: underline;
+}
+
+.login-message {
+    background-color: #EAF5E9;
+    color: #477A50;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.login-error,
+.login-field .errorlist {
+    background-color: #FFF0F0;
+    color: #C65D5D;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-bottom: 15px;
+    list-style: none;
+}
+
+.login-field .errorlist {
+    margin-top: 8px;
+    margin-bottom: 0;
+}
+
+/* RESPONSIVE LOGIN */
+
+@media (max-width: 800px) {
+    .login-page {
+        padding: 20px;
+    }
+
+    .login-layout {
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .login-art {
+        max-width: 230px;
+    }
+
+    .login-card {
+        max-width: 480px;
+    }
+}
+
+@media (max-width: 480px) {
+    .login-page {
+        padding: 12px;
+    }
+
+    .login-art {
+        max-width: 180px;
+    }
+
+    .login-card {
+        padding: 28px 22px;
+    }
+}
+
+/* ==============================
+    LIBRIO SIGNUP PAGE
+============================== */
+
+@media (max-width: 600px) {
+    .register-container {
+        padding: 25px 20px;
+    }
+
+    .brand {
+        margin-bottom: 25px;
+    }
+
+    .brand h1 {
+        font-size: 28px;
+    }
+
+    .form-group input {
+        padding: 11px;
+    }
+}
+
+/* ==============================
+    LIBRIO DASHBOARD
+============================== */
+
+.dashboard-page {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    width: 100%;
+    background-color: #F8EEE2;
+    color: #8A6D60;
+    font-family: Arial, sans-serif;
+    display: block;
+}
+
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+.dashboard-sidebar {
+    width: clamp(230px, 17vw, 280px);
+    min-width: 230px;
+    min-height: 100vh;
+    background-color: #FFFCF8;
+    border: 2px solid #FFABA8;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.sidebar-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 38px 18px 32px;
+}
+
+.sidebar-logo img {
+    width: clamp(155px, 12vw, 195px);
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.sidebar-navigation {
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 16px;
+    border-radius: 24px;
+    color: #8A6D60;
+    font-family: Georgia, serif;
+    font-size: clamp(17px, 1.2vw, 20px);
+    text-decoration: none;
+}
+
+.sidebar-link span {
+    font-size: 17px;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+    background-color: #FFD5D3;
+    color: #FF8988;
+}
+
+.sidebar-logout {
+    margin: 30px 20px 0;
+    padding-top: 18px;
+    border-top: 2px solid #FFD5D3;
+    z-index: 2;
+}
+
+.sidebar-logout form {
+    margin: 0;
+}
+
+.logout-button {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    background: none;
+    border: none;
+    color: #8A6D60;
+    font-family: Georgia, serif;
+    font-size: clamp(16px, 1.1vw, 19px);
+    cursor: pointer;
+}
+
+.logout-button:hover {
+    color: white;
+}
+
+.sidebar-decoration {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.dashboard-main {
+    flex: 1;
+    min-width: 0;
+    padding: clamp(25px, 2.8vw, 42px);
+    display: flex;
+    flex-direction: column;
+}
+
+.dashboard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    margin-bottom: clamp(30px, 2.5vw, 40px);
+}
+
+.dashboard-greeting h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(38px, 3.1vw, 50px);
+    font-weight: normal;
+    margin: 0 0 9px;
+    color: #8A6D60;
+}
+
+.dashboard-greeting p {
+    font-size: clamp(16px, 1.1vw, 19px);
+    letter-spacing: 0.5px;
+    margin: 0;
+}
+
+.add-book-button {
+    background-color: #FFD5D3;
+    color: #FF8988;
+    border: none;
+    cursor: pointer;
+    padding: 15px 26px;
+    border-radius: 32px;
+    font-family: Georgia, serif;
+    font-size: clamp(17px, 1.2vw, 20px);
+    font-weight: bold;
+    white-space: nowrap;
+    flex-shrink: 0;
+    box-shadow: 0 4px 10px rgba(89, 70, 56, 0.10);
+    transition: 0.2s ease;
+}
+
+.add-book-button:hover {
+    background-color: #FFABA8;
+    color: white;
+    transform: scale(1.03);
+}
+
+/* YOUR READS */
+
+.reads-section {
+    width: 100%;
+    background-color: #FFFCFA;
+    border: 2px solid #FFABA8;
+    border-radius: 22px;
+    padding: clamp(25px, 2.3vw, 35px);
+    box-shadow: 0 8px 14px rgba(89, 70, 56, 0.14);
+}
+
+.reads-section h2 {
+    text-align: center;
+    font-size: clamp(28px, 2.2vw, 34px);
+    font-weight: normal;
+    letter-spacing: 1px;
+    margin: 0 0 32px;
+}
+
+/* BOOK GRID */
+
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(16px, 1.7vw, 24px);
+}
+
+.book-card {
+    border: 1.5px solid #9B7C6D;
+    border-radius: 20px;
+    padding: clamp(17px, 1.7vw, 24px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    min-width: 0;
+}
+
+.book-cover {
+    width: clamp(135px, 10.5vw, 170px);
+    max-width: 100%;
+    height: clamp(180px, 14.5vw, 225px);
+    border: 2px solid #FFABA8;
+    border-radius: 13px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 13px;
+    overflow: hidden;
+}
+
+.book-cover span {
+    font-family: Georgia, serif;
+    font-size: clamp(21px, 1.7vw, 27px);
+    font-weight: bold;
+    line-height: 1.15;
+}
+
+.book-cover small {
+    font-size: 10px;
+    letter-spacing: 1.3px;
+}
+
+.book-cover-one {
+    background: linear-gradient(145deg, #E5E8B5, #FFF0D7, #DCE9C4);
+    color: #68733E;
+}
+
+.book-cover-two {
+    background: linear-gradient(145deg, #283D76, #D88D9C);
+    color: white;
+}
+
+.book-cover-three {
+    background: linear-gradient(145deg, #9CD4F1, #E5F4FA);
+    color: #405B78;
+}
+
+/* BOOK INFORMATION */
+
+.book-card h3 {
+    font-size: clamp(17px, 1.3vw, 20px);
+    margin: 16px 0 6px;
+    color: #8A6D60;
+}
+
+.book-author {
+    font-size: clamp(13px, 1vw, 15px);
+    margin: 0;
+}
+
+.book-status {
+    font-size: clamp(14px, 1vw, 16px);
+    font-style: italic;
+    margin: 22px 0 13px;
+}
+
+.currently-reading {
+    color: #FF8988;
+}
+
+.completed {
+    color: #83C94E;
+}
+
+/* VIEW NOTES BUTTON */
+
+.view-notes-button {
+    width: 85%;
+    padding: 10px;
+    margin-top: 12px;
+    border: 2px solid #FFE2A6;
+    border-radius: 28px;
+    background-color: #FFF4D9;
+    color: #8A6D60;
+    font-size: clamp(14px, 1vw, 16px);
+    text-decoration: none;
+}
+
+.view-notes-button:hover {
+    background-color: #FFE2A6;
+}
+
+/* FOOTER */
+
+.dashboard-footer {
+    margin-top: auto;
+    padding-top: 32px;
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+}
+
+/* RESPONSIVE DASHBOARD */
+
+@media (max-width: 1200px) {
+    .dashboard-sidebar {
+        width: 230px;
+        min-width: 230px;
+    }
+
+    .dashboard-main {
+        padding: 25px;
+    }
+
+    .dashboard-greeting h1 {
+        font-size: 40px;
+    }
+
+    .book-grid {
+        gap: 14px;
+    }
+
+    .book-card {
+        padding: 16px 10px;
+    }
+
+    .book-cover {
+        width: 135px;
+        height: 185px;
+    }
+}
+
+@media (max-width: 900px) {
+    .dashboard-container {
+        flex-direction: column;
+    }
+
+    .dashboard-sidebar {
+        width: 100%;
+        min-width: 0;
+        min-height: auto;
+    }
+
+    .sidebar-logo {
+        padding: 16px;
+    }
+
+    .sidebar-logo img {
+        width: 145px;
+    }
+
+    .sidebar-navigation {
+        flex-direction: row;
+        justify-content: center;
+        flex-wrap: wrap;
+        padding: 0 15px 15px;
+    }
+
+    .sidebar-link {
+        font-size: 16px;
+        padding: 10px 14px;
+    }
+
+    .sidebar-logout {
+        margin: 0 20px 15px;
+        padding-top: 12px;
+    }
+
+    .logout-button {
+        font-size: 16px;
+    }
+
+    .sidebar-decoration {
+        display: none;
+    }
+
+    .dashboard-main {
+        padding: 25px 20px;
+    }
+
+    .dashboard-header {
+        margin-bottom: 28px;
+    }
+
+    .book-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .dashboard-greeting h1 {
+        font-size: 34px;
+    }
+
+    .add-book-button {
+        font-size: 16px;
+        padding: 12px 21px;
+    }
+
+    .book-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .book-card {
+        max-width: 330px;
+        width: 100%;
+        margin: auto;
+    }
+
+    .reads-section {
+        padding: 20px 14px;
+    }
+
+    .reads-section h2 {
+        font-size: 26px;
+    }
+
+    .dashboard-footer {
+        font-size: 10px;
+    }
+}
+
+/* ==============================
+    ADD BOOK MODAL
+============================== */
+
+.book-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(57, 42, 35, 0.45);
+    backdrop-filter: blur(3px);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.book-modal-overlay:target {
+    display: flex;
+}
+
+.modal-backdrop-link {
+    position: absolute;
+    inset: 0;
+    cursor: default;
+}
+
+.book-modal {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 550px;
+    max-height: 75vh;
+    background-color: #FFFCF8;
+    border: 2px solid #FFABA8;
+    border-radius: 22px;
+    padding: 28px;
+    box-shadow: 0 12px 35px rgba(89, 70, 56, 0.20);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* MODAL HEADER */
+
+.book-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.book-modal-header h2 {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    font-weight: normal;
+    color: #8A6D60;
+    margin-bottom: 7px;
+}
+
+.book-modal-header p {
+    font-size: 14px;
+    color: #A58B78;
+}
+
+.close-modal-button {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: #FFD5D3;
+    color: #8A6D60;
+    font-size: 24px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+}
+
+.close-modal-button:hover {
+    background-color: #FFABA8;
+    color: white;
+}
+
+/* MODAL SEARCH FORM */
+
+.modal-search-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.modal-search-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px 15px;
+    border: 1px solid #E8DCCF;
+    border-radius: 10px;
+    background-color: #FFF9EF;
+    color: #594638;
+    font-size: 14px;
+}
+
+.modal-search-form input:focus {
+    outline: none;
+    border-color: #FFABA8;
+    box-shadow: 0 0 0 3px rgba(255, 171, 168, 0.15);
+}
+
+.modal-search-form button {
+    width: auto;
+    padding: 12px 22px;
+    margin: 0;
+    border-radius: 10px;
+    background-color: #FFABA8;
+    color: #594638;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.modal-search-form button:hover {
+    background-color: #F39895;
+}
+
+/* SCROLLABLE SEARCH RESULTS */
+
+.modal-search-results {
+    min-height: 220px;
+    max-height: 380px;
+    overflow-y: auto;
+    padding-right: 8px;
+}
+
+.modal-search-results::-webkit-scrollbar {
+    width: 7px;
+}
+
+.modal-search-results::-webkit-scrollbar-track {
+    background-color: #FFF4E9;
+    border-radius: 10px;
+}
+
+.modal-search-results::-webkit-scrollbar-thumb {
+    background-color: #FFABA8;
+    border-radius: 10px;
+}
+
+/* EMPTY SEARCH STATE */
+
+.modal-empty-state {
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.modal-empty-state span {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.modal-empty-state h3 {
+    font-family: Georgia, serif;
+    font-size: 19px;
+    font-weight: normal;
+    color: #8A6D60;
+    margin-bottom: 8px;
+}
+
+.modal-empty-state p {
+    font-size: 13px;
+    color: #A58B78;
+    line-height: 1.5;
+}
+
+/* SEARCH RESULT CARDS */
+
+.result-card {
+    display: flex;
+    gap: 16px;
+    padding: 14px;
+    margin-bottom: 12px;
+    border: 1.5px solid #E8DCCF;
+    border-radius: 16px;
+    text-align: left;
+}
+
+.result-cover {
+    flex: 0 0 70px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 8px;
+    background-color: #FFF4D9;
+    color: #8A6D60;
+    font-size: 11px;
+    text-align: center;
+}
+
+.result-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.result-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.result-details h3 {
+    margin: 0 0 4px;
+    font-size: 16px;
+    color: #594638;
+}
+
+.result-author {
+    margin: 0 0 6px;
+    color: #8A6D60;
+    font-size: 14px;
+}
+
+.result-description {
+    margin: 0 0 10px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #A58B78;
+}
+
+.add-to-shelf-button {
+    padding: 8px 18px;
+    border: none;
+    border-radius: 24px;
+    background-color: #FFD5D3;
+    color: #FF8988;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.add-to-shelf-button:hover {
+    background-color: #FFABA8;
+    color: white;
+}
+
+/* BOOKSHELF CARDS */
+
+.book-cover:has(img) {
+    padding: 0;
+    overflow: hidden;
+}
+
+.book-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+}
+
+.book-description {
+    margin: 8px 0 14px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #8A6D60;
+}
+
+.empty-shelf {
+    width: 100%;
+    padding: 40px 0;
+    margin: 0 auto;
+    text-align: center;
+    color: #8A6D60;
+}
+
+/* EDIT BOOK FORM */
+
+.book-form {
+    max-width: 560px;
+}
+
+.book-form .form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid #9B7C6D;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 15px;
+    resize: vertical;
+    box-sizing: border-box;
+}
+
+.book-form-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 18px;
+}
+
+.save-book-button {
+    padding: 10px 26px;
+    border: 2px solid #FFE2A6;
+    border-radius: 28px;
+    background-color: #FFF4D9;
+    color: #8A6D60;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.cancel-link {
+    color: #8A6D60;
+}
+
+.book-card-actions {
+    width: 100%;
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.delete-book-link {
+    color: #b3261e;
+    font-size: 14px;
+}
+
+.delete-confirm-button {
+    padding: 10px 26px;
+    border: 2px solid #f0b8b4;
+    border-radius: 28px;
+    background-color: #fff;
+    color: #b3261e;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.delete-confirm-button:hover {
+    background-color: #fdecea;
+}
+
+.on-shelf-label {
+    margin-top: 10px;
+    color: #2e7d32;
+    font-size: 14px;
+}
+
+/* ==============================
+    DELETE BOOK MODAL
+============================== */
+
+.delete-confirm-modal {
+    max-width: 450px;
+}
+
+/* CENTER ALL TEXT */
+
+.delete-confirm-modal .book-modal-header {
+    position: relative;
+    justify-content: center;
+    text-align: center;
+}
+
+.delete-confirm-modal .book-modal-header > div {
+    width: 100%;
+}
+
+.delete-confirm-modal .close-modal-button {
+    position: absolute;
+    right: 0;
+    top: 0;
+}
+
+.delete-confirm-content {
+    text-align: center;
+    margin-top: 25px;
+}
+
+/* BOOK TITLE */
+
+.delete-book-title {
+    font-family: Georgia, serif;
+    font-size: 27px;
+    font-weight: bold;
+    color: #FFABA8;
+    margin: 0 0 30px;
+}
+
+.delete-confirm-content > p:not(.delete-book-title) {
+    font-size: 14px;
+    color: #A58B78;
+    margin-bottom: 20px;
+}
+
+/* BUTTONS */
+
+.delete-confirm-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.delete-confirm-actions form {
+    width: 100%;
+    margin: 0;
+}
+
+/* RED REMOVE BUTTON */
+
+.delete-confirm-actions .confirm-delete-button {
+    width: 100%;
+    padding: 13px 22px;
+    margin: 0;
+    border: none;
+    border-radius: 12px;
+    background-color: #E85D5D;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.delete-confirm-actions .confirm-delete-button:hover {
+    background-color: #D94444;
+}
+
+/* CANCEL BUTTON */
+
+.cancel-delete-button {
+    width: 100%;
+    display: inline-block;
+    padding: 11px 25px;
+    border: 1px solid #E8DCCF;
+    border-radius: 12px;
+    background-color: #FFF8F2;
+    color: #8A6D60;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.cancel-delete-button:hover {
+    background-color: #F5E8DC;
+}
+
+/* ==============================
+    BOOK NOTES PAGE
+============================== */
+
+/* BACK TO DASHBOARD BUTTON */
+
+.notes-back-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 20px;
+    margin-bottom: 35px;
+    background: #FFFCF8;
+    border: 1px solid #FFABA8;
+    border-radius: 10px;
+    color: #8A6D60;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.notes-back-button:hover {
+    background: #FFD5D3;
+    color: #8A6D60;
+}
+
+/* NOTES GRID */
+
+.notes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 22px;
+    margin-top: 25px;
+}
+
+/* INDIVIDUAL NOTE CARDS */
+
+.note-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 190px;
+    padding: 24px;
+    background: #FFFCF8;
+    border: 1px solid #FFABA8;
+    border-radius: 14px;
+    box-shadow: 0 4px 10px rgba(138, 109, 96, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.note-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 15px rgba(138, 109, 96, 0.13);
+}
+
+.note-card h3 {
+    font-family: Georgia, serif;
+    font-size: 19px;
+    color: #8A6D60;
+    margin: 0 0 10px;
+}
+
+.note-card-date {
+    color: #B49A8D;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    margin: 0 0 16px;
+}
+
+.note-card-content {
+    color: #6F5A50;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* ==============================
+    ADD NOTE FORM
+============================== */
+
+.add-note-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.note-form-field {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.note-form-field label {
+    color: #8A6D60;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.note-title-input,
+.note-content-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 15px;
+    border: 1px solid #E8D8CE;
+    border-radius: 10px;
+    background: #FFFCF8;
+    color: #6F5A50;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    outline: none;
+}
+
+.note-title-input:focus,
+.note-content-input:focus {
+    border-color: #FFABA8;
+}
+
+.note-content-input {
+    min-height: 180px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.add-note-submit-button {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 10px;
+    background: #FFABA8;
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.add-note-submit-button:hover {
+    background: #F39491;
+}
+
+/* ==============================
+    RESPONSIVE MODAL AND NOTES
+============================== */
+
+@media (max-width: 600px) {
+    .book-modal {
+        padding: 22px 18px;
+        max-height: 85vh;
+    }
+
+    .book-modal-header h2 {
+        font-size: 23px;
+    }
+
+    .modal-search-form {
+        flex-direction: column;
+    }
+
+    .modal-search-form button {
+        width: 100%;
+    }
+
+    .notes-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .notes-back-button {
+        margin-bottom: 25px;
+    }
+}
+
+
+/* ==============================
+    BOOK NOTES PAGE
+============================== */
+
+/* BACK TO DASHBOARD BUTTON */
+
+.notes-back-button {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    padding: 11px 20px;
+    margin-bottom: 28px;
+
+    background-color: #FFFCF8;
+    border: 1px solid #FFABA8;
+    border-radius: 10px;
+
+    color: #8A6D60;
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+
+    transition: 0.2s ease;
+}
+
+.notes-back-button:hover {
+    background-color: #FFD5D3;
+}
+
+/* NOTES GRID */
+
+.notes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 22px;
+    margin-top: 25px;
+}
+
+/* NOTE CARDS */
+
+.note-card {
+    height: 310px;
+    min-width: 0;
+    padding: 22px;
+
+    display: flex;
+    flex-direction: column;
+
+    background-color: #FFFCF8;
+    border: 1.5px solid #FFABA8;
+    border-radius: 16px;
+    box-shadow: 0 4px 10px rgba(138, 109, 96, 0.08);
+
+    overflow: hidden;
+    transition: 0.2s ease;
+}
+
+.note-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 15px rgba(138, 109, 96, 0.13);
+}
+
+.note-card h3 {
+    font-family: Georgia, serif;
+    font-size: 20px;
+    color: #8A6D60;
+    margin: 0 0 8px;
+    overflow-wrap: anywhere;
+}
+
+.note-card-date {
+    color: #B49A8D;
+    font-size: 11px;
+    margin: 0 0 15px;
+}
+
+.note-card-content {
+    color: #6F5A50;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 5;
+    line-clamp: 5;
+}
+
+/* NOTE CARD BUTTONS */
+
+.note-card-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 14px;
+}
+
+.note-card-actions form {
+    width: 100%;
+    margin: 0;
+}
+
+.view-full-note-button,
+.remove-note-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 9px 14px;
+
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+/* VIEW FULL NOTE */
+
+.view-full-note-button {
+    background-color: #FFD5D3;
+    color: #8A6D60;
+    border: 1px solid #FFABA8;
+}
+
+.view-full-note-button:hover {
+    background-color: #FFABA8;
+    color: white;
+}
+
+/* REMOVE NOTE */
+
+.remove-note-button {
+    margin: 0;
+    background-color: #FFF8F2;
+    color: #8A6D60;
+    border: 1px solid #E8DCCF;
+}
+
+.remove-note-button:hover {
+    background-color: #F5E8DC;
+}
+
+/* ==============================
+    FULL NOTE MODAL
+============================== */
+
+.full-note-modal {
+    max-width: 600px;
+    max-height: 85vh;
+}
+
+.full-note-modal .book-modal-header {
+    margin-bottom: 15px;
+}
+
+.full-note-content {
+    max-height: 60vh;
+    overflow-y: auto;
+    padding: 22px;
+
+    background-color: #FFFCF8;
+    border: 1px solid #FFABA8;
+    border-radius: 14px;
+
+    color: #6F5A50;
+    font-size: 14px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
+.full-note-content::-webkit-scrollbar {
+    width: 7px;
+}
+
+.full-note-content::-webkit-scrollbar-track {
+    background-color: #FFF4E9;
+    border-radius: 10px;
+}
+
+.full-note-content::-webkit-scrollbar-thumb {
+    background-color: #FFABA8;
+    border-radius: 10px;
+}
+
+/* ==============================
+    ADD NOTE MODAL
+============================== */
+
+.add-note-modal {
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.add-note-modal::-webkit-scrollbar {
+    width: 7px;
+}
+
+.add-note-modal::-webkit-scrollbar-thumb {
+    background-color: #FFABA8;
+    border-radius: 10px;
+}
+
+.add-note-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.note-form-field {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.note-form-field label {
+    color: #8A6D60;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.note-title-input,
+.note-content-input {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #E8DCCF;
+    border-radius: 10px;
+    background-color: #FFFCF8;
+    color: #6F5A50;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+.note-title-input:focus,
+.note-content-input:focus {
+    outline: none;
+    border-color: #FFABA8;
+}
+
+.note-content-input {
+    min-height: 220px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+/* ADD NOTE BUTTONS */
+
+.add-note-modal-actions {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+    margin-top: 8px;
+}
+
+.add-note-submit-button,
+.add-note-modal-actions .cancel-delete-button {
+    flex: 1;
+    width: 50%;
+    min-width: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 13px 15px;
+    margin: 0;
+
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.add-note-submit-button {
+    background-color: #FFABA8;
+    color: white;
+    border: none;
+}
+
+.add-note-submit-button:hover {
+    background-color: #F39895;
+}
+
+.add-note-modal-actions .cancel-delete-button {
+    background-color: #FFF8F2;
+    color: #8A6D60;
+    border: 1px solid #E8DCCF;
+}
+
+.add-note-modal-actions .cancel-delete-button:hover {
+    background-color: #F5E8DC;
+}
+
+/* RESPONSIVE NOTES */
+
+@media (max-width: 600px) {
+    .notes-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .note-card {
+        height: 300px;
+    }
+
+    .add-note-modal {
+        padding: 22px 18px;
+    }
+
+    .add-note-modal-actions {
+        flex-direction: column;
+    }
+
+    .add-note-submit-button,
+    .add-note-modal-actions .cancel-delete-button {
+        width: 100%;
+    }
+}
+
+
+/* SETTINGS PAGE */
+
+.settings-page {
+    width: 100%;
+    padding: 35px 45px;
+}
+
+.settings-header {
+    margin-bottom: 35px;
+}
+
+.settings-header h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #5d4b43;
+    margin-bottom: 8px;
+}
+
+.settings-header p {
+    color: #FF8988;
+    font-size: 15px;
+}
+
+.settings-section {
+    max-width: 850px;
+}
+
+.settings-section h2 {
+    color: #5d4b43;
+    font-size: 20px;
+    margin-bottom: 18px;
+}
+
+.settings-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 25px;
+    background: #FFFFFF;
+    border: 1px solid #E9DFF0;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(74, 49, 95, 0.05);
+}
+
+.settings-card-info h3 {
+    color: #5d4b43;
+    font-size: 17px;
+    margin-bottom: 7px;
+}
+
+.settings-card-info p {
+    color: #8B7899;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* MUSIC TOGGLE */
+
+.settings-toggle {
+    position: relative;
+    display: inline-block;
+    width: 52px;
+    height: 28px;
+    flex-shrink: 0;
+}
+
+.settings-toggle input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.settings-toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background: #4f4040;
+    border-radius: 30px;
+    transition: 0.3s;
+}
+
+.settings-toggle-slider::before {
+    content: "";
+    position: absolute;
+    height: 20px;
+    width: 20px;
+    left: 4px;
+    bottom: 4px;
+    background: white;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.settings-toggle input:checked + .settings-toggle-slider {
+    background: #FF8988;
+}
+
+.settings-toggle input:checked + .settings-toggle-slider::before {
+    transform: translateX(24px);
+}
+
+.settings-save-button {
+    margin-top: 22px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 10px;
+    background: #FF8988;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.settings-save-button:hover {
+    background: #FFD5D3;
+    color: #FF8988;
+}
+
+.settings-message {
+    max-width: 850px;
+    margin-bottom: 20px;
+    padding: 13px 18px;
+    border-radius: 10px;
+    background: #E8F5E9;
+    color: #357A38;
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    .settings-page {
+        padding: 25px 20px;
+    }
+
+    .settings-card {
+        padding: 20px;
+    }
+}
+
+
+/* MUSIC TOGGLE CONTAINER */
+
+.settings-toggle-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+}
+
+/* MUSIC STATUS */
+
+.settings-toggle-status {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: color 0.3s;
+}
+
+.settings-toggle-status.status-on {
+    color: #299a31;
+}
+
+.settings-toggle-status.status-off {
+    color: #5d4b43;
+}
+
+/* ============================= */
+/* PROFILE PAGE */
+/* ============================= */
+
+.profile-page {
+    width: 100%;
+    padding: 20px 0;
+}
+
+/* PAGE HEADER */
+.profile-header {
+    margin-bottom: 35px;
+}
+
+.profile-header h1 {
+    color: #A96558;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.profile-header p {
+    color: #987D72;
+    font-size: 15px;
+}
+
+/* PROFILE CARD */
+.profile-card {
+    width: 100%;
+    max-width: 520px;
+    margin: 35px auto;
+    padding: 45px 35px;
+
+    background-color: #FFF9F2;
+    border: 1px solid #EEDDD0;
+    border-radius: 25px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    box-shadow: 0 8px 25px rgba(169, 101, 88, 0.08);
+}
+
+/* PROFILE PICTURE */
+.profile-picture-container {
+    margin-bottom: 25px;
+}
+
+.profile-picture {
+    width: 150px;
+    height: 150px;
+
+    border-radius: 50%;
+    overflow: hidden;
+
+    background-color: #FFD5D3;
+    border: 5px solid #F3C3C0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-picture img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* USER INFORMATION */
+.profile-information {
+    margin-bottom: 30px;
+}
+
+.profile-information h2 {
+    color: #795548;
+    font-size: 25px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+}
+
+.profile-email {
+    color: #A88779;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+/* PROFILE ACTIONS */
+.profile-actions {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.profile-password-button {
+    display: inline-block;
+    width: 100%;
+    max-width: 240px;
+
+    padding: 13px 22px;
+
+    background-color: #FFD5D3;
+    color: #A96558;
+
+    border: none;
+    border-radius: 14px;
+
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+
+    transition: 0.2s ease;
+}
+
+.profile-password-button:hover {
+    background-color: #FFBDBA;
+    color: #8F5146;
+    transform: translateY(-2px);
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 600px) {
+
+    .profile-page {
+        padding: 10px 0;
+    }
+
+    .profile-header h1 {
+        font-size: 26px;
+    }
+
+    .profile-card {
+        margin: 20px auto;
+        padding: 35px 22px;
+    }
+
+    .profile-picture {
+        width: 125px;
+        height: 125px;
+    }
+
+    .profile-information h2 {
+        font-size: 22px;
+    }
+
+}
+
+
+/* ============================= */
+/* CHANGE PASSWORD MODAL */
+/* ============================= */
+
+.password-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    background-color: rgba(65, 43, 39, 0.45);
+    backdrop-filter: blur(4px);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.25s ease;
+}
+
+.password-modal-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* MODAL CARD */
+.password-modal {
+    position: relative;
+
+    width: 100%;
+    max-width: 450px;
+    max-height: 90vh;
+    overflow-y: auto;
+
+    padding: 35px;
+
+    background-color: #FFF9F2;
+    border: 1px solid #EEDDD0;
+    border-radius: 25px;
+
+    box-shadow: 0 15px 45px rgba(75, 45, 35, 0.18);
+
+    transform: translateY(20px);
+    transition: 0.25s ease;
+}
+
+.password-modal-overlay.show .password-modal {
+    transform: translateY(0);
+}
+
+/* CLOSE BUTTON */
+.password-modal-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+
+    width: 35px;
+    height: 35px;
+
+    border: none;
+    border-radius: 50%;
+
+    background-color: #F8E8DE;
+    color: #A96558;
+
+    font-size: 26px;
+    line-height: 1;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.password-modal-close:hover {
+    background-color: #FFD5D3;
+}
+
+/* MODAL HEADER */
+.password-modal-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.password-modal-header h2 {
+    color: #A96558;
+    font-size: 25px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.password-modal-header p {
+    color: #987D72;
+    font-size: 14px;
+}
+
+/* ERROR AND SUCCESS MESSAGES */
+.password-message {
+    padding: 12px 15px;
+    margin-bottom: 20px;
+
+    border-radius: 12px;
+
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.password-message.error {
+    background-color: #FCE4E4;
+    color: #C62828;
+    border: 1px solid #F3BABA;
+}
+
+.password-message.success {
+    background-color: #E5F5E8;
+    color: #287A3D;
+    border: 1px solid #B8E0C1;
+}
+
+/* FORM GROUPS */
+.password-form-group {
+    display: flex;
+    flex-direction: column;
+
+    margin-bottom: 18px;
+}
+
+.password-form-group label {
+    color: #795548;
+    font-size: 14px;
+    font-weight: 600;
+
+    margin-bottom: 8px;
+}
+
+.password-form-group input {
+    width: 100%;
+    padding: 13px 15px;
+
+    background-color: #FFFFFF;
+    color: #795548;
+
+    border: 1px solid #E5CFC0;
+    border-radius: 12px;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.password-form-group input::placeholder {
+    color: #BBA396;
+}
+
+.password-form-group input:focus {
+    border-color: #D78D83;
+    box-shadow: 0 0 0 3px rgba(215, 141, 131, 0.15);
+}
+
+/* MODAL ACTIONS */
+.password-modal-actions {
+    display: flex;
+    gap: 12px;
+
+    margin-top: 25px;
+}
+
+.password-cancel-button,
+.password-save-button {
+    flex: 1;
+
+    padding: 13px 15px;
+
+    border: none;
+    border-radius: 12px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+/* CANCEL */
+.password-cancel-button {
+    background-color: #F3E5DA;
+    color: #987D72;
+}
+
+.password-cancel-button:hover {
+    background-color: #EBD5C7;
+}
+
+/* SAVE */
+.password-save-button {
+    background-color: #FFD5D3;
+    color: #A96558;
+}
+
+.password-save-button:hover {
+    background-color: #FFBDBA;
+    color: #8F5146;
+    transform: translateY(-1px);
+}
+
+/* RESPONSIVE */
+@media (max-width: 500px) {
+
+    .password-modal {
+        padding: 30px 22px;
+    }
+
+    .password-modal-header h2 {
+        font-size: 22px;
+    }
+
+    .password-modal-actions {
+        flex-direction: column-reverse;
+    }
+
+    .password-cancel-button,
+    .password-save-button {
+        width: 100%;
+    }
+}
+
+/* ============================= */
+/* ADMIN DASHBOARD */
+/* ============================= */
+
+.admin-stats-section,
+.admin-overview-section {
+    margin-bottom: 35px;
+}
+
+.admin-stats-section h2,
+.admin-overview-section h2 {
+    margin-bottom: 20px;
+}
+
+.admin-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.admin-stat-card {
+    background: #fff;
+    border: 1px solid #e8dfd5;
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 4px 12px rgba(65, 45, 30, 0.04);
+}
+
+.admin-stat-label {
+    display: block;
+    font-size: 14px;
+    color: #8b8177;
+    margin-bottom: 12px;
+}
+
+.admin-stat-card h3 {
+    font-size: 32px;
+    margin: 0 0 8px;
+    color: #49382c;
+}
+
+.admin-stat-card p {
+    margin: 0;
+    font-size: 13px;
+    color: #968b80;
+}
+
+.admin-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    background: #fff;
+    border: 1px solid #e8dfd5;
+    border-radius: 18px;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 16px 20px;
+    text-align: left;
+    border-bottom: 1px solid #f0eae4;
+    font-size: 14px;
+}
+
+.admin-table th {
+    color: #897d71;
+    font-weight: 600;
+    background: #faf7f3;
+}
+
+.admin-table td {
+    color: #554538;
+}
+
+.admin-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.admin-role-badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: #f1e7dc;
+    color: #785a42;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* BUSINESS LOGIC: Keep the admin dashboard responsive on smaller screens. */
+@media (max-width: 1100px) {
+
+    .admin-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .admin-stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-stat-card {
+        padding: 20px;
+    }
+
+}
+
+/* ==============================
+    ADMIN USER DELETION
+============================== */
+
+.admin-delete-user-button {
+    width: 30px;
+    height: 30px;
+    border: 1px solid #FFABA8;
+    border-radius: 50%;
+    background: #FFD5D3;
+    color: #8A6D60;
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.admin-delete-user-button:hover {
+    background: #FFABA8;
+    color: #FFFFFF;
+    transform: scale(1.05);
+}
+
+.admin-protected-label {
+    color: #A58B78;
+    font-size: 12px;
+    font-style: italic;
+}
+
+/* ==============================
+    DELETE CONFIRMATION MODAL
+============================== */
+
+.admin-delete-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(89, 70, 56, 0.48);
+    backdrop-filter: blur(3px);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.admin-delete-modal.show {
+    display: flex;
+}
+
+.admin-delete-modal-content {
+    background: #FFFCF8;
+    border: 2px solid #FFABA8;
+    border-radius: 22px;
+    padding: 32px;
+    width: 100%;
+    max-width: 430px;
+    position: relative;
+    box-shadow: 0 12px 35px rgba(89, 70, 56, 0.18);
+    animation: adminModalFadeIn 0.2s ease;
+}
+
+@keyframes adminModalFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.admin-modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #FFD5D3;
+    border: 1px solid #FFABA8;
+    border-radius: 50%;
+    color: #8A6D60;
+    font-size: 21px;
+    font-weight: normal;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.admin-modal-close:hover {
+    background: #FFABA8;
+    color: #FFFFFF;
+    transform: rotate(90deg);
+}
+
+.admin-delete-modal-content h2 {
+    color: #8A6D60;
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: normal;
+    margin: 0 42px 12px 0;
+}
+
+.admin-delete-warning {
+    color: #8A6D60;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 22px;
+}
+
+.admin-delete-warning strong {
+    color: #C65D5D;
+}
+
+/* ==============================
+    ADMIN PASSWORD INPUT
+============================== */
+
+.admin-delete-modal-content label {
+    display: block;
+    color: #594638;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.admin-delete-modal-content input[type="password"] {
+    width: 100%;
+    padding: 12px 14px;
+    background: #FFF9EF;
+    border: 1px solid #E8DCCF;
+    border-radius: 10px;
+    color: #594638;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+    transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+.admin-delete-modal-content input[type="password"]:focus {
+    border-color: #FFABA8;
+    box-shadow: 0 0 0 3px rgba(255, 171, 168, 0.18);
+}
+
+.admin-delete-modal-content input[type="password"]::placeholder {
+    color: #A58B78;
+}
+
+/* ==============================
+    ERROR MESSAGE
+============================== */
+
+.admin-delete-error {
+    color: #C65D5D;
+    font-size: 13px;
+    margin-top: 10px;
+    margin-bottom: 0;
+}
+
+/* ==============================
+    MODAL ACTION BUTTONS
+============================== */
+
+.admin-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.admin-modal-cancel-button,
+.admin-modal-confirm-button {
+    padding: 11px 20px;
+    border-radius: 999px;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.admin-modal-cancel-button {
+    background: #FFF4E9;
+    border-color: #E8DCCF;
+    color: #8A6D60;
+}
+
+.admin-modal-cancel-button:hover {
+    background: #F1E7DC;
+}
+
+.admin-modal-confirm-button {
+    background: #E98582;
+    border-color: #E98582;
+    color: #FFFFFF;
+}
+
+.admin-modal-confirm-button:hover {
+    background: #D96F6C;
+    border-color: #D96F6C;
+    transform: translateY(-1px);
+}
+
+/* ==============================
+    RESPONSIVE MODAL
+============================== */
+
+@media (max-width: 480px) {
+    .admin-delete-modal-content {
+        padding: 28px 20px 22px;
+    }
+
+    .admin-delete-modal-content h2 {
+        font-size: 21px;
+    }
+
+    .admin-modal-actions {
+        flex-direction: column-reverse;
+    }
+
+    .admin-modal-cancel-button,
+    .admin-modal-confirm-button {
+        width: 100%;
+    }
+}

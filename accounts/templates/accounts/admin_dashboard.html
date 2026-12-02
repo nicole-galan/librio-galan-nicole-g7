@@ -1,0 +1,302 @@
+{% extends 'accounts/base_reader.html' %}
+
+{% block title %}Admin Dashboard | LIBRIO{% endblock %}
+
+{% block content %}
+
+<!-- HEADER -->
+<header class="dashboard-header">
+    <div class="dashboard-greeting">
+        <h1>Welcome, Admin!</h1>
+        <p>Here's an overview of your LIBRIO community.</p>
+    </div>
+</header>
+
+<!-- SUCCESS / ERROR MESSAGES (e.g. login success, user deleted) -->
+{% if messages %}
+    <div class="dashboard-messages">
+        {% for message in messages %}
+            <p class="{% if message.tags == 'error' %}error-message{% else %}success-message{% endif %}">
+                {{ message }}
+            </p>
+        {% endfor %}
+    </div>
+{% endif %}
+
+<!-- ADMIN STATISTICS -->
+<section class="admin-stats-section">
+
+    <h2>System Overview</h2>
+
+    <div class="admin-stats-grid">
+
+        <article class="admin-stat-card">
+            <span class="admin-stat-label">Total Users</span>
+            <h3>{{ total_users }}</h3>
+            <p>Registered accounts</p>
+        </article>
+
+        <article class="admin-stat-card">
+            <span class="admin-stat-label">Readers</span>
+            <h3>{{ total_readers }}</h3>
+            <p>Reader accounts</p>
+        </article>
+
+        <article class="admin-stat-card">
+            <span class="admin-stat-label">Books</span>
+            <h3>{{ total_books }}</h3>
+            <p>Books in all shelves</p>
+        </article>
+
+        <article class="admin-stat-card">
+            <span class="admin-stat-label">Notes</span>
+            <h3>{{ total_notes }}</h3>
+            <p>Reader-created notes</p>
+        </article>
+
+    </div>
+
+</section>
+
+<!-- RECENT USERS -->
+<section class="admin-overview-section">
+
+    <h2>Recent Users</h2>
+
+    {% if recent_users %}
+
+        <div class="admin-table-wrapper">
+
+            <table class="admin-table">
+
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Date Joined</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for account in recent_users %}
+
+                        <tr>
+                            <td>{{ account.username }}</td>
+                            <td>{{ account.email }}</td>
+                            <td>
+                                <span class="admin-role-badge">
+                                    {{ account.get_role_display }}
+                                </span>
+                            </td>
+                            <td>{{ account.date_joined|date:"M d, Y" }}</td>
+
+                            <td>
+                                {% if account.username == 'admin' and account.email == 'admin.librio@gmail.com' %}
+                                    <span class="admin-protected-label">Protected</span>
+                                {% else %}
+                                    <button
+                                        type="button"
+                                        class="admin-delete-user-button"
+                                        data-user-id="{{ account.pk }}"
+                                        data-username="{{ account.username }}"
+                                        aria-label="Delete {{ account.username }}"
+                                        title="Delete user">
+                                        &times;
+                                    </button>
+                                {% endif %}
+                            </td>
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    {% else %}
+
+        <p class="empty-shelf">No users registered yet.</p>
+
+    {% endif %}
+
+</section>
+
+<!-- RECENTLY ADDED BOOKS -->
+<section class="admin-overview-section">
+
+    <h2>Recently Added Books</h2>
+
+    {% if recent_books %}
+
+        <div class="admin-table-wrapper">
+
+            <table class="admin-table">
+
+                <thead>
+                    <tr>
+                        <th>Book Title</th>
+                        <th>Author</th>
+                        <th>Added By</th>
+                        <th>Date Added</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for book in recent_books %}
+
+                        <tr>
+                            <td>{{ book.title }}</td>
+                            <td>{{ book.author }}</td>
+                            <td>{{ book.user.username }}</td>
+                            <td>{{ book.created_at|date:"M d, Y" }}</td>
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    {% else %}
+
+        <p class="empty-shelf">No books have been added yet.</p>
+
+    {% endif %}
+
+</section>
+
+<!-- DELETE USER MODAL -->
+<div id="delete-user-modal"
+     class="admin-delete-modal {% if delete_modal_open %}show{% endif %}">
+
+    <div class="admin-delete-modal-content">
+
+        <button type="button"
+                class="admin-modal-close"
+                id="close-delete-modal"
+                aria-label="Close modal">
+            &times;
+        </button>
+
+        <h2>Delete User</h2>
+
+        <p>
+            Are you sure you want to delete
+            <strong id="delete-username-display">{{ delete_username|default:'' }}</strong>?
+        </p>
+
+        <p class="admin-delete-warning">
+            This action cannot be undone.
+        </p>
+
+        <form method="POST" action="{% url 'admin_dashboard' %}">
+            {% csrf_token %}
+
+            <input type="hidden" name="action" value="delete_user">
+            <input type="hidden" name="delete_user_id" id="delete-user-id"
+                   value="{{ delete_user_id|default:'' }}">
+
+            <label for="admin-confirm-password">
+                Enter your Admin password to confirm:
+            </label>
+
+            <input
+                type="password"
+                id="admin-confirm-password"
+                name="admin_password"
+                placeholder="Admin password"
+                required
+                autocomplete="current-password">
+
+            {% if delete_error %}
+                <p class="admin-delete-error">{{ delete_error }}</p>
+            {% endif %}
+
+            <div class="admin-modal-actions">
+
+                <button type="button"
+                        id="cancel-delete-modal"
+                        class="admin-modal-cancel-button">
+                    Cancel
+                </button>
+
+                <button type="submit"
+                        class="admin-modal-confirm-button">
+                    Delete User
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="dashboard-footer">
+    All rights reserved. 2026 LIBRIO.
+</footer>
+
+<!-- MODAL LOGIC -->
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+
+        const modal = document.getElementById('delete-user-modal');
+        const closeButton = document.getElementById('close-delete-modal');
+        const cancelButton = document.getElementById('cancel-delete-modal');
+        const userIdInput = document.getElementById('delete-user-id');
+        const usernameDisplay = document.getElementById('delete-username-display');
+        const passwordInput = document.getElementById('admin-confirm-password');
+
+        // BUSINESS LOGIC: Open the modal for the selected user.
+        document.querySelectorAll('.admin-delete-user-button').forEach(button => {
+
+            button.addEventListener('click', function () {
+
+                userIdInput.value = this.dataset.userId;
+                usernameDisplay.textContent = this.dataset.username;
+
+                passwordInput.value = '';
+
+                modal.classList.add('show');
+                passwordInput.focus();
+
+            });
+
+        });
+
+        // BUSINESS LOGIC: Close the modal.
+        function closeModal() {
+            modal.classList.remove('show');
+        }
+
+        closeButton.addEventListener('click', closeModal);
+        cancelButton.addEventListener('click', closeModal);
+
+        // BUSINESS LOGIC: Close modal when clicking outside.
+        modal.addEventListener('click', function (event) {
+            if (event.target === modal) {
+                closeModal();
+            }
+        });
+
+        // BUSINESS LOGIC: Close modal with Escape key.
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+    });
+</script>
+
+{% endblock %}
