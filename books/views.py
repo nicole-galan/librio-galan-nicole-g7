@@ -21,6 +21,9 @@ def get_user_book_or_404(request, book_id):
 # SECURITY: every view below requires a logged-in Reader (role checked in the view).
 @reader_required
 @require_POST
+
+@login_required
+@require_POST
 def add_book_from_search(request):
     form = AddFromSearchForm(request.POST, user=request.user)
 
