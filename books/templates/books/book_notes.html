@@ -145,7 +145,8 @@
                                     </a>
 
                                     <form method="POST"
-                                        action="{% url 'delete_note' book.book_id note.pk %}">
+                                        action="{% url 'delete_note' book.book_id note.pk %}"
+                                        onsubmit="return confirm('Remove this note? This cannot be undone.');">
                                         {% csrf_token %}
                                         <button type="submit" class="remove-note-button">
                                             Remove

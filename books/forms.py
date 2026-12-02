@@ -1,9 +1,10 @@
 from django import forms
 
 from .duplicates import is_duplicate
-from .models import Book
+from .models import Book, Note
 
 MAX_DESCRIPTION_LENGTH = 5000
+MAX_NOTE_LENGTH = 5000
 
 class DescriptionLimitMixin:
 
@@ -106,9 +107,6 @@ class AddFromSearchForm(DescriptionLimitMixin, forms.ModelForm):
 
         return cleaned_data
 
-    
-from django import forms
-from .models import Note
 
 
 class NoteForm(forms.ModelForm):
@@ -136,4 +134,8 @@ class NoteForm(forms.ModelForm):
         content = self.cleaned_data['content'].strip()
         if not content:
             raise forms.ValidationError('Please write something in your note.')
+        if len(content) > MAX_NOTE_LENGTH:
+            raise forms.ValidationError(
+                f'Your note must be {MAX_NOTE_LENGTH} characters or fewer.'
+            )
         return content
