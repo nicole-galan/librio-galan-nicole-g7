@@ -9,6 +9,7 @@
     <title>Book Notes | LIBRIO</title>
 
     <link rel="stylesheet" href="{% static 'accounts/css/style.css' %}">
+    <script src="{% static 'accounts/js/drawer.js' %}"></script>
 </head>
 
 <body class="dashboard-page">
@@ -109,16 +110,6 @@
             <section class="reads-section">
 
                 <h2>Your Notes</h2>
-
-                {% if messages and not modal_open %}
-                    <div class="dashboard-messages">
-                        {% for message in messages %}
-                            <p class="{% if message.tags == 'error' %}error-message{% else %}success-message{% endif %}">
-                                {{ message }}
-                            </p>
-                        {% endfor %}
-                    </div>
-                {% endif %}
 
                 {% if notes %}
                     <div class="notes-grid">
@@ -238,17 +229,6 @@
 
             </div>
 
-            <!-- FORM MESSAGES -->
-            {% if modal_open and messages %}
-                <div class="dashboard-messages">
-                    {% for message in messages %}
-                        <p class="{% if message.tags == 'error' %}error-message{% else %}success-message{% endif %}">
-                            {{ message }}
-                        </p>
-                    {% endfor %}
-                </div>
-            {% endif %}
-
             <!-- ADD NOTE FORM -->
             <form method="POST"
                 action="{% url 'add_note' book.book_id %}"
@@ -284,6 +264,8 @@
         </div>
 
     </div>
+
+    {% include 'partials/toasts.html' %}
 
 </body>
 </html>
