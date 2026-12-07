@@ -234,6 +234,133 @@ class AdminDeleteUserTests(TestCase):
 
 
 # ---------------------------------------------------------------------------
+# Admin dashboard: reset a user's password
+# ---------------------------------------------------------------------------
+class AdminResetPasswordTests(TestCase):
+
+    NEW_PASSWORD = 'Brand-new-pass-456'
+
+    @classmethod
+    def setUpTestData(cls):
+        cls.admin = User.objects.create_user(
+            username='admin', email='admin.librio@gmail.com',
+            password=PASSWORD, role=User.Role.ADMIN,
+        )
+        cls.reader = User.objects.create_user(
+            username='alice', email='alice@example.com', password=PASSWORD
+        )
+
+    def setUp(self):
+        self.client.login(username='admin', password=PASSWORD)
+        self.url = reverse('admin_dashboard')
+
+    def post_reset(self, **overrides):
+        data = {
+            'action': 'reset_password',
+            'reset_user_id': self.reader.pk,
+            'admin_password': PASSWORD,
+            'new_password': self.NEW_PASSWORD,
+            'confirm_password': self.NEW_PASSWORD,
+        }
+        data.update(overrides)
+        return self.client.post(self.url, data)
+
+    def test_admin_can_reset_a_reader_password(self):
+        response = self.post_reset()
+
+        self.assertEqual(response.status_code, 302)
+        self.reader.refresh_from_db()
+        self.assertTrue(self.reader.check_password(self.NEW_PASSWORD))
+
+    def test_wrong_admin_password_does_not_reset(self):
+        response = self.post_reset(admin_password='wrong')
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Incorrect Admin password.')
+        self.reader.refresh_from_db()
+        self.assertTrue(self.reader.check_password(PASSWORD))
+
+    def test_mismatched_passwords_do_not_reset(self):
+        response = self.post_reset(confirm_password='Something-else-789')
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'do not match')
+        self.reader.refresh_from_db()
+        self.assertTrue(self.reader.check_password(PASSWORD))
+
+    def test_weak_password_is_rejected(self):
+        response = self.post_reset(new_password='123', confirm_password='123')
+
+        self.assertEqual(response.status_code, 200)
+        self.reader.refresh_from_db()
+        self.assertTrue(self.reader.check_password(PASSWORD))
+
+    def test_invalid_user_id_does_not_crash(self):
+        response = self.post_reset(reset_user_id='abc')
+
+        self.assertEqual(response.status_code, 302)
+
+    def test_admin_account_cannot_be_reset_here(self):
+        response = self.post_reset(reset_user_id=self.admin.pk)
+
+        self.assertEqual(response.status_code, 302)
+        self.admin.refresh_from_db()
+        self.assertTrue(self.admin.check_password(PASSWORD))
+
+    def test_reader_cannot_reset_passwords(self):
+        self.client.logout()
+        self.client.login(username='alice', password=PASSWORD)
+
+        response = self.post_reset()
+
+        self.assertEqual(response.status_code, 403)
+        self.reader.refresh_from_db()
+        self.assertTrue(self.reader.check_password(PASSWORD))
+
+
+# ---------------------------------------------------------------------------
+# Admin dashboard: full user list and Last Login column
+# ---------------------------------------------------------------------------
+class AdminUserListTests(TestCase):
+
+    @classmethod
+    def setUpTestData(cls):
+        cls.admin = User.objects.create_user(
+            username='admin', email='admin.librio@gmail.com',
+            password=PASSWORD, role=User.Role.ADMIN,
+        )
+        for number in range(12):
+            User.objects.create_user(
+                username=f'reader{number}',
+                email=f'reader{number}@example.com',
+                password=PASSWORD,
+            )
+
+    def setUp(self):
+        self.client.login(username='admin', password=PASSWORD)
+        self.url = reverse('admin_dashboard')
+
+    def test_every_user_is_listed_across_pages(self):
+        first = self.client.get(self.url)
+        second = self.client.get(self.url, {'page': 2})
+
+        self.assertEqual(len(first.context['users_page']), 10)
+        self.assertEqual(len(second.context['users_page']), 3)
+
+    def test_invalid_page_number_does_not_crash(self):
+        response = self.client.get(self.url, {'page': 'abc'})
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.context['users_page'].number, 1)
+
+    def test_dashboard_shows_last_login_column(self):
+        response = self.client.get(self.url)
+
+        self.assertContains(response, 'Last Login')
+        self.assertContains(response, 'Never')
+
+
+# ---------------------------------------------------------------------------
 # Sign in with username OR email
 # ---------------------------------------------------------------------------
 class EmailLoginTests(TestCase):

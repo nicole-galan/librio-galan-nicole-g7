@@ -4124,6 +4124,71 @@ form button:hover {
 }
 
 /* ==============================
+    ADMIN RESET PASSWORD BUTTON
+============================== */
+
+.admin-action-buttons {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.admin-reset-password-button {
+    width: 30px;
+    height: 30px;
+    border: 1px solid #E8DCCF;
+    border-radius: 50%;
+    background: #FFF4E9;
+    color: #8A6D60;
+    font-size: 14px;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.admin-reset-password-button:hover {
+    background: #F1E7DC;
+    transform: scale(1.05);
+}
+
+.admin-modal-field-label {
+    margin-top: 16px;
+}
+
+/* ==============================
+    ADMIN USER LIST PAGINATION
+============================== */
+
+.admin-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    margin-top: 16px;
+    font-size: 14px;
+    color: #8A6D60;
+}
+
+.admin-page-link {
+    padding: 8px 16px;
+    background: #FFF4E9;
+    border: 1px solid #E8DCCF;
+    border-radius: 999px;
+    color: #8A6D60;
+    font-family: Georgia, serif;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.admin-page-link:hover {
+    background: #F1E7DC;
+}
+
+/* ==============================
     DELETE CONFIRMATION MODAL
 ============================== */
 
@@ -4202,7 +4267,7 @@ form button:hover {
 }
 
 .admin-delete-warning {
-    color: #8A6D60;
+    color: #bd1d1d;
     font-size: 14px;
     line-height: 1.7;
     margin-bottom: 22px;
@@ -4334,6 +4399,10 @@ form button:hover {
         padding: 28px 20px 22px;
     }
 
+    .admin-delete-modal label {
+        margin-top: 4px;
+    }
+
     .admin-delete-modal-content h2 {
         font-size: 21px;
     }
@@ -4351,7 +4420,6 @@ form button:hover {
 
 /* ==============================
     RESPONSIVE: SIDEBAR DRAWER (900px and below)
-    Works together with accounts/js/drawer.js
 ============================== */
 
 .menu-toggle,
@@ -4497,8 +4565,6 @@ form button:hover {
 
 /* ==============================
     RESPONSIVE: LOGIN / SIGN UP ON SMALL SCREENS
-    The page used to be locked to the screen height with scrolling off,
-    which clipped the stacked layout on phones. Here it scrolls instead.
 ============================== */
 
 @media (max-width: 800px) {
@@ -4577,7 +4643,6 @@ form button:hover {
 
 /* ==============================
     ADMIN DASHBOARD: System Overview card hover
-    Same lift-and-shadow feel as the note cards.
 ============================== */
 
 .admin-stat-card {

@@ -6,6 +6,7 @@ from django.contrib import messages
 from django.contrib.auth import update_session_auth_hash
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import PermissionDenied, ValidationError
+from django.core.paginator import Paginator
 from django.db import transaction
 from django.urls import reverse
 from django.views.decorators.csrf import ensure_csrf_cookie
@@ -18,6 +19,7 @@ from .forms import UserRegistrationForm, UserProfileForm
 from .models import User
 
 MAX_SEARCH_LENGTH = 100
+USERS_PER_PAGE = 10
 
 
 def parse_user_id(raw_value):
@@ -26,6 +28,11 @@ def parse_user_id(raw_value):
         return int(raw_value)
     except (TypeError, ValueError):
         return None
+
+
+def is_designated_admin(account):
+    # SECURITY: the one protected Admin account.
+    return account.username == 'admin' and account.email == 'admin.librio@gmail.com'
 
 
 def register(request):
@@ -135,8 +142,11 @@ def admin_dashboard(request):
             'total_books': Book.objects.count(),
             'total_notes': Note.objects.count(),
 
-            # BUSINESS LOGIC: Display the newest registered accounts.
-            'recent_users': User.objects.order_by('-date_joined')[:5],
+            # BUSINESS LOGIC: Display every registered account, newest first,
+            # split into pages so the table stays readable.
+            'users_page': Paginator(
+                User.objects.order_by('-date_joined', '-pk'), USERS_PER_PAGE
+            ).get_page(request.GET.get('page')),
 
             # BUSINESS LOGIC: Display the newest books across the system.
             'recent_books': Book.objects.select_related('user').order_by('-created_at')[:5],
@@ -206,6 +216,68 @@ def admin_dashboard(request):
 
         # BUSINESS LOGIC: Reload dashboard after deletion.
         return redirect('admin_dashboard')
+
+    # BUSINESS LOGIC: Handle Admin's reset-password request.
+    if request.method == 'POST' and request.POST.get('action') == 'reset_password':
+
+        raw_user_id = request.POST.get('reset_user_id', '')
+        target_user_id = parse_user_id(raw_user_id)
+        admin_password = request.POST.get('admin_password', '')
+        new_password = request.POST.get('new_password', '')
+        confirm_password = request.POST.get('confirm_password', '')
+
+        target_user = (
+            User.objects.filter(pk=target_user_id).first()
+            if target_user_id is not None else None
+        )
+
+        if not target_user:
+            messages.error(request, 'The selected user no longer exists.')
+            return redirect('admin_dashboard')
+
+        # BUSINESS LOGIC: The Admin account is changed through Profile, not here.
+        if is_designated_admin(target_user) or target_user.pk == request.user.pk:
+            messages.error(request, 'The Admin password cannot be reset from this page.')
+            return redirect('admin_dashboard')
+
+        reset_error = ''
+
+        # BUSINESS LOGIC: Verify Admin's password before allowing the reset.
+        if not request.user.check_password(admin_password):
+            reset_error = 'Incorrect Admin password. Please try again.'
+
+        # BUSINESS LOGIC: Confirm both new password fields match.
+        elif new_password != confirm_password:
+            reset_error = 'New password and confirm password do not match.'
+
+        else:
+            try:
+                # VALIDATION: apply Django's password rules (length, common, numeric...).
+                validate_password(new_password, target_user)
+
+            except ValidationError as error:
+                reset_error = ' '.join(error.messages)
+
+            else:
+                # BUSINESS LOGIC: Save the new password securely.
+                with transaction.atomic():
+                    target_user.set_password(new_password)
+                    target_user.save(update_fields=['password'])
+
+                messages.success(
+                    request,
+                    f'Password for "{target_user.username}" was successfully reset.'
+                )
+                return redirect('admin_dashboard')
+
+        context = get_dashboard_context()
+        context.update({
+            'reset_modal_open': True,
+            'reset_error': reset_error,
+            'reset_user_id': raw_user_id,
+            'reset_username': target_user.username,
+        })
+        return render(request, 'accounts/admin_dashboard.html', context)
 
     # BUSINESS LOGIC: Display dashboard normally.
     context = get_dashboard_context()
