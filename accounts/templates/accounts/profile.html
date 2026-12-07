@@ -1,4 +1,3 @@
-
 {% extends 'accounts/base_reader.html' %}
 {% load static %}
 
@@ -193,5 +192,14 @@
         }
     });
 </script>
+
+{% if password_toast %}
+    {{ password_toast|json_script:"password-toast-data" }}
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            window.showToast(JSON.parse(document.getElementById('password-toast-data').textContent), 'success');
+        });
+    </script>
+{% endif %}
 
 {% endblock %}

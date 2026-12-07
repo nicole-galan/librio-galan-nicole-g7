@@ -12,17 +12,6 @@
     </div>
 </header>
 
-<!-- SUCCESS / ERROR MESSAGES (e.g. login success, user deleted) -->
-{% if messages %}
-    <div class="dashboard-messages">
-        {% for message in messages %}
-            <p class="{% if message.tags == 'error' %}error-message{% else %}success-message{% endif %}">
-                {{ message }}
-            </p>
-        {% endfor %}
-    </div>
-{% endif %}
-
 <!-- ADMIN STATISTICS -->
 <section class="admin-stats-section">
 
@@ -58,12 +47,12 @@
 
 </section>
 
-<!-- RECENT USERS -->
+<!-- ALL USERS -->
 <section class="admin-overview-section">
 
-    <h2>Recent Users</h2>
+    <h2>All Users</h2>
 
-    {% if recent_users %}
+    {% if users_page.object_list %}
 
         <div class="admin-table-wrapper">
 
@@ -75,13 +64,14 @@
                         <th>Email</th>
                         <th>Role</th>
                         <th>Date Joined</th>
+                        <th>Last Login</th>
                         <th>Action</th>
                     </tr>
                 </thead>
 
                 <tbody>
 
-                    {% for account in recent_users %}
+                    {% for account in users_page %}
 
                         <tr>
                             <td>{{ account.username }}</td>
@@ -92,20 +82,54 @@
                                 </span>
                             </td>
                             <td>{{ account.date_joined|date:"M d, Y" }}</td>
+                            <td>
+                                {% if account.last_login %}
+                                    {{ account.last_login|date:"M d, Y, g:i A" }}
+                                {% else %}
+                                    Never
+                                {% endif %}
+                            </td>
 
                             <td>
                                 {% if account.username == 'admin' and account.email == 'admin.librio@gmail.com' %}
                                     <span class="admin-protected-label">Protected</span>
                                 {% else %}
-                                    <button
-                                        type="button"
-                                        class="admin-delete-user-button"
-                                        data-user-id="{{ account.pk }}"
-                                        data-username="{{ account.username }}"
-                                        aria-label="Delete {{ account.username }}"
-                                        title="Delete user">
-                                        &times;
-                                    </button>
+                                    <div class="admin-action-buttons">
+                                        <button
+                                            type="button"
+                                            class="admin-reset-password-button"
+                                            data-user-id="{{ account.pk }}"
+                                            data-username="{{ account.username }}"
+                                            aria-label="Reset password for {{ account.username }}"
+                                            title="Reset password">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                                 fill="none" stroke="currentColor" stroke-width="2"
+                                                 stroke-linecap="round" stroke-linejoin="round"
+                                                 aria-hidden="true">
+                                                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                                                <path d="M3 3v5h5"/>
+                                            </svg>
+                                        </button>
+
+                                        <button
+                                            type="button"
+                                            class="admin-delete-user-button"
+                                            data-user-id="{{ account.pk }}"
+                                            data-username="{{ account.username }}"
+                                            aria-label="Delete {{ account.username }}"
+                                            title="Delete user">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                                 fill="none" stroke="currentColor" stroke-width="2"
+                                                 stroke-linecap="round" stroke-linejoin="round"
+                                                 aria-hidden="true">
+                                                <path d="M3 6h18"/>
+                                                <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/>
+                                                <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+                                                <line x1="10" y1="11" x2="10" y2="17"/>
+                                                <line x1="14" y1="11" x2="14" y2="17"/>
+                                            </svg>
+                                        </button>
+                                    </div>
                                 {% endif %}
                             </td>
                         </tr>
@@ -117,6 +141,27 @@
             </table>
 
         </div>
+
+        {% if users_page.has_other_pages %}
+            <nav class="admin-pagination" aria-label="User pages">
+
+                {% if users_page.has_previous %}
+                    <a class="admin-page-link"
+                       href="?page={{ users_page.previous_page_number }}">&laquo; Previous</a>
+                {% endif %}
+
+                <span class="admin-page-current">
+                    Page {{ users_page.number }} of {{ users_page.paginator.num_pages }}
+                </span>
+
+                {% if users_page.has_next %}
+                    <a class="admin-page-link"
+                       href="?page={{ users_page.next_page_number }}">Next &raquo;</a>
+                {% endif %}
+
+            </nav>
+        {% endif %}
+
 
     {% else %}
 
@@ -189,7 +234,7 @@
         <h2>Delete User</h2>
 
         <p>
-            Are you sure you want to delete
+            <span>Are you sure you want to delete</span>
             <strong id="delete-username-display">{{ delete_username|default:'' }}</strong>?
         </p>
 
@@ -202,7 +247,7 @@
 
             <input type="hidden" name="action" value="delete_user">
             <input type="hidden" name="delete_user_id" id="delete-user-id"
-                   value="{{ delete_user_id|default:'' }}">
+                value="{{ delete_user_id|default:'' }}">
 
             <label for="admin-confirm-password">
                 Enter your Admin password to confirm:
@@ -241,6 +286,94 @@
 
 </div>
 
+<!-- RESET PASSWORD MODAL -->
+<div id="reset-password-modal"
+     class="admin-delete-modal {% if reset_modal_open %}show{% endif %}">
+
+    <div class="admin-delete-modal-content">
+
+        <button type="button"
+                class="admin-modal-close"
+                id="close-reset-modal"
+                aria-label="Close modal">
+            &times;
+        </button>
+
+        <h2>Reset Password</h2>
+
+        <p>
+            Set a new password for
+            <strong id="reset-username-display">{{ reset_username|default:'' }}</strong>.
+        </p>
+
+        <form method="POST" action="{% url 'admin_dashboard' %}">
+            {% csrf_token %}
+
+            <input type="hidden" name="action" value="reset_password">
+            <input type="hidden" name="reset_user_id" id="reset-user-id"
+                   value="{{ reset_user_id|default:'' }}">
+
+            <label for="reset-admin-password" class="admin-modal-field-label">
+                Enter your Admin password to confirm:
+            </label>
+
+            <input
+                type="password"
+                id="reset-admin-password"
+                name="admin_password"
+                placeholder="Admin password"
+                required
+                autocomplete="current-password">
+
+            <label for="reset-new-password" class="admin-modal-field-label">
+                New password:
+            </label>
+
+            <input
+                type="password"
+                id="reset-new-password"
+                name="new_password"
+                placeholder="New user password"
+                required
+                autocomplete="new-password">
+
+            <label for="reset-confirm-password" class="admin-modal-field-label">
+                Confirm password:
+            </label>
+
+            <input
+                type="password"
+                id="reset-confirm-password"
+                name="confirm_password"
+                placeholder="Confirm new password"
+                required
+                autocomplete="new-password">
+
+            {% if reset_error %}
+                <p class="admin-delete-error">{{ reset_error }}</p>
+            {% endif %}
+
+            <div class="admin-modal-actions">
+
+                <button type="button"
+                        id="cancel-reset-modal"
+                        class="admin-modal-cancel-button">
+                    Cancel
+                </button>
+
+                <button type="submit"
+                        class="admin-modal-confirm-button">
+                    Reset Password
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
 <!-- FOOTER -->
 <footer class="dashboard-footer">
     All rights reserved. 2026 LIBRIO.
@@ -250,6 +383,7 @@
 <script>
     document.addEventListener('DOMContentLoaded', function () {
 
+        // ---------- DELETE USER MODAL ----------
         const modal = document.getElementById('delete-user-modal');
         const closeButton = document.getElementById('close-delete-modal');
         const cancelButton = document.getElementById('cancel-delete-modal');
@@ -289,10 +423,59 @@
             }
         });
 
-        // BUSINESS LOGIC: Close modal with Escape key.
+        // ---------- RESET PASSWORD MODAL ----------
+        const resetModal = document.getElementById('reset-password-modal');
+        const resetCloseButton = document.getElementById('close-reset-modal');
+        const resetCancelButton = document.getElementById('cancel-reset-modal');
+        const resetUserIdInput = document.getElementById('reset-user-id');
+        const resetUsernameDisplay = document.getElementById('reset-username-display');
+        const resetAdminPassword = document.getElementById('reset-admin-password');
+        const resetNewPassword = document.getElementById('reset-new-password');
+        const resetConfirmPassword = document.getElementById('reset-confirm-password');
+        const resetError = resetModal.querySelector('.admin-delete-error');
+
+        // BUSINESS LOGIC: Open the reset modal for the selected user.
+        document.querySelectorAll('.admin-reset-password-button').forEach(button => {
+
+            button.addEventListener('click', function () {
+
+                resetUserIdInput.value = this.dataset.userId;
+                resetUsernameDisplay.textContent = this.dataset.username;
+
+                resetAdminPassword.value = '';
+                resetNewPassword.value = '';
+                resetConfirmPassword.value = '';
+
+                // Hide any error left over from a previous attempt.
+                if (resetError) {
+                    resetError.style.display = 'none';
+                }
+
+                resetModal.classList.add('show');
+                resetAdminPassword.focus();
+
+            });
+
+        });
+
+        function closeResetModal() {
+            resetModal.classList.remove('show');
+        }
+
+        resetCloseButton.addEventListener('click', closeResetModal);
+        resetCancelButton.addEventListener('click', closeResetModal);
+
+        resetModal.addEventListener('click', function (event) {
+            if (event.target === resetModal) {
+                closeResetModal();
+            }
+        });
+
+        // BUSINESS LOGIC: Close any open modal with Escape key.
         document.addEventListener('keydown', function (event) {
             if (event.key === 'Escape') {
                 closeModal();
+                closeResetModal();
             }
         });
 
