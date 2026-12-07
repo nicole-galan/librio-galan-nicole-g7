@@ -744,6 +744,7 @@ form button:hover {
 
 .view-notes-button:hover {
     background-color: #FFE2A6;
+    transform: translateY(-2px);
 }
 
 /* FOOTER */
@@ -2282,6 +2283,7 @@ form button:hover {
 
 .view-notes-button:hover {
     background-color: #FFE2A6;
+    transform: translateY(-2px);
 }
 
 /* FOOTER */
@@ -3420,7 +3422,7 @@ form button:hover {
     gap: 20px;
     padding: 25px;
     background: #FFFFFF;
-    border: 1px solid #E9DFF0;
+    border: 1px solid #FFABA8;
     border-radius: 16px;
     box-shadow: 0 4px 15px rgba(74, 49, 95, 0.05);
 }
@@ -3594,7 +3596,7 @@ form button:hover {
     padding: 45px 35px;
 
     background-color: #FFF9F2;
-    border: 1px solid #EEDDD0;
+    border: 1px solid #FFABA8;
     border-radius: 25px;
 
     display: flex;
@@ -3603,6 +3605,12 @@ form button:hover {
     text-align: center;
 
     box-shadow: 0 8px 25px rgba(169, 101, 88, 0.08);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .profile-card { transition: none; }
+    .profile-card:hover { transform: none; }
 }
 
 /* PROFILE PICTURE */
@@ -4681,5 +4689,79 @@ form button:hover {
 
     .admin-stat-card:hover {
         transform: none;
+    }
+}
+
+/* ==============================
+    SETTINGS: DELETE ACCOUNT
+============================== */
+
+.settings-danger-section {
+    margin-top: 30px;
+}
+
+.settings-danger-card {
+    border-color: #FFD5D3;
+}
+
+/* Save Changes + Delete Account share one look */
+.settings-save-button,
+.settings-delete-button {
+    margin: 0 auto;
+    flex-shrink: 0;
+    display: block;
+    width: 100%;
+    max-width: 200px;
+    padding: 13px 22px;
+
+    background-color: #FFD5D3;
+    color: #A96558;
+
+    border: none;
+    border-radius: 14px;
+
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.settings-save-button:hover,
+.settings-delete-button:hover {
+    background-color: #FFBDBA;
+    color: #8F5146;
+    transform: translateY(-2px);
+}
+
+.settings-card-stacked {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.settings-card-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+@media (max-width: 768px) {
+    .settings-danger-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 768px) {
+    .settings-card-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .settings-save-button,
+    .settings-delete-button {
+        max-width: none;
     }
 }
