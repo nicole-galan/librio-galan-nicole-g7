@@ -114,7 +114,7 @@ class LoginTests(TestCase):
         )
 
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, 'Please enter a correct username and password')
+        self.assertContains(response, 'Please enter a correct username, email, or password')
 
     def test_reader_cannot_open_admin_dashboard(self):
         self.client.login(username='alice', password=PASSWORD)
@@ -231,3 +231,39 @@ class AdminDeleteUserTests(TestCase):
         })
 
         self.assertFalse(User.objects.filter(pk=self.reader.pk).exists())
+
+
+# ---------------------------------------------------------------------------
+# Sign in with username OR email
+# ---------------------------------------------------------------------------
+class EmailLoginTests(TestCase):
+
+    @classmethod
+    def setUpTestData(cls):
+        cls.user = User.objects.create_user(
+            username='alice', email='alice@example.com', password=PASSWORD
+        )
+
+    def test_login_with_email(self):
+        response = self.client.post(
+            reverse('login'), {'username': 'alice@example.com', 'password': PASSWORD}
+        )
+        self.assertRedirects(response, reverse('reader_dashboard'))
+
+    def test_login_with_email_ignores_case(self):
+        response = self.client.post(
+            reverse('login'), {'username': 'Alice@Example.com', 'password': PASSWORD}
+        )
+        self.assertRedirects(response, reverse('reader_dashboard'))
+
+    def test_login_with_username_still_works(self):
+        response = self.client.post(
+            reverse('login'), {'username': 'alice', 'password': PASSWORD}
+        )
+        self.assertRedirects(response, reverse('reader_dashboard'))
+
+    def test_wrong_password_with_email_is_rejected(self):
+        response = self.client.post(
+            reverse('login'), {'username': 'alice@example.com', 'password': 'wrong-pass-1'}
+        )
+        self.assertEqual(response.status_code, 200)
