@@ -21,47 +21,140 @@
         <form method="POST" action="{% url 'settings' %}">
             {% csrf_token %}
 
-            <div class="settings-card">
+            <div class="settings-card settings-card-stacked">
 
-                <div class="settings-card-info">
-                    <h3>Background Music</h3>
-                    <p>
-                        Play cozy background music while you enjoy writing
-                        your notes on LIBRIO.
-                    </p>
-                </div>
+                <div class="settings-card-row">
 
-                <!-- MUSIC TOGGLE -->
-                <div class="settings-toggle-container">
+                    <div class="settings-card-info">
+                        <h3>Background Music</h3>
+                        <p>
+                            Play cozy background music while you enjoy writing
+                            your notes on LIBRIO.
+                        </p>
+                    </div>
 
-                    <label class="settings-toggle">
-                        <input
-                            type="checkbox"
-                            name="music_enabled"
-                            id="music-toggle"
-                            {% if user.music_enabled %}checked{% endif %}
+                    <!-- MUSIC TOGGLE -->
+                    <div class="settings-toggle-container">
+
+                        <label class="settings-toggle">
+                            <input
+                                type="checkbox"
+                                name="music_enabled"
+                                id="music-toggle"
+                                {% if user.music_enabled %}checked{% endif %}
+                            >
+                            <span class="settings-toggle-slider"></span>
+                        </label>
+
+                        <span
+                            id="music-status"
+                            class="settings-toggle-status {% if user.music_enabled %}status-on{% else %}status-off{% endif %}"
                         >
-                        <span class="settings-toggle-slider"></span>
-                    </label>
+                            {% if user.music_enabled %}ON{% else %}OFF{% endif %}
+                        </span>
 
-                    <span
-                        id="music-status"
-                        class="settings-toggle-status {% if user.music_enabled %}status-on{% else %}status-off{% endif %}"
-                    >
-                        {% if user.music_enabled %}ON{% else %}OFF{% endif %}
-                    </span>
+                    </div>
 
                 </div>
+
+                <button type="submit" class="settings-save-button">
+                    Save Changes
+                </button>
 
             </div>
-
-            <button type="submit" class="settings-save-button">
-                Save Changes
-            </button>
 
         </form>
 
     </section>
+
+    <!-- ACCOUNT -->
+    <section class="settings-section settings-danger-section">
+
+        <div class="settings-card settings-card-stacked settings-danger-card">
+
+            <div class="settings-card-info">
+                <h3>Delete Account</h3>
+                <p>
+                    Permanently delete your LIBRIO account, along with
+                    your books and notes.
+                </p>
+            </div>
+
+            <button
+                type="button"
+                class="settings-delete-button"
+                id="open-delete-account-modal"
+            >
+                Delete Account
+            </button>
+
+        </div>
+
+    </section>
+
+</div>
+
+<!-- DELETE ACCOUNT MODAL -->
+<div id="delete-account-modal"
+     class="admin-delete-modal {% if delete_modal_open %}show{% endif %}">
+
+    <div class="admin-delete-modal-content">
+
+        <button type="button"
+                class="admin-modal-close"
+                id="close-delete-account-modal"
+                aria-label="Close modal">
+            &times;
+        </button>
+
+        <h2>Delete Account</h2>
+
+        <p>Are you sure you want to delete your account?</p>
+
+        <p class="admin-delete-warning">
+            All your books and notes will be permanently removed.
+            This action cannot be undone.
+        </p>
+
+        <form method="POST" action="{% url 'settings' %}">
+            {% csrf_token %}
+
+            <input type="hidden" name="action" value="delete_account">
+
+            <label for="delete-account-password">
+                Enter your password to confirm:
+            </label>
+
+            <input
+                type="password"
+                id="delete-account-password"
+                name="password"
+                placeholder="Your password"
+                required
+                autocomplete="current-password">
+
+            {% if delete_error %}
+                <p class="admin-delete-error">{{ delete_error }}</p>
+            {% endif %}
+
+            <div class="admin-modal-actions">
+
+                <button type="button"
+                        id="cancel-delete-account-modal"
+                        class="admin-modal-cancel-button">
+                    Cancel
+                </button>
+
+                <button type="submit"
+                        class="admin-modal-confirm-button">
+                    Delete My Account
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
 
 </div>
 
@@ -108,6 +201,44 @@
 
             }
 
+        });
+
+    });
+</script>
+
+<!-- DELETE ACCOUNT MODAL LOGIC -->
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+
+        const modal = document.getElementById('delete-account-modal');
+        const openButton = document.getElementById('open-delete-account-modal');
+        const closeButton = document.getElementById('close-delete-account-modal');
+        const cancelButton = document.getElementById('cancel-delete-account-modal');
+        const passwordInput = document.getElementById('delete-account-password');
+
+        if (!modal || !openButton) return;
+
+        // BUSINESS LOGIC: Open the modal.
+        openButton.addEventListener('click', function () {
+            passwordInput.value = '';
+            modal.classList.add('show');
+            passwordInput.focus();
+        });
+
+        // BUSINESS LOGIC: Close the modal.
+        function closeModal() {
+            modal.classList.remove('show');
+        }
+
+        closeButton.addEventListener('click', closeModal);
+        cancelButton.addEventListener('click', closeModal);
+
+        modal.addEventListener('click', function (event) {
+            if (event.target === modal) closeModal();
+        });
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') closeModal();
         });
 
     });

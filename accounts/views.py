@@ -358,6 +358,30 @@ def user_settings(request):
 
     if request.method == 'POST':
 
+        # BUSINESS LOGIC: Handle the Delete Account request.
+        if request.POST.get('action') == 'delete_account':
+            account = request.user
+
+            # BUSINESS LOGIC: The designated Admin account can never be deleted.
+            if is_designated_admin(account):
+                messages.error(request, 'The Admin account cannot be deleted.')
+                return redirect('settings')
+
+            # BUSINESS LOGIC: Verify the user's password before deleting.
+            if not account.check_password(request.POST.get('password', '')):
+                return render(request, 'accounts/settings.html', {
+                    'delete_modal_open': True,
+                    'delete_error': 'Incorrect password. Please try again.',
+                })
+
+            # BUSINESS LOGIC: Sign out, then delete the account and its data.
+            with transaction.atomic():
+                logout(request)
+                account.delete()
+
+            messages.success(request, 'Your account has been deleted successfully.')
+            return redirect('login')
+
         # BUSINESS LOGIC: Save the logged-in user's background music preference.
         request.user.music_enabled = request.POST.get('music_enabled') == 'on'
         request.user.save(update_fields=['music_enabled'])
