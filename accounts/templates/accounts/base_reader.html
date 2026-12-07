@@ -1,4 +1,3 @@
-
 {% load static %}
 
 <!DOCTYPE html>
@@ -9,6 +8,7 @@
     <title>{% block title %}LIBRIO{% endblock %}</title>
 
     <link rel="stylesheet" href="{% static 'accounts/css/style.css' %}">
+    <script src="{% static 'accounts/js/drawer.js' %}"></script>
 </head>
 
 <body class="dashboard-page">
@@ -131,6 +131,8 @@
         </script>
 
     {% endif %}
+
+    {% include 'partials/toasts.html' %}
 
 </body>
 </html>

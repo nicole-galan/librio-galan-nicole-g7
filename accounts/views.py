@@ -275,11 +275,7 @@ def user_profile(request):
 
     # BUSINESS LOGIC: Show the success message after the redirect.
     if request.GET.get('password_changed') == '1':
-        context.update({
-            'password_message': 'Your password has been changed successfully!',
-            'password_message_type': 'success',
-            'password_modal_open': True,
-        })
+        context['password_toast'] = 'Your password has been changed successfully!'
 
     # BUSINESS LOGIC: Display the logged-in user's database information.
     return render(request, 'accounts/profile.html', context)

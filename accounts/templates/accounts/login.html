@@ -33,12 +33,6 @@
                 <p>Your little corner is waiting for you.</p>
             </div>
 
-            {% if messages %}
-                {% for message in messages %}
-                    <p class="login-message">{{ message }}</p>
-                {% endfor %}
-            {% endif %}
-
             <form method="POST" class="login-form">
                 {% csrf_token %}
 
@@ -79,6 +73,8 @@
         </section>
 
     </main>
+
+    {% include 'partials/toasts.html' %}
 
 </body>
 </html>

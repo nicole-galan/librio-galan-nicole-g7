@@ -12,17 +12,6 @@
     </div>
 </header>
 
-<!-- SUCCESS / ERROR MESSAGES (e.g. login success, user deleted) -->
-{% if messages %}
-    <div class="dashboard-messages">
-        {% for message in messages %}
-            <p class="{% if message.tags == 'error' %}error-message{% else %}success-message{% endif %}">
-                {{ message }}
-            </p>
-        {% endfor %}
-    </div>
-{% endif %}
-
 <!-- ADMIN STATISTICS -->
 <section class="admin-stats-section">
 
