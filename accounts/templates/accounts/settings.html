@@ -67,7 +67,8 @@
 
     </section>
 
-    <!-- ACCOUNT -->
+    <!-- ACCOUNT (Readers only; hidden for the Admin) -->
+    {% if can_delete_account %}
     <section class="settings-section settings-danger-section">
 
         <div class="settings-card settings-card-stacked settings-danger-card">
@@ -91,9 +92,11 @@
         </div>
 
     </section>
+    {% endif %}
 
 </div>
 
+{% if can_delete_account %}
 <!-- DELETE ACCOUNT MODAL -->
 <div id="delete-account-modal"
      class="admin-delete-modal {% if delete_modal_open %}show{% endif %}">
@@ -157,6 +160,7 @@
     </div>
 
 </div>
+{% endif %}
 
 <!-- MUSIC TOGGLE LOGIC -->
 <script>
