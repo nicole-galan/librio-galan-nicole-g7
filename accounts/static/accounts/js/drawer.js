@@ -68,3 +68,68 @@
         else mq.addListener(onChange);
     });
 })();
+
+// ---------------------------------------------------------------------
+// MODALS: closing any modal reloads the page, so the screen always goes
+// back to a clean, fresh state (no leftover search, errors or half-filled
+// forms) and the app cannot get stuck in a broken half-open state.
+// ---------------------------------------------------------------------
+(function () {
+
+    // Modals opened with a link (#bookModal, #addNoteModal, ...) are closed
+    // by links that point to "#". Modals opened with JavaScript get the
+    // "show" class and have their own close / cancel buttons.
+    var JS_MODALS = '.admin-delete-modal, .password-modal-overlay';
+    var JS_CLOSE_CONTROLS =
+        '.admin-modal-close, .admin-modal-cancel-button, ' +
+        '.password-modal-close, .password-cancel-button';
+
+    // Load the current page again as a fresh GET request.
+    // - Query values such as ?q=... or ?modal_open=1 are dropped, because
+    //   they are what keep a modal open. Only the page number is kept, so
+    //   the Admin stays on the same page of the user list.
+    // - location.replace() is used instead of location.reload(), so a page
+    //   that was shown after a form POST is never submitted a second time.
+    window.librioReload = function () {
+        var page = new URLSearchParams(window.location.search).get('page');
+        var url = window.location.pathname + (page ? '?page=' + encodeURIComponent(page) : '');
+        window.location.replace(url);
+    };
+
+    // Capture phase: runs before the page's own close handlers.
+    document.addEventListener('click', function (event) {
+        var target = event.target;
+        if (!target || !target.closest) return;
+
+        // Link-based modals: backdrop, X button and Cancel link.
+        if (target.closest('.book-modal-overlay a[href="#"]')) {
+            event.preventDefault();
+            window.librioReload();
+            return;
+        }
+
+        // JavaScript modals: X button and Cancel button.
+        var control = target.closest(JS_CLOSE_CONTROLS);
+        if (control && control.closest(JS_MODALS)) {
+            window.librioReload();
+            return;
+        }
+
+        // JavaScript modals: click on the dark area around the card.
+        if (target.matches(JS_MODALS) && target.classList.contains('show')) {
+            window.librioReload();
+        }
+    }, true);
+
+    // Escape closes whichever modal is open.
+    document.addEventListener('keydown', function (event) {
+        if (event.key !== 'Escape') return;
+
+        var openModal = document.querySelector(
+            '.book-modal-overlay:target, .admin-delete-modal.show, .password-modal-overlay.show'
+        );
+
+        if (openModal) window.librioReload();
+    }, true);
+
+})();
