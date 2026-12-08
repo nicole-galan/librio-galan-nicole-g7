@@ -85,7 +85,7 @@
 
                 <h2>Your Reads</h2>
 
-                <!-- SHELF SEARCH (only shown once the shelf has books) -->
+                <!-- SHELF SEARCH -->
                 {% if shelf_total %}
                     <form
                         class="shelf-search-form"
@@ -107,7 +107,7 @@
                         </button>
 
                         <a href="{% url 'reader_dashboard' %}" class="shelf-reset-button">
-                            Reset
+                            Cancel
                         </a>
 
                     </form>

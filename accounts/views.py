@@ -149,10 +149,21 @@ def admin_dashboard(request):
     ):
         raise PermissionDenied('You are not allowed to access this page.')
 
+    # BUSINESS LOGIC: Filter the user table using "?user_q=" (username or email).
+    user_query = request.GET.get('user_q', '').strip()[:MAX_SEARCH_LENGTH]
+
+    all_users = User.objects.order_by('-date_joined', '-pk')
+
+    if user_query:
+        all_users = all_users.filter(
+            Q(username__icontains=user_query) | Q(email__icontains=user_query)
+        )
+
     # BUSINESS LOGIC: Prepare dashboard data for display.
     def get_dashboard_context():
 
         return {
+            'user_query': user_query,
             'total_users': User.objects.count(),
             'total_readers': User.objects.filter(role=User.Role.READER).count(),
             'total_books': Book.objects.count(),
@@ -161,7 +172,7 @@ def admin_dashboard(request):
             # BUSINESS LOGIC: Display every registered account, newest first,
             # split into pages so the table stays readable.
             'users_page': Paginator(
-                User.objects.order_by('-date_joined', '-pk'), USERS_PER_PAGE
+                all_users, USERS_PER_PAGE
             ).get_page(request.GET.get('page')),
 
             # BUSINESS LOGIC: Display the newest books across the system.
