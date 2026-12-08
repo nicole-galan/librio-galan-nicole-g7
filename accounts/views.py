@@ -370,6 +370,7 @@ def user_settings(request):
             # BUSINESS LOGIC: Verify the user's password before deleting.
             if not account.check_password(request.POST.get('password', '')):
                 return render(request, 'accounts/settings.html', {
+                    'can_delete_account': True,
                     'delete_modal_open': True,
                     'delete_error': 'Incorrect password. Please try again.',
                 })
@@ -389,4 +390,7 @@ def user_settings(request):
         messages.success(request, 'Settings updated successfully!')
         return redirect('settings')
 
-    return render(request, 'accounts/settings.html')
+    # BUSINESS LOGIC: Only Readers see Delete Account; the Admin never does.
+    return render(request, 'accounts/settings.html', {
+        'can_delete_account': not is_designated_admin(request.user),
+    })
