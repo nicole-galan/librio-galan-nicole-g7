@@ -4114,29 +4114,20 @@ form button:hover {
     transition: 0.2s ease;
 }
 
-.user-search-button {
+.user-search-button,
+.user-reset-button {
     background-color: #FFD5D3;
     color: #FF8988;
-    border: 2px solid #FFD5D3;
+    border: 2px solid #956765;
     font-weight: bold;
     box-shadow: 0 4px 10px rgba(89, 70, 56, 0.10);
 }
 
-.user-search-button:hover {
+.user-search-button:hover,
+.user-reset-button:hover{
     background-color: #FFABA8;
     color: white;
     transform: scale(1.03);
-}
-
-.user-reset-button {
-    background-color: #FFF4D9;
-    color: #8A6D60;
-    border: 2px solid #FFE2A6;
-}
-
-.user-reset-button:hover {
-    background-color: #FFE2A6;
-    transform: translateY(-2px);
 }
 
 @media (max-width: 768px) {
