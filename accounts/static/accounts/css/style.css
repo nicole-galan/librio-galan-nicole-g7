@@ -2704,6 +2704,89 @@ form button:hover {
     color: #8A6D60;
 }
 
+/* SHELF SEARCH (spans the full width of the three-card row) */
+
+.shelf-search-form {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 28px;
+}
+
+.shelf-search-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px 20px;
+    border: 1.5px solid #9B7C6D;
+    border-radius: 28px;
+    background-color: #FFF9EF;
+    color: #594638;
+    font-family: Georgia, serif;
+    font-size: clamp(14px, 1vw, 16px);
+}
+
+.shelf-search-form input:focus {
+    outline: none;
+    border-color: #FFABA8;
+    box-shadow: 0 0 0 3px rgba(255, 171, 168, 0.15);
+}
+
+/* Search matches "+ Add a book"; Reset matches "View Notes" */
+.shelf-search-button,
+.shelf-reset-button {
+    flex-shrink: 0;
+    padding: 12px 26px;
+    border-radius: 28px;
+    font-family: Georgia, serif;
+    font-size: clamp(14px, 1vw, 16px);
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.shelf-search-button {
+    background-color: #FFD5D3;
+    color: #FF8988;
+    border: none;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(89, 70, 56, 0.10);
+}
+
+.shelf-search-button:hover {
+    background-color: #FFABA8;
+    color: white;
+    transform: scale(1.03);
+}
+
+.shelf-reset-button {
+    background-color: #FFF4D9;
+    color: #8A6D60;
+    border: 2px solid #FFE2A6;
+}
+
+.shelf-reset-button:hover {
+    background-color: #FFE2A6;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+    .shelf-search-form {
+        flex-wrap: wrap;
+    }
+
+    .shelf-search-form input {
+        flex-basis: 100%;
+    }
+
+    .shelf-search-button,
+    .shelf-reset-button {
+        flex: 1;
+    }
+}
+
 /* EDIT BOOK FORM */
 
 .book-form {
