@@ -50,7 +50,37 @@
 <!-- ALL USERS -->
 <section class="admin-overview-section">
 
-    <h2>All Users</h2>
+    <!-- TITLE + USER SEARCH (same line) -->
+    <div class="admin-section-header">
+
+        <h2>All Users</h2>
+
+        <form
+            class="user-search-form"
+            method="GET"
+            action="{% url 'admin_dashboard' %}"
+        >
+
+            <input
+                type="text"
+                name="user_q"
+                value="{{ user_query }}"
+                placeholder="Search by username or email..."
+                maxlength="100"
+                aria-label="Search users"
+            >
+
+            <button type="submit" class="user-search-button">
+                Search
+            </button>
+
+            <a href="{% url 'admin_dashboard' %}" class="user-reset-button">
+                Reset
+            </a>
+
+        </form>
+
+    </div>
 
     {% if users_page.object_list %}
 
@@ -103,9 +133,9 @@
                                             aria-label="Reset password for {{ account.username }}"
                                             title="Reset password">
                                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
-                                                 fill="none" stroke="currentColor" stroke-width="2"
-                                                 stroke-linecap="round" stroke-linejoin="round"
-                                                 aria-hidden="true">
+                                                fill="none" stroke="currentColor" stroke-width="2"
+                                                stroke-linecap="round" stroke-linejoin="round"
+                                                aria-hidden="true">
                                                 <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
                                                 <path d="M3 3v5h5"/>
                                             </svg>
@@ -119,9 +149,9 @@
                                             aria-label="Delete {{ account.username }}"
                                             title="Delete user">
                                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
-                                                 fill="none" stroke="currentColor" stroke-width="2"
-                                                 stroke-linecap="round" stroke-linejoin="round"
-                                                 aria-hidden="true">
+                                                fill="none" stroke="currentColor" stroke-width="2"
+                                                stroke-linecap="round" stroke-linejoin="round"
+                                                aria-hidden="true">
                                                 <path d="M3 6h18"/>
                                                 <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/>
                                                 <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
@@ -147,7 +177,7 @@
 
                 {% if users_page.has_previous %}
                     <a class="admin-page-link"
-                       href="?page={{ users_page.previous_page_number }}">&laquo; Previous</a>
+                        href="?page={{ users_page.previous_page_number }}{% if user_query %}&user_q={{ user_query|urlencode }}{% endif %}">&laquo; Previous</a>
                 {% endif %}
 
                 <span class="admin-page-current">
@@ -156,12 +186,19 @@
 
                 {% if users_page.has_next %}
                     <a class="admin-page-link"
-                       href="?page={{ users_page.next_page_number }}">Next &raquo;</a>
+                        href="?page={{ users_page.next_page_number }}{% if user_query %}&user_q={{ user_query|urlencode }}{% endif %}">Next &raquo;</a>
                 {% endif %}
 
             </nav>
         {% endif %}
 
+
+    {% elif user_query %}
+
+        <p class="empty-shelf">
+            No users match "{{ user_query }}".
+            Try another username or email, or press Reset.
+        </p>
 
     {% else %}
 

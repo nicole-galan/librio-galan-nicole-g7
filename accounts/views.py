@@ -8,6 +8,7 @@ from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.core.paginator import Paginator
 from django.db import transaction
+from django.db.models import Q
 from django.urls import reverse
 from django.views.decorators.csrf import ensure_csrf_cookie
 
@@ -85,6 +86,19 @@ def reader_dashboard(request):
     # BUSINESS LOGIC: Only load books belonging to the logged-in Reader.
     books = Book.objects.filter(user=request.user).order_by('-created_at')
 
+    # BUSINESS LOGIC: Count the whole shelf so "empty shelf" and "no match" differ.
+    shelf_total = books.count()
+
+    # BUSINESS LOGIC: Filter the Reader's own shelf using "?shelf_q=" (title or author).
+    shelf_query = request.GET.get('shelf_q', '').strip()[:MAX_SEARCH_LENGTH]
+
+    if shelf_query:
+        # Every word must appear in the title or the author (any order).
+        for word in shelf_query.split():
+            books = books.filter(
+                Q(title__icontains=word) | Q(author__icontains=word)
+            )
+
     # BUSINESS LOGIC: Open the add-book modal using the "?q=" URL parameter.
     modal_open = 'q' in request.GET
     query = request.GET.get('q', '').strip()
@@ -116,6 +130,8 @@ def reader_dashboard(request):
 
     return render(request, 'accounts/reader_dashboard.html', {
         'books': books,
+        'shelf_total': shelf_total,
+        'shelf_query': shelf_query,
         'modal_open': modal_open,
         'query': query,
         'results': results,
@@ -133,10 +149,21 @@ def admin_dashboard(request):
     ):
         raise PermissionDenied('You are not allowed to access this page.')
 
+    # BUSINESS LOGIC: Filter the user table using "?user_q=" (username or email).
+    user_query = request.GET.get('user_q', '').strip()[:MAX_SEARCH_LENGTH]
+
+    all_users = User.objects.order_by('-date_joined', '-pk')
+
+    if user_query:
+        all_users = all_users.filter(
+            Q(username__icontains=user_query) | Q(email__icontains=user_query)
+        )
+
     # BUSINESS LOGIC: Prepare dashboard data for display.
     def get_dashboard_context():
 
         return {
+            'user_query': user_query,
             'total_users': User.objects.count(),
             'total_readers': User.objects.filter(role=User.Role.READER).count(),
             'total_books': Book.objects.count(),
@@ -145,7 +172,7 @@ def admin_dashboard(request):
             # BUSINESS LOGIC: Display every registered account, newest first,
             # split into pages so the table stays readable.
             'users_page': Paginator(
-                User.objects.order_by('-date_joined', '-pk'), USERS_PER_PAGE
+                all_users, USERS_PER_PAGE
             ).get_page(request.GET.get('page')),
 
             # BUSINESS LOGIC: Display the newest books across the system.

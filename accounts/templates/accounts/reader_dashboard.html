@@ -85,6 +85,34 @@
 
                 <h2>Your Reads</h2>
 
+                <!-- SHELF SEARCH -->
+                {% if shelf_total %}
+                    <form
+                        class="shelf-search-form"
+                        method="GET"
+                        action="{% url 'reader_dashboard' %}"
+                    >
+
+                        <input
+                            type="text"
+                            name="shelf_q"
+                            value="{{ shelf_query }}"
+                            placeholder="Search your shelf by title or author..."
+                            maxlength="100"
+                            aria-label="Search your shelf"
+                        >
+
+                        <button type="submit" class="shelf-search-button">
+                            Search
+                        </button>
+
+                        <a href="{% url 'reader_dashboard' %}" class="shelf-reset-button">
+                            Cancel
+                        </a>
+
+                    </form>
+                {% endif %}
+
                 {% if books %}
 
                     <div class="book-grid">
@@ -174,6 +202,13 @@
                         {% endfor %}
 
                     </div>
+
+                {% elif shelf_query %}
+
+                    <p class="empty-shelf">
+                        No books on your shelf match "{{ shelf_query }}".
+                        Try another title or author, or press Reset.
+                    </p>
 
                 {% else %}
 
