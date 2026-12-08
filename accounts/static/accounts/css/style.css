@@ -2752,27 +2752,31 @@ form button:hover {
     transition: 0.2s ease;
 }
 
-.shelf-search-button {
+.shelf-search-button,
+.user-search-button {
     background-color: #FFD5D3;
     color: #FF8988;
-    border: 2px solid #FFD5D3;
+    border: 2px solid #FF8988;
     font-weight: bold;
     box-shadow: 0 4px 10px rgba(89, 70, 56, 0.10);
 }
 
-.shelf-search-button:hover {
+.shelf-search-button:hover,
+.user-search-button:hover {
     background-color: #FFABA8;
     color: white;
     transform: scale(1.03);
 }
 
-.shelf-reset-button {
+.shelf-reset-button,
+.user-reset-button {
     background-color: #FFF4D9;
     color: #8A6D60;
     border: 2px solid #FFE2A6;
 }
 
-.shelf-reset-button:hover {
+.shelf-reset-button:hover,
+.user-reset-button:hover {
     background-color: #FFE2A6;
     transform: translateY(-2px);
 }
@@ -4114,22 +4118,6 @@ form button:hover {
     transition: 0.2s ease;
 }
 
-.user-search-button,
-.user-reset-button {
-    background-color: #FFD5D3;
-    color: #FF8988;
-    border: 2px solid #956765;
-    font-weight: bold;
-    box-shadow: 0 4px 10px rgba(89, 70, 56, 0.10);
-}
-
-.user-search-button:hover,
-.user-reset-button:hover{
-    background-color: #FFABA8;
-    color: white;
-    transform: scale(1.03);
-}
-
 @media (max-width: 768px) {
     .admin-section-header {
         flex-direction: column;
@@ -4262,6 +4250,7 @@ form button:hover {
     font-weight: 600;
 }
 
+/* BUSINESS LOGIC: Keep the admin dashboard responsive on smaller screens. */
 @media (max-width: 1100px) {
 
     .admin-stats-grid {
@@ -4707,6 +4696,7 @@ form button:hover {
         box-shadow: 8px 0 30px rgba(74, 59, 50, 0.25);
     }
 
+    /* Undo the old "sidebar on top of the page" layout inside the drawer. */
     html.has-drawer .sidebar-logo {
         padding: 38px 18px 32px;
     }
@@ -4877,7 +4867,6 @@ form button:hover {
     border-color: #FFD5D3;
 }
 
-/* Save Changes + Delete Account share one look */
 .settings-save-button,
 .settings-delete-button {
     margin: 0 auto;
